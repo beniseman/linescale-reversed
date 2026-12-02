@@ -18,34 +18,39 @@ text(a,40,850,'Slot n starts at n × 0x12000. Slot numbers here are zero-based.'
 text(a,40,890,'Allocated: 0x000000–0x707FFF · 7,372,800 bytes · 7.03125 MiB',24,True)
 text(a,40,925,'Remaining chip capacity is outside this 100-slot allocation.',22)
 save(a,'flash-slots.svg')
-a=start(1320,1080,'One log slot: header, pre-trigger and active recording regions')
+a=start(1320,1180,'One log slot: allocation usage and unused percentages')
 text(a,40,50,'ONE SLOT · 72 KiB',34,True)
-text(a,40,90,'18 sectors; each square represents 4 KiB. Offsets are relative to the slot base.',22)
+text(a,40,90,'18 sectors; each numbered section represents 4 KiB.',23)
 colors=['#f1d5a4']+['#bfe0dc']*4+['#c8dbef']*13
 for n,c in enumerate(colors):
  x=40+n*68;box(a,x,130,68,70,c);text(a,x+16,173,str(n),22,True)
-# Same horizontal byte scale as the sector row above; only allocation borders below.
-text(a,40,242,'Used / unused space within the same allocations',24,True)
-for sector,sectors,used in [(0,1,56),(1,4,3840*2),(5,13,19200*2)]:
- x=40+sector*68;w=sectors*68;occupied=used/4096*68
- a.append(f'<rect x="{x}" y="262" width="{w}" height="66" fill="{colors[sector]}"/>')
- a.append(f'<rect x="{x+occupied}" y="262" width="{w-occupied}" height="66" fill="#d4d7dc"/>')
- a.append(f'<rect x="{x}" y="262" width="{w}" height="66" fill="none" stroke="#243449" stroke-width="2"/>')
-for i,c in enumerate([colors[0],colors[1],colors[5]]):box(a,40+i*24,352,22,22,c)
-text(a,122,371,'Used',21)
-box(a,210,352,22,22,'#d4d7dc');text(a,244,371,'Unused',21)
-text(a,360,371,'3,840 pre-trigger + approximately 19,200 active readings',23)
-text(a,40,417,'Room for 4,352 more pre-trigger + approximately 7,424 more active readings.',24,True)
-text(a,40,454,'Header: 4,040 unused bytes, reserved for metadata. Shorter logs leave more space.',23)
-text(a,40,490,'Additional sample capacity requires changes to recording limits.',22)
-a.append('<g transform="translate(0,300)">')
-for y,c,title,detail in [(240,colors[0],'HEADER · sector 0 · 4 KiB','+0x00000–0x00FFF · 56 bytes written for the header'),(340,colors[1],'PRE-TRIGGER · sectors 1–4 · 16 KiB','+0x01000–0x04FFF · room for 8,192 two-byte samples'),(440,colors[5],'ACTIVE RECORDING · sectors 5–17 · 52 KiB','+0x05000–0x11FFF · room for 26,624 two-byte samples')]:
- box(a,40,y,28,28,c);text(a,90,y+25,title,26,True);text(a,90,y+64,detail,23)
-text(a,40,575,'Header sector detail (expanded; not to scale)',26,True)
-box(a,40,605,350,80,colors[0]);box(a,390,605,874,80,'#fff')
-text(a,60,637,'56-byte header',24,True);text(a,60,670,'+0x0000–0x0037',22)
-text(a,420,637,'4,040 bytes outside the header',24,True);text(a,420,670,'+0x0038–0x0FFF · not sample storage',22)
-text(a,40,735,'Region capacity is not recording length: saved counts identify the valid samples.',23)
-a.append('</g>')
+text(a,40,242,'Each allocation below is expanded to the same width; fill is proportional within it.',23)
+regions=[('HEADER',4096,56,colors[0],0),('PRE-RECORDINGS',16384,7680,colors[1],1),('RECORDINGS',53248,38400,colors[5],5)]
+for i,(title,capacity,used,color,sector) in enumerate(regions):
+ y=292+i*185;unused=capacity-used;pct=100*unused/capacity
+ text(a,40,y,f'{title} · {capacity:,} bytes',26,True)
+ prefix='≈ ' if i==2 else ''
+ text(a,920,y,f'{prefix}{pct:.2f}% unused',26,True)
+ width=1224*used/capacity
+ a.append(f'<rect x="40" y="{y+22}" width="1224" height="56" fill="#d4d7dc"/>')
+ a.append(f'<rect x="40" y="{y+22}" width="{width}" height="56" fill="{color}"/>')
+ a.append(f'<rect x="40" y="{y+22}" width="1224" height="56" fill="none" stroke="#243449" stroke-width="2"/>')
+ text(a,40,y+112,f'{prefix}{used:,} bytes used · {unused:,} bytes unused',23)
+ note=['56-byte header; remaining space is reserved for metadata.','3,840 readings · room for 4,352 more two-byte readings.','Approximately 19,200 readings · room for approximately 7,424 more.'][i]
+ text(a,40,y+147,note,23)
+total_unused=sum(cap-used for title,cap,used,color,sector in regions)
+text(a,40,875,'COMBINED SLOT · same byte scale as the numbered row',26,True)
+text(a,920,913,f'≈ {100*total_unused/73728:.2f}% unused',26,True)
+text(a,40,913,f'Approximately {total_unused:,} of 73,728 bytes unused, including header space.',23)
+for title,capacity,used,color,sector in regions:
+ x=40+sector*68;w=capacity/4096*68;occupied=used/4096*68
+ a.append(f'<rect x="{x}" y="935" width="{w}" height="66" fill="#d4d7dc"/>')
+ a.append(f'<rect x="{x}" y="935" width="{occupied}" height="66" fill="{color}"/>')
+ a.append(f'<rect x="{x}" y="935" width="{w}" height="66" fill="none" stroke="#243449" stroke-width="2"/>')
+for i,c in enumerate([colors[0],colors[1],colors[5]]):box(a,40+i*24,1024,22,22,c)
+text(a,122,1044,'Used',21)
+box(a,210,1024,22,22,'#d4d7dc');text(a,244,1044,'Unused',21)
+text(a,40,1095,'Sample regions: room for approximately 11,776 additional readings.',25,True)
+text(a,40,1135,'Using this space requires changes to recording limits. Shorter recordings leave more unused space.',22)
 save(a,'flash-slot-detail.svg')
 print('Built flash-slots.svg and flash-slot-detail.svg')
