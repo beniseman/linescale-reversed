@@ -62,7 +62,7 @@ def icon(s,kind,x,y,w=100,h=70):
    s.rect(x+12+i*22,y,10,14,'#a6b0b8',r=1);s.rect(x+12+i*22,y+h-14,10,14,'#a6b0b8',r=1)
   s.rect(x+5,y+10,w-10,h-20,'#28333d','#15222b',5);s.circle(x+16,y+21,3,'#9aa7b0');s.text(x+w/2,y+42,{'rtc':'RTC','eeprom':'EEPROM','flash':'FLASH','adc':'ADC','temp':'TEMP','latch':'HOLD','sense':'SENSE','host':'HOST','charger':'POWER'}.get(kind,'IC'),12,'#e2e8ed',True,'middle')
 
-s=SVG(2700,3050,'LineScale 3i hardware: components and MCU pins')
+s=SVG(2700,2980,'LineScale 3i hardware: components and MCU pins')
 s.text(60,64,'LineScale 3i · inside the hardware',40,bold=True)
 s.text(60,108,'MCU physical pin · GPIO · signal role inside each block. Lines connect related components.',24)
 # Four independent peripherals across the top; connected groups occupy the sides.
@@ -72,53 +72,53 @@ layout={'oled':(60,160),'adc':(720,160),'temp':(1380,160),'rtc':(2040,160),
 for key,title,part,note,side,old_y,signals in GROUPS:
  x,y=layout[key];c=COLORS[key]
  s.rect(x,y,600,370,'#fff','#d8e1e9',16);icon(s,key,x+26,y+28)
- s.text(x+150,y+54,title,29,bold=True)
- s.text(x+26,y+124,part,24)
- s.text(x+26,y+160,note,22)
+ s.text(x+150,y+54,title,32,bold=True)
+ s.text(x+26,y+124,part,28)
+ s.text(x+26,y+160,note,26)
  for i,(gpio,role,direction) in enumerate(signals):
-  s.text(x+26,y+208+i*34,f'{PINS[gpio]} · {gpio} · {role}',23,c,True)
+  s.text(x+26,y+208+i*34,f'{PINS[gpio]} · {gpio} · {role}',28,c,True)
 # Compact MCU, without connection wires.
-s.rect(1130,680,440,670,'#263746','#172a37',18)
-for yy in range(720,1320,30):
+s.rect(1130,1215,440,670,'#263746','#172a37',18)
+for yy in range(1255,1855,30):
  s.rect(1114,yy,16,10,'#adb9c4',r=1);s.rect(1570,yy,16,10,'#adb9c4',r=1)
-s.circle(1160,710,8,'#cbd5de')
-for y,label,size in [(800,'GigaDevice',30),(850,'GD32F103RET6',32),(895,'LQFP64',26),(980,'Cortex-M3',28),(1020,'512 KiB flash',25),(1060,'64 KiB SRAM',25),(1160,'Numbers refer to',24),(1195,'physical MCU pins.',24),(1270,'Not a footprint or pad placement.',22)]:
+s.circle(1160,1245,8,'#cbd5de')
+for y,label,size in [(1400,'GigaDevice',34),(1455,'GD32F103RET6',34),(1505,'LQFP64',30),(1600,'Cortex-M3',32),(1650,'512 KiB flash',30),(1700,'64 KiB SRAM',30)]:
  s.text(1350,y,label,size,'#eff4f8',False,'middle')
 # Battery monitoring and charging status stay with the battery.
 s.rect(2040,590,600,370,'#fff','#d9e1e8',16)
-icon(s,'battery',2066,618);s.text(2190,644,'Battery',30,bold=True)
-s.text(2066,714,'BAT+ / BAT−',24,'#b85e3b',True)
-for i,(gpio,role) in enumerate([('PC1','ADC_IN11 · battery voltage sense'),('PB7','V4 battery correction input'),('PA11','charging status')]):
- s.text(2066,778+i*38,f'{PINS[gpio]} · {gpio} · {role}',23,'#b85e3b',True)
+icon(s,'battery',2066,618);s.text(2190,644,'Battery',34,bold=True)
+s.text(2066,714,'BAT+ / BAT−',28,'#b85e3b',True)
+for i,label in enumerate(['9 · PC1 · ADC_IN11', 'Battery voltage sense', '59 · PB7 · V4 battery correction input', '44 · PA11 · charging status']):
+ s.text(2066,778+i*40,label,28,'#b85e3b',True)
 # Both USB connectors use matching artwork and bubble styling.
 for x,y,title in [(60,1490,'USB port'),(2040,2350,'USB port for thumb drive')]:
  s.rect(x,y,600,300,'#fff','#d9e1e8',16)
- s.text(x+26,y+52,title,30,bold=True)
+ s.text(x+26,y+52,title,34,bold=True)
  icon(s,'micro_b_female',x+26,y+86,110,72)
  for dx,color,label in [(200,'#326baf','D+'),(360,'#6753aa','D−')]:
   s.line([(x+dx,y),(x+dx,y-100)],color,3,False,'both')
   s.text(x+dx+15,y-40,label,23,color,True)
- if x==60:s.text(x+26,y+238,'8 · PC0 · ADC_IN10 · USB power sense',23,'#b85e3b',True)
- else:s.text(x+26,y+238,'Supplies five volts',24)
+ if x==60:
+  s.text(x+26,y+220,'8 · PC0 · ADC_IN10',28,'#b85e3b',True)
+  s.text(x+26,y+262,'USB power sense',28,'#b85e3b',True)
+ else:s.text(x+26,y+238,'Supplies five volts',30)
 # USB and Power button start the latch; MCU output is documented inside.
 s.line([(220,1790),(220,1960)],'#c3673c',4,False,'end')
 s.text(250,1860,'VBUS / USB POWER',25,'#b85e3b',True)
 s.text(250,1898,'latch high',24)
 s.rect(60,1960,600,370,'#fff','#d9e1e8',16)
-icon(s,'latch',86,1988);s.text(210,2014,'Power latch',30,bold=True)
-s.text(86,2110,'latch low — power off',26,'#207b61',True)
-s.text(86,2155,'latch high — power on',26,'#207b61',True)
-s.text(86,2220,'51 · PC10 · MCU output',25,'#207b61',True)
+icon(s,'latch',86,1988);s.text(210,2014,'Power latch',34,bold=True)
+s.text(86,2110,'latch low — power off',30,'#207b61',True)
+s.text(86,2155,'latch high — power on',30,'#207b61',True)
+s.text(86,2220,'51 · PC10 · MCU output',30,'#207b61',True)
 # Four separate buttons aligned along the bottom.
 for title,gpio,x in [('Power button','PA12',60),('Speed / Up','PA8',720),('Unit / Down','PC8',1380),('Zero','PB1',2040)]:
  s.rect(x,2750,600,190,'#fff','#d9e1e8',16)
  icon(s,'button',x+26,2790,100,70)
- s.text(x+150,2818,title,30,bold=True)
- s.text(x+150,2868,f'{PINS[gpio]} · {gpio} · low',26)
+ s.text(x+150,2818,title,34,bold=True)
+ s.text(x+150,2868,f'{PINS[gpio]} · {gpio} · low',32)
 s.line([(220,2750),(220,2330)],'#207b61',4,False,'end')
 s.text(250,2540,'latch high',25,'#207b61',True)
-s.text(60,2990,'Functional overview: exact charger, regulator, protection and USB/latch topology remain unresolved.',23)
-s.text(60,3025,'PC10 low is the firmware shutdown action; USB can keep the charging screen powered. Symbols are illustrative.',23)
 s.save(ROOT/'assets/hardware.svg')
 # Reusable component pictures; no external assets or fonts.
 for kind in ['battery','micro_b_female','usb_a','usb','charger','latch','sense','adc','sensor','oled','bt','rtc','temp','eeprom','flash','host','bridge','button']:

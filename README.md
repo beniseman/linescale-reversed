@@ -1,12 +1,11 @@
 # LineScale hardware
 
-Hardware exploration of the LineScale 3i: components, processor connections, power control, and calibration/settings storage. This repository extracts the hardware story from [open-linescale](https://github.com/beniseman/open-linescale), with an updated illustrated connectivity diagram.
+Hardware exploration of the LineScale 3i: components, processor connections, power control, and calibration/settings storage.
 
 ## Hardware block diagram
 
 [![LineScale hardware, power latch and pin connections](assets/hardware.svg)](assets/hardware.svg)
 
-Open the diagram at full size to read the signal labels. Each bubble lists **physical MCU pin number · GPIO · signal role**. MCU wires are omitted; the remaining lines connect related component bubbles. The component drawings are original Fritzing-inspired illustrations, not measured footprints or a verified electrical schematic. Peripheral package pin numbers are omitted where the installed part or package is unknown.
 
 ## Component names and reference links
 
