@@ -120,15 +120,16 @@ s.line([(1700,2300),(1700,2320),(1220,2320),(1220,2570),(1155,2570)],'#207b61',3
 s.rect(1320,2302,350,29,'#f5f7fa');s.text(1330,2325,'51 · PC10 · MCU output',19,'#207b61',True)
 s.rect(675,2820,480,240,'#fff','#d9e1e8',14)
 icon(s,'button',710,2870,88,65);s.text(830,2898,'Power button',25,bold=True)
-s.text(830,2930,'45 · PA12 · active low',19)
-s.text(710,3020,'Startup: firmware sends PC10 HIGH',18,'#207b61')
+s.text(830,2930,'45 · PA12 · low',19)
+s.text(830,2962,'51 · PC10 · high',19)
+s.text(710,3020,'PC10 high is sent by firmware at startup',16,'#207b61')
 s.line([(754,2820),(754,2700)],'#207b61',4,False,'end')
 s.text(790,2765,'Initial hardware start',19,'#207b61',True)
 s.line([(1100,2820),(1740,2300)],'#52687e',2,False,'end')
 # Remaining three buttons retain their individual MCU inputs.
-s.rect(1340,2820,1585,240,'#fff','#d9e1e8',14)
 for i,(title,gpio,x) in enumerate([('Speed / Up','PA8',1380),('Unit / Down','PC8',1900),('Zero','PB1',2420)]):
- icon(s,'button',x,2870,88,65);s.text(x+110,2898,title,24,bold=True);s.text(x+110,2930,f'{PINS[gpio]} · {gpio} · active low',19)
+ s.rect(x-35,2820,480,240,'#fff','#d9e1e8',14)
+ icon(s,'button',x,2870,88,65);s.text(x+110,2898,title,24,bold=True);s.text(x+110,2930,f'{PINS[gpio]} · {gpio} · low',19)
  mx=1800+i*65
  s.line([(x+44,2820),(mx,2300)],'#52687e',2,False,'end')
 s.a.append('</g>')
