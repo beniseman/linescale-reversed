@@ -123,6 +123,17 @@ s.save(ROOT/'assets/hardware.svg')
 # Reusable component pictures; no external assets or fonts.
 for kind in ['battery','micro_b_female','usb_a','usb','charger','latch','sense','adc','sensor','oled','bt','rtc','temp','eeprom','flash','host','bridge','button']:
  a=SVG(140,110,f'Illustrative {kind} component');icon(a,kind,20,20);a.save(ROOT/f'assets/{kind}.svg')
+# Reuse the diagram renderer for colored pin cells in the README component table.
+pin_dir=ROOT/'assets/pin-tables'
+pin_dir.mkdir(exist_ok=True)
+pin_cells={key: ([(role,gpio) for gpio,role,direction in signals],COLORS[key])
+           for key,title,part,note,side,y,signals in GROUPS}
+pin_cells['battery']=([('Battery voltage · ADC_IN11','PC1'),('Battery correction input','PB7'),('Charging status','PA11')],'#b85e3b')
+pin_cells['latch']=([('Latch control','PC10')],'#207b61')
+for key,(signals,color) in pin_cells.items():
+ cell=SVG(548,len(signals)*40,f'{key}: function and MCU GPIO')
+ pin_table(cell,0,0,signals,color,40)
+ cell.save(pin_dir/f'{key}.svg')
 rows=['# MCU pin reference','', 'MCU pins use GPIO names for the **GD32F103RET6**. Roles describe this board, not all possible alternate functions. TX/RX are named from the MCU.','#SOURCE#','| Component | Function | MCU pin | Direction at MCU |','| --- | --- | --- | --- |']
 for key,title,part,note,side,y,signals in GROUPS:
  for gpio,role,direction in signals:rows.append(f'| {title} | {role} | {gpio} | '+{'in':'Input','out':'Output','both':'Bidirectional'}[direction]+' |')
