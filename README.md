@@ -1,6 +1,8 @@
-# LineScale hardware
+# LineScale Reversed
 
-Hardware exploration of the LineScale 3i: components, processor connections, power control, and calibration/settings storage.
+Reverse engineering the LineScale 3i: its hardware, user settings, calibration data, and recording storage.
+
+[Hardware diagram](#hardware-block-diagram) · [Components and pins](#component-names-and-reference-links) · [EEPROM settings](#eeprom-settings) · [Flash storage](#flash-log-storage)
 
 ## Hardware block diagram
 
@@ -25,6 +27,8 @@ Hardware exploration of the LineScale 3i: components, processor connections, pow
 | <sub>POWER LATCH</sub><br>**Latch circuit** | 51 · PC10 · MCU output<br>Latch low · power off<br>Latch high · power on | Exact circuit / parts unknown. |
 
 ## EEPROM (settings)
+
+The EEPROM stores user settings and calibration data.
 
 All multi-byte values are stored little-endian.
 
@@ -96,14 +100,11 @@ External SPI flash is divided into **100 fixed log slots of 72 KiB each**. Each 
 | `0x01000–0x04FFF` | 16 KiB · sectors 1–4 | Pre-trigger readings, starting at `0x01000`; physical room for 8,192 two-byte samples. |
 | `0x05000–0x11FFF` | 52 KiB · sectors 5–17 | Active-recording readings, starting at `0x05000`; physical room for 26,624 two-byte samples. |
 
-The header provides recording context: units, decimal scaling, configured sampling rate, recording settings, pre-trigger and active sample counts, and a header checksum. Counts determine how many samples to read from each region; unused space is not part of the recording. The regions' physical capacities exceed the recording RAM buffers: **3,840 pre-trigger readings and approximately 19,200 active readings**. Those buffer limits are separate from the flash allocation.
+The header provides recording context: units, decimal scaling, configured sampling rate, recording settings, pre-trigger and active sample counts, and a header checksum. Counts determine how many samples to read from each region; unused space is not part of the recording. The physical regions can hold **8,192 pre-trigger readings and 26,624 active readings**. Recording uses up to **3,840 pre-trigger readings and approximately 19,200 active readings**, leaving part of each region unused.
 
 ### How readings are stored
 
-Each sample is a **signed 16-bit little-endian integer**, already processed by the measurement pipeline. It is not a raw 24-bit ADC conversion or text. Interpret the signed integer using the header's decimal places and unit: for example, integer `1234` with two decimal places and unit kN means **12.34 kN**. Samples occupy two bytes each, with no observed sample-to-sample compression or individual timestamps; nominal sample spacing comes from the stored sampling rate.
+Each sample is a **signed 16-bit little-endian integer**, already processed by the measurement pipeline. It is not a raw 24-bit ADC conversion or text. Interpret the signed integer using the header's decimal places and unit: for example, integer `1234` with two decimal places and unit kN means **12.34 kN**. Samples occupy two bytes each, with no observed sample-to-sample compression or individual timestamps. Nominal sample spacing is assumed to be `1 / configured ADC sample rate`, and the actual sample rate is assumed to match that ADC setting.
 
-Before a trigger, recent samples are retained in a circular RAM buffer. Active samples accumulate in a separate RAM buffer. When recording finishes, the header, pre-trigger data and active data are saved in that order. Flash programming uses 256-byte pages and sector-preserving write helpers for 4 KiB erases. An unfinished recording remains dependent on RAM and can be lost on power-off.
-
-Up to 100 slots can hold recordings. With overwrite disabled, no new slots are allocated when full; with overwrite enabled, the replacement index cycles through the slots. EEPROM holds the log-count and overwrite-index metadata; the recordings themselves live in SPI flash. UART and thumb-drive exports read the stored integers and format them as decimal text using the saved unit/scaling metadata.
 
 Sources: [region writer](https://github.com/beniseman/open-linescale/blob/main/outputs/linescale-research/decompiled/0800fe96_log_slot_write_words_by_region.c), [region reader](https://github.com/beniseman/open-linescale/blob/main/outputs/linescale-research/decompiled/0800fee8_log_slot_read_words_by_region.c), [completed-recording saver](https://github.com/beniseman/open-linescale/blob/main/outputs/linescale-research/decompiled/0800ff54_log_save_completed_recording.c), and [logging/storage analysis](https://github.com/beniseman/open-linescale/blob/main/outputs/LOGGING-AND-TRANSFER.md).
