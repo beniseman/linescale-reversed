@@ -81,8 +81,8 @@ s.text(60,64,'LineScale 3i · inside the hardware',40,bold=True)
 s.text(60,108,'Function and MCU GPIO inside each block. Lines connect related components.',24)
 # Four independent peripherals across the top; connected groups occupy the sides.
 layout={'oled':(60,160),'adc':(720,160),'temp':(1380,160),'rtc':(2040,160),
-        'eeprom':(60,590),'bridge':(60,1020),'bt':(2040,1020),
-        'flash':(2040,1450),'host':(2040,1880)}
+        'eeprom':(60,590),'bridge':(60,1020),'bt':(1380,590),
+        'flash':(2040,590),'host':(2040,1020)}
 for key,title,part,note,side,old_y,signals in GROUPS:
  x,y=layout[key];c=COLORS[key]
  s.rect(x,y,600,370,'#fff','#d8e1e9',16);icon(s,key,x+26,y+28)
@@ -98,12 +98,12 @@ s.circle(1160,1245,8,'#cbd5de')
 for y,label,size in [(1400,'GigaDevice',34),(1455,'GD32F103RET6',34),(1505,'LQFP64',30),(1600,'Cortex-M3',32),(1650,'512 KiB flash',30),(1700,'64 KiB SRAM',30)]:
  s.text(1350,y,label,size,'#eff4f8',False,'middle')
 # Battery monitoring and charging status stay with the battery.
-s.rect(2040,590,600,370,'#fff','#d9e1e8',16)
-icon(s,'battery',2066,618);s.text(2190,644,'Battery',34,bold=True)
-s.text(2066,714,'BAT+ / BAT−',28,'#b85e3b',True)
-pin_table(s,2066,738,[('Battery voltage · ADC_IN11','PC1'),('Battery correction input','PB7'),('Charging status','PA11')],'#b85e3b',44)
+s.rect(720,590,600,370,'#fff','#d9e1e8',16)
+icon(s,'battery',746,618);s.text(870,644,'Battery',34,bold=True)
+s.text(746,714,'BAT+ / BAT−',28,'#b85e3b',True)
+pin_table(s,746,738,[('Battery voltage · ADC_IN11','PC1'),('Battery correction input','PB7'),('Charging status','PA11')],'#b85e3b',44)
 # Both USB connectors use matching artwork and bubble styling.
-for x,y,title in [(60,1490,'USB port'),(2040,2350,'USB port for thumb drive')]:
+for x,y,title in [(60,1490,'USB port'),(2040,1490,'USB port for thumb drive')]:
  s.rect(x,y,600,300,'#fff','#d9e1e8',16)
  s.text(x+26,y+52,title,34,bold=True)
  icon(s,'micro_b_female',x+26,y+86,110,72)
