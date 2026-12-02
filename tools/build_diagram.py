@@ -76,7 +76,7 @@ def pin_table(s,x,y,rows,color,row_height=32,width=548):
   for j,label in enumerate(parts):s.text(x+12,yy+(row_height-26*len(parts))/2+22+j*26,label,24)
   s.text(x+left+18,yy+row_height/2+9,gpio,27,color,True)
 
-s=SVG(2700,2980,'LineScale 3i hardware: components and MCU pins')
+s=SVG(2700,2190,'LineScale 3i hardware: components and MCU pins')
 s.text(60,64,'LineScale 3i · inside the hardware',40,bold=True)
 s.text(60,108,'Function and MCU GPIO inside each block. Lines connect related components.',24)
 # Four independent peripherals across the top; connected groups occupy the sides.
@@ -104,21 +104,21 @@ icon(s,'battery',746,618);s.text(870,644,'Battery',34,bold=True)
 s.text(746,714,'BAT+ / BAT−',28,'#b85e3b',True)
 pin_table(s,746,738,[('Battery voltage · ADC_IN11','PC1'),('Battery correction input','PB7'),('Charging status','PA11')],'#b85e3b',44)
 # USB and Power button start the latch; MCU output is documented inside.
-s.line([(220,1390),(220,1960)],'#c3673c',4,False,'end')
-s.text(250,1860,'VBUS / USB POWER',25,'#b85e3b',True)
-s.text(250,1898,'latch high',24)
-s.rect(60,1960,600,370,'#fff','#d9e1e8',16)
-icon(s,'latch',86,1988);s.text(210,2014,'Power latch',34,bold=True)
-s.text(86,2110,'Active high',28)
-pin_table(s,86,2150,[('Latch control','PC10')],'#207b61',48)
+s.line([(220,1390),(220,1510)],'#c3673c',4,False,'end')
+s.text(250,1440,'VBUS / USB POWER',25,'#b85e3b',True)
+s.text(250,1475,'latch high',24)
+s.rect(60,1510,600,370,'#fff','#d9e1e8',16)
+icon(s,'latch',86,1538);s.text(210,1564,'Power latch',34,bold=True)
+s.text(86,1660,'Active high',28)
+pin_table(s,86,1700,[('Latch control','PC10')],'#207b61',48)
 # Four separate buttons aligned along the bottom.
 for title,gpio,x in [('Power button','PA12',60),('Speed / Up','PA8',720),('Unit / Down','PC8',1380),('Zero','PB1',2040)]:
- s.rect(x,2750,600,190,'#fff','#d9e1e8',16)
- icon(s,'button',x+26,2790,100,70)
- s.text(x+150,2818,title.upper(),34,bold=True)
- pin_table(s,x+26,2850,[('Active low',gpio)],'#59636e',42)
-s.line([(220,2750),(220,2330)],'#207b61',4,False,'end')
-s.text(250,2540,'latch high',25,'#207b61',True)
+ s.rect(x,1960,600,190,'#fff','#d9e1e8',16)
+ icon(s,'button',x+26,2000,100,70)
+ s.text(x+150,2028,title.upper(),34,bold=True)
+ pin_table(s,x+26,2060,[('Active low',gpio)],'#59636e',42)
+s.line([(220,1960),(220,1880)],'#207b61',4,False,'end')
+s.text(250,1930,'latch high',25,'#207b61',True)
 s.save(ROOT/'assets/hardware.svg')
 # Reusable component pictures; no external assets or fonts.
 for kind in ['battery','micro_b_female','usb_a','usb','charger','latch','sense','adc','sensor','oled','bt','rtc','temp','eeprom','flash','host','bridge','button']:
