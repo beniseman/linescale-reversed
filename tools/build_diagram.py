@@ -19,7 +19,7 @@ GROUPS=[
 COLORS={'adc':'#267c92','oled':'#326baf','temp':'#bb622e','bt':'#6753aa','rtc':'#267d77','flash':'#94588c','eeprom':'#9a7728','host':'#326baf','bridge':'#326baf','sense':'#b85e3b'}
 class SVG:
  def __init__(self,w,h,title):
-  self.w,self.h=w,h;self.a=[f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-labelledby="title desc"><title id="title">{html.escape(title)}</title><desc id="desc">Illustrated functional connectivity. MCU package pin numbers and GPIO roles are labeled on each signal. Illustrations are not measured component footprints.</desc><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="context-stroke"/></marker></defs><rect width="100%" height="100%" fill="#f5f7fa"/><g font-family="Arial, Helvetica, sans-serif">']
+  self.w,self.h=w,h;self.a=[f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-labelledby="title desc"><title id="title">{html.escape(title)}</title><desc id="desc">Illustrative hardware artwork. The overview lists functions and MCU GPIO names in component tables. Component drawings are not measured footprints.</desc><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="context-stroke"/></marker></defs><rect width="100%" height="100%" fill="#f5f7fa"/><g font-family="Arial, Helvetica, sans-serif">']
  def rect(self,x,y,w,h,fill,stroke='none',r=8): self.a.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{r}" fill="{fill}" stroke="{stroke}"/>')
  def text(self,x,y,t,size=19,fill='#243449',bold=False,anchor='start'):
   self.a.append(f'<text x="{x}" y="{y}" font-size="{size}" fill="{fill}" text-anchor="{anchor}" font-weight="{700 if bold else 400}">{html.escape(t)}</text>')
@@ -62,9 +62,25 @@ def icon(s,kind,x,y,w=100,h=70):
    s.rect(x+12+i*22,y,10,14,'#a6b0b8',r=1);s.rect(x+12+i*22,y+h-14,10,14,'#a6b0b8',r=1)
   s.rect(x+5,y+10,w-10,h-20,'#28333d','#15222b',5);s.circle(x+16,y+21,3,'#9aa7b0');s.text(x+w/2,y+42,{'rtc':'RTC','eeprom':'EEPROM','flash':'FLASH','adc':'ADC','temp':'TEMP','latch':'HOLD','sense':'SENSE','host':'HOST','charger':'POWER'}.get(kind,'IC'),12,'#e2e8ed',True,'middle')
 
+def tint(color,amount):
+ rgb=[int(color[i:i+2],16) for i in (1,3,5)]
+ return '#' + ''.join(f'{round(v+(255-v)*amount):02x}' for v in rgb)
+
+def pin_table(s,x,y,rows,color,row_height=32,width=548):
+ left=width-138
+ s.text(x+12,y+22,'FUNCTION',20,'#536174',True)
+ s.text(x+left+12,y+22,'MCU PIN',20,'#536174',True)
+ for i,(role,gpio) in enumerate(rows):
+  yy=y+30+i*row_height
+  s.rect(x,yy,left,row_height,'#ffffff' if i%2==0 else '#e7ebef',r=0)
+  s.rect(x+left,yy,138,row_height,tint(color,.83 if i%2==0 else .62),r=0)
+  parts=role.split('\n')
+  for j,label in enumerate(parts):s.text(x+12,yy+(row_height-26*len(parts))/2+22+j*26,label,24)
+  s.text(x+left+18,yy+row_height/2+9,gpio,27,color,True)
+
 s=SVG(2700,2980,'LineScale 3i hardware: components and MCU pins')
 s.text(60,64,'LineScale 3i · inside the hardware',40,bold=True)
-s.text(60,108,'MCU physical pin · GPIO · signal role inside each block. Lines connect related components.',24)
+s.text(60,108,'Function and MCU GPIO inside each block. Lines connect related components.',24)
 # Four independent peripherals across the top; connected groups occupy the sides.
 layout={'oled':(60,160),'adc':(720,160),'temp':(1380,160),'rtc':(2040,160),
         'eeprom':(60,590),'bridge':(60,1020),'bt':(2040,1020),
@@ -75,8 +91,7 @@ for key,title,part,note,side,old_y,signals in GROUPS:
  s.text(x+150,y+54,title,32,bold=True)
  if "unconfirmed" not in part: s.text(x+26,y+124,part,28)
  if key not in {"oled", "adc", "temp", "bt", "host"}: s.text(x+26,y+160,note,26)
- for i,(gpio,role,direction) in enumerate(signals):
-  s.text(x+26,y+208+i*34,f'{PINS[gpio]} · {gpio} · {role}',28,c,True)
+ pin_table(s,x+26,y+174,[(role,gpio) for gpio,role,direction in signals],c)
 # Compact MCU, without connection wires.
 s.rect(1130,1215,440,670,'#263746','#172a37',18)
 for yy in range(1255,1855,30):
@@ -88,8 +103,7 @@ for y,label,size in [(1400,'GigaDevice',34),(1455,'GD32F103RET6',34),(1505,'LQFP
 s.rect(2040,590,600,370,'#fff','#d9e1e8',16)
 icon(s,'battery',2066,618);s.text(2190,644,'Battery',34,bold=True)
 s.text(2066,714,'BAT+ / BAT−',28,'#b85e3b',True)
-for i,label in enumerate(['9 · PC1 · ADC_IN11', 'Battery voltage sense', '59 · PB7 · V4 battery correction input', '44 · PA11 · charging status']):
- s.text(2066,778+i*40,label,28,'#b85e3b',True)
+pin_table(s,2066,738,[('Battery voltage · ADC_IN11','PC1'),('Battery correction input','PB7'),('Charging status','PA11')],'#b85e3b',44)
 # Both USB connectors use matching artwork and bubble styling.
 for x,y,title in [(60,1490,'USB port'),(2040,2350,'USB port for thumb drive')]:
  s.rect(x,y,600,300,'#fff','#d9e1e8',16)
@@ -99,8 +113,7 @@ for x,y,title in [(60,1490,'USB port'),(2040,2350,'USB port for thumb drive')]:
   s.line([(x+dx,y),(x+dx,y-100)],color,3,False,'both')
   s.text(x+dx+15,y-40,label,23,color,True)
  if x==60:
-  s.text(x+26,y+220,'8 · PC0 · ADC_IN10',28,'#b85e3b',True)
-  s.text(x+26,y+262,'USB power sense',28,'#b85e3b',True)
+  pin_table(s,x+26,y+194,[('USB power sense · ADC_IN10','PC0')],'#b85e3b',52)
 # USB and Power button start the latch; MCU output is documented inside.
 s.line([(220,1790),(220,1960)],'#c3673c',4,False,'end')
 s.text(250,1860,'VBUS / USB POWER',25,'#b85e3b',True)
@@ -109,25 +122,25 @@ s.rect(60,1960,600,370,'#fff','#d9e1e8',16)
 icon(s,'latch',86,1988);s.text(210,2014,'Power latch',34,bold=True)
 s.text(86,2110,'latch low — power off',30,'#207b61',True)
 s.text(86,2155,'latch high — power on',30,'#207b61',True)
-s.text(86,2220,'51 · PC10 · MCU output',30,'#207b61',True)
+pin_table(s,86,2190,[('MCU output','PC10')],'#207b61',48)
 # Four separate buttons aligned along the bottom.
 for title,gpio,x in [('Power button','PA12',60),('Speed / Up','PA8',720),('Unit / Down','PC8',1380),('Zero','PB1',2040)]:
  s.rect(x,2750,600,190,'#fff','#d9e1e8',16)
  icon(s,'button',x+26,2790,100,70)
  s.text(x+150,2818,title,34,bold=True)
- s.text(x+150,2868,f'{PINS[gpio]} · {gpio} · low',32)
+ pin_table(s,x+26,2850,[('Low when pressed',gpio)],'#207b61',42)
 s.line([(220,2750),(220,2330)],'#207b61',4,False,'end')
 s.text(250,2540,'latch high',25,'#207b61',True)
 s.save(ROOT/'assets/hardware.svg')
 # Reusable component pictures; no external assets or fonts.
 for kind in ['battery','micro_b_female','usb_a','usb','charger','latch','sense','adc','sensor','oled','bt','rtc','temp','eeprom','flash','host','bridge','button']:
  a=SVG(140,110,f'Illustrative {kind} component');icon(a,kind,20,20);a.save(ROOT/f'assets/{kind}.svg')
-rows=['# MCU pin reference','', 'Physical pin numbers are for **GD32F103RET6, LQFP64**. Roles describe this board, not all possible alternate functions. TX/RX are named from the MCU. Peripheral package pad numbers are not guessed.','#SOURCE#','| Component | MCU pin | GPIO | Signal / role | Direction at MCU |','| --- | ---: | --- | --- | --- |']
+rows=['# MCU pin reference','', 'MCU pins use GPIO names for the **GD32F103RET6**. Roles describe this board, not all possible alternate functions. TX/RX are named from the MCU.','#SOURCE#','| Component | Function | MCU pin | Direction at MCU |','| --- | --- | --- | --- |']
 for key,title,part,note,side,y,signals in GROUPS:
- for gpio,role,direction in signals:rows.append(f'| {title} | {PINS[gpio]} | {gpio} | {role} | '+{'in':'Input','out':'Output','both':'Bidirectional'}[direction]+' |')
-for gpio,role in [('PC1','ADC_IN11 · battery voltage sense'),('PB7','V4 battery correction input'),('PA11','Charging status')]:rows.append(f'| Battery | {PINS[gpio]} | {gpio} | {role} | Input |')
-rows.append('| USB port (power/programming) | 8 | PC0 | ADC_IN10 · USB power sense | Input |')
-for name,gpio,direction in [('Power button','PA12','Input, active low'),('Speed / Up button','PA8','Input, active low'),('Unit / Down button','PC8','Input, active low'),('Zero button','PB1','Input, active low'),('Power latch','PC10','Output: high holds; low turns power off')]: rows.append(f'| {name} | {PINS[gpio]} | {gpio} | {name} | {direction} |')
+ for gpio,role,direction in signals:rows.append(f'| {title} | {role} | {gpio} | '+{'in':'Input','out':'Output','both':'Bidirectional'}[direction]+' |')
+for gpio,role in [('PC1','ADC_IN11 · battery voltage sense'),('PB7','V4 battery correction input'),('PA11','Charging status')]:rows.append(f'| Battery | {role} | {gpio} | Input |')
+rows.append('| USB port (power/programming) | ADC_IN10 · USB power sense | PC0 | Input |')
+for name,gpio,direction in [('Power button','PA12','Input, active low'),('Speed / Up button','PA8','Input, active low'),('Unit / Down button','PC8','Input, active low'),('Zero button','PB1','Input, active low'),('Power latch','PC10','Output: high holds; low turns power off')]: rows.append(f'| {name} | {name} | {gpio} | {direction} |')
 rows+=['','MCU supply pins: VBAT 1; VDDA 13; VDD 19, 32, 48, 64. Ground: VSSA 12; VSS 18, 31, 47, 63. These are package assignments; this overview does not establish board rail routing or VBAT backup wiring.','','SDA/SCL for the EEPROM and RTC are software-driven GPIO. The OLED uses GPIO-driven four-wire serial signaling, not a hardware SPI peripheral. CS# and RESET# are active low. Power-monitoring GPIO roles are software observations; resistor values and exact charger circuit connections remain unresolved.']
 source='\nPin numbering: [GigaDevice GD32F103xx Rev 2.12, Figure 2-5 and LQFP64 pin table](https://www.gd32mcu.com/data/documents/datasheet/GD32F103xx_Datasheet_Rev2.12.pdf).\n'
 (ROOT/'PINOUT.md').write_text('\n'.join(rows).replace('#SOURCE#',source)+'\n')

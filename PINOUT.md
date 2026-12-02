@@ -1,48 +1,48 @@
 # MCU pin reference
 
-Physical pin numbers are for **GD32F103RET6, LQFP64**. Roles describe this board, not all possible alternate functions. TX/RX are named from the MCU. Peripheral package pad numbers are not guessed.
+MCU pins use GPIO names for the **GD32F103RET6**. Roles describe this board, not all possible alternate functions. TX/RX are named from the MCU.
 
 Pin numbering: [GigaDevice GD32F103xx Rev 2.12, Figure 2-5 and LQFP64 pin table](https://www.gd32mcu.com/data/documents/datasheet/GD32F103xx_Datasheet_Rev2.12.pdf).
 
-| Component | MCU pin | GPIO | Signal / role | Direction at MCU |
-| --- | ---: | --- | --- | --- |
-| Load-cell ADC | 14 | PA0 | DRDY / DOUT / DIN | Bidirectional |
-| Load-cell ADC | 11 | PC3 | SCLK | Output |
-| 128 × 64 OLED | 33 | PB12 | CS# | Output |
-| 128 × 64 OLED | 34 | PB13 | SCLK | Output |
-| 128 × 64 OLED | 35 | PB14 | D/C# | Output |
-| 128 × 64 OLED | 36 | PB15 | SDIN | Output |
-| 128 × 64 OLED | 37 | PC6 | RESET# | Output |
-| Temperature sensor | 49 | PA14 | pulse input | Input |
-| Temperature sensor | 50 | PA15 | control / enable | Output |
-| Bluetooth module | 29 | PB10 | USART2_TX → module RX | Output |
-| Bluetooth module | 30 | PB11 | USART2_RX ← module TX | Input |
-| Bluetooth module | 38 | PC7 | control / reset candidate | Output |
-| Bluetooth module | 40 | PC9 | control output | Output |
-| Bluetooth module | 46 | PA13 | status / interrupt input | Input |
-| Real-time clock | 2 | PC13 | SDA | Bidirectional |
-| Real-time clock | 3 | PC14 | SCL | Output |
-| FLASH (log storage) | 20 | PA4 | CS# | Output |
-| FLASH (log storage) | 21 | PA5 | SPI0_SCK | Output |
-| FLASH (log storage) | 22 | PA6 | SPI0_MISO ← flash SO | Input |
-| FLASH (log storage) | 23 | PA7 | SPI0_MOSI → flash SI | Output |
-| EEPROM (settings) | 26 | PB0 | SDA | Bidirectional |
-| EEPROM (settings) | 25 | PC5 | SCL | Output |
-| EEPROM (settings) | 24 | PC4 | write-protect candidate | Output |
-| USB thumb-drive host | 16 | PA2 | USART1_TX → host RX | Output |
-| USB thumb-drive host | 17 | PA3 | USART1_RX ← host TX | Input |
-| USB thumb-drive host | 15 | PA1 | INT# | Input |
-| USB-UART bridge | 42 | PA9 | USART0_TX → bridge RX | Output |
-| USB-UART bridge | 43 | PA10 | USART0_RX ← bridge TX | Input |
-| Battery | 9 | PC1 | ADC_IN11 · battery voltage sense | Input |
-| Battery | 59 | PB7 | V4 battery correction input | Input |
-| Battery | 44 | PA11 | Charging status | Input |
-| USB port (power/programming) | 8 | PC0 | ADC_IN10 · USB power sense | Input |
-| Power button | 45 | PA12 | Power button | Input, active low |
-| Speed / Up button | 41 | PA8 | Speed / Up button | Input, active low |
-| Unit / Down button | 39 | PC8 | Unit / Down button | Input, active low |
-| Zero button | 27 | PB1 | Zero button | Input, active low |
-| Power latch | 51 | PC10 | Power latch | Output: high holds; low turns power off |
+| Component | Function | MCU pin | Direction at MCU |
+| --- | --- | --- | --- |
+| Load-cell ADC | DRDY / DOUT / DIN | PA0 | Bidirectional |
+| Load-cell ADC | SCLK | PC3 | Output |
+| 128 × 64 OLED | CS# | PB12 | Output |
+| 128 × 64 OLED | SCLK | PB13 | Output |
+| 128 × 64 OLED | D/C# | PB14 | Output |
+| 128 × 64 OLED | SDIN | PB15 | Output |
+| 128 × 64 OLED | RESET# | PC6 | Output |
+| Temperature sensor | pulse input | PA14 | Input |
+| Temperature sensor | control / enable | PA15 | Output |
+| Bluetooth module | USART2_TX → module RX | PB10 | Output |
+| Bluetooth module | USART2_RX ← module TX | PB11 | Input |
+| Bluetooth module | control / reset candidate | PC7 | Output |
+| Bluetooth module | control output | PC9 | Output |
+| Bluetooth module | status / interrupt input | PA13 | Input |
+| Real-time clock | SDA | PC13 | Bidirectional |
+| Real-time clock | SCL | PC14 | Output |
+| FLASH (log storage) | CS# | PA4 | Output |
+| FLASH (log storage) | SPI0_SCK | PA5 | Output |
+| FLASH (log storage) | SPI0_MISO ← flash SO | PA6 | Input |
+| FLASH (log storage) | SPI0_MOSI → flash SI | PA7 | Output |
+| EEPROM (settings) | SDA | PB0 | Bidirectional |
+| EEPROM (settings) | SCL | PC5 | Output |
+| EEPROM (settings) | write-protect candidate | PC4 | Output |
+| USB thumb-drive host | USART1_TX → host RX | PA2 | Output |
+| USB thumb-drive host | USART1_RX ← host TX | PA3 | Input |
+| USB thumb-drive host | INT# | PA1 | Input |
+| USB-UART bridge | USART0_TX → bridge RX | PA9 | Output |
+| USB-UART bridge | USART0_RX ← bridge TX | PA10 | Input |
+| Battery | ADC_IN11 · battery voltage sense | PC1 | Input |
+| Battery | V4 battery correction input | PB7 | Input |
+| Battery | Charging status | PA11 | Input |
+| USB port (power/programming) | ADC_IN10 · USB power sense | PC0 | Input |
+| Power button | Power button | PA12 | Input, active low |
+| Speed / Up button | Speed / Up button | PA8 | Input, active low |
+| Unit / Down button | Unit / Down button | PC8 | Input, active low |
+| Zero button | Zero button | PB1 | Input, active low |
+| Power latch | Power latch | PC10 | Output: high holds; low turns power off |
 
 MCU supply pins: VBAT 1; VDDA 13; VDD 19, 32, 48, 64. Ground: VSSA 12; VSS 18, 31, 47, 63. These are package assignments; this overview does not establish board rail routing or VBAT backup wiring.
 
