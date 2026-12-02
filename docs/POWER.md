@@ -24,6 +24,8 @@ Source: `firmware/src/board_hw.c` and `firmware/src/bringup.c` in the local open
 
 Battery and PC USB VBUS feed the diagram's functional charging/power-path block. The latch and system supply are separate blocks. The diagram does not specify USB bypass, battery isolation, regulator sequencing, component values, or which peripherals lose power when the latch releases. A USB-connected device may remain powered after a hold signal is released; that case is not established by the source documents.
 
-PC1 (pin 9) is battery ADC telemetry; PC0 (pin 8) is external-supply ADC telemetry. PA11 (pin 44) is charging-status input and PB7 (pin 59) affects the V4 battery estimate. The physical sensing networks remain unmapped.
+**PC0 (physical MCU pin 8, ADC0 channel 10) is USB power sense.** The current `battery_hw.c` samples this channel for USB supply presence/loss and passes its filtered value to `ls_supply_loss_update()`. Charging indication additionally requires the measured supply to meet the firmware threshold and PA11 to be low.
+
+PC1 (pin 9, ADC channel 11) measures battery voltage. PA11 (pin 44) is the separate charging-status input; PB7 (pin 59) affects the V4 battery estimate. These signal roles are identified; the physical divider and charger components remain unmapped.
 
 [Back to hardware overview](../README.md)

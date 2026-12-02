@@ -35,7 +35,7 @@ Pin numbering: [GigaDevice GD32F103xx Rev 2.12, Figure 2-5 and LQFP64 pin table]
 | PC USB-to-UART bridge | 42 | PA9 | USART0_TX → bridge RX | Output |
 | PC USB-to-UART bridge | 43 | PA10 | USART0_RX ← bridge TX | Input |
 | Power monitoring | 9 | PC1 | ADC_IN11 · battery sense | Input |
-| Power monitoring | 8 | PC0 | ADC_IN10 · supply sense | Input |
+| Power monitoring | 8 | PC0 | ADC_IN10 · USB power sense | Input |
 | Power monitoring | 44 | PA11 | charging status | Input |
 | Power monitoring | 59 | PB7 | V4 battery correction input | Input |
 | Power button | 45 | PA12 | Power button | Input, active low |

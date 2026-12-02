@@ -15,7 +15,7 @@ GROUPS=[
  ('eeprom','Calibration / settings','Likely 2 KiB · 24Cxx-style','I²C 0x50–0x57 · settings 477 bytes','left',1540,[('PB0','SDA','both'),('PC5','SCL','out'),('PC4','write-protect candidate','out')]),
  ('host','USB thumb-drive host','CH376 family','Exact variant unconfirmed','right',1540,[('PA2','USART1_TX → host RX','out'),('PA3','USART1_RX ← host TX','in'),('PA1','status / INT# candidate','in')]),
  ('bridge','PC USB-to-UART bridge','Exact bridge IC unconfirmed','PC / programming USB data path','left',1850,[('PA9','USART0_TX → bridge RX','out'),('PA10','USART0_RX ← bridge TX','in')]),
- ('sense','Power monitoring','Battery / USB / charger status','Circuit endpoints partly inferred','right',1850,[('PC1','ADC_IN11 · battery sense','in'),('PC0','ADC_IN10 · supply sense','in'),('PA11','charging status','in'),('PB7','V4 battery correction input','in')]),
+ ('sense','Power monitoring','Battery / USB / charger status','Circuit endpoints partly inferred','right',1850,[('PC1','ADC_IN11 · battery sense','in'),('PC0','ADC_IN10 · USB power sense','in'),('PA11','charging status','in'),('PB7','V4 battery correction input','in')]),
 ]
 COLORS={'adc':'#267c92','oled':'#326baf','temp':'#bb622e','bt':'#6753aa','rtc':'#267d77','flash':'#94588c','eeprom':'#9a7728','host':'#326baf','bridge':'#326baf','sense':'#b85e3b'}
 class SVG:

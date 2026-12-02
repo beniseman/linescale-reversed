@@ -23,7 +23,7 @@ Component inventory from 2026-11-15; latch and OLED interpretation updated 2026-
 | USB-to-UART bridge | **Exact bridge IC unknown** | USB serial workflow and MCU UART route established; vendor driver package does not by itself establish the installed chip | [Vendor update guide](https://github.com/beniseman/open-linescale/blob/main/outputs/linescale-research/references/official-update-guide.pdf), [serial-output investigation](https://github.com/beniseman/open-linescale/blob/main/outputs/SERIAL-DEBUG.md). Keep USB bridge behavior separate from MCU UART signaling. |
 | Charger and battery protection | **Exact parts unknown** | PA11/PC0/PC1/PB7 status and telemetry recovered; circuit endpoints unmeasured | [Power and battery behavior](https://github.com/beniseman/open-linescale/blob/main/outputs/GPIO-BEHAVIOR.md), [shutdown/recovery requirements](https://github.com/beniseman/open-linescale/blob/main/outputs/FLASH-TEST-PLAN.md). Charger circuitry and exact device identities remain unresolved. Power-latch behavior is separately confirmed below. |
 | Battery | Rechargeable battery; exact pack specification not established here | Separate source in the diagram | Battery estimate uses PC1 / ADC_IN11; pack and protection details remain unresolved. |
-| PC USB power | USB VBUS, distinct from the USB data path and thumb-drive host port | Separate input in the diagram | PC0 / ADC_IN10 supplies external-power telemetry; exact power-path topology remains unresolved. |
+| PC USB power | USB VBUS, distinct from the USB data path and thumb-drive host port | Separate input in the diagram | **PC0, MCU pin 8 / ADC_IN10: USB power sense.** Firmware detects USB supply presence/loss from this input; exact divider components remain unidentified. |
 | Power latch | Exact discrete circuit / IC unknown | **Power starts it and PC10 holds it on: owner-confirmed through use, 2026-12-02** | [Power and buttons](docs/POWER.md). PC10 high holds; low releases. Confirmation does not identify the transistor-level circuit. |
 | Four physical buttons | Power, Speed / Up, Unit / Down, Zero | Active-low GPIO inputs in current firmware | PA12 pin 45; PA8 pin 41; PC8 pin 39; PB1 pin 27. Power also triggers startup of the hardware latch. |
 
@@ -68,7 +68,7 @@ Names below use GD32 USART numbering. Earlier analysis exports sometimes use STM
 | OLED reset/control | PC6 | Low, millisecond delay(200), high in all three OLED initializers |
 | Power / navigation / navigation / zero buttons | PA12 / PA8 / PC8 / PB1 | Active-low inputs inferred from scanning code |
 | Temperature pulse / control | PA14 / PA15 | Corroborated in three releases; NST1001-compatible transfer function; exact part unconfirmed |
-| Battery / external-supply analog inputs | PC1 / PC0 | Channel 11 / 10; software use corroborated; actual divider circuits unverified |
+| Battery / USB power sense | PC1 (pin 9) / PC0 (pin 8) | ADC channels 11 / 10; USB presence/loss uses PC0. Actual divider components unverified |
 | Charging display / V4 battery correction inputs | PA11 / PB7 | PA11 display branch in all three; PB7 correction only in V4 |
 | Power-latch hold | PC10 (LQFP64 pin 51) | High holds power; low releases. Owner confirmed behavior through use on 2026-12-02; transistor-level circuit and parts are unidentified |
 | RTC software-I2C data / clock | PC13 / PC14 | V4 GPIO operations and 0xA2/0xA3 transactions; device address 0x51, exact part unconfirmed |
