@@ -11,8 +11,8 @@ GROUPS=[
  ('temp','Temperature sensor','NST1001-compatible','Exact part unconfirmed','left',920,[('PA14','pulse input','in'),('PA15','control / enable','out')]),
  ('bt','Bluetooth module','HY-40R204PC · CC2640R2F','Module control roles partly inferred','right',920,[('PB10','USART2_TX → module RX','out'),('PB11','USART2_RX ← module TX','in'),('PC7','control / reset candidate','out'),('PC9','control output','out'),('PA13','status / interrupt input','in')]),
  ('rtc','Real-time clock','PCF8563-compatible','Software I²C · address 0x51','left',1230,[('PC13','SDA','both'),('PC14','SCL','out')]),
- ('flash','Log storage','8 / 16 MiB supported · SPI NOR','100 log slots · 7.37 MB allocated','right',1230,[('PA4','CS#','out'),('PA5','SPI0_SCK','out'),('PA6','SPI0_MISO ← flash SO','in'),('PA7','SPI0_MOSI → flash SI','out')]),
- ('eeprom','Calibration / settings','Likely 2 KiB · 24Cxx-style','I²C 0x50–0x57 · settings 477 bytes','left',1540,[('PB0','SDA','both'),('PC5','SCL','out'),('PC4','write-protect candidate','out')]),
+ ('flash','FLASH','8 / 16 MiB supported · SPI NOR','100 log slots · 7.37 MB allocated','right',1230,[('PA4','CS#','out'),('PA5','SPI0_SCK','out'),('PA6','SPI0_MISO ← flash SO','in'),('PA7','SPI0_MOSI → flash SI','out')]),
+ ('eeprom','EEPROM (settings)','Likely 2 KiB · 24Cxx-style','I²C 0x50–0x57 · settings 477 bytes','left',1540,[('PB0','SDA','both'),('PC5','SCL','out'),('PC4','write-protect candidate','out')]),
  ('host','USB thumb-drive host','CH376 family','Exact variant unconfirmed','right',1540,[('PA2','USART1_TX → host RX','out'),('PA3','USART1_RX ← host TX','in'),('PA1','status / INT# candidate','in')]),
  ('bridge','USB-UART bridge','Exact bridge IC unconfirmed','PC / programming USB data path','left',1850,[('PA9','USART0_TX → bridge RX','out'),('PA10','USART0_RX ← bridge TX','in')]),
 ]
@@ -73,8 +73,8 @@ for key,title,part,note,side,old_y,signals in GROUPS:
  x,y=layout[key];c=COLORS[key]
  s.rect(x,y,600,370,'#fff','#d8e1e9',16);icon(s,key,x+26,y+28)
  s.text(x+150,y+54,title,32,bold=True)
- s.text(x+26,y+124,part,28)
- s.text(x+26,y+160,note,26)
+ if "unconfirmed" not in part: s.text(x+26,y+124,part,28)
+ if key not in {"oled", "adc", "temp", "bt", "host"}: s.text(x+26,y+160,note,26)
  for i,(gpio,role,direction) in enumerate(signals):
   s.text(x+26,y+208+i*34,f'{PINS[gpio]} · {gpio} · {role}',28,c,True)
 # Compact MCU, without connection wires.

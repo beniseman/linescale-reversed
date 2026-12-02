@@ -22,13 +22,13 @@ Pin numbering: [GigaDevice GD32F103xx Rev 2.12, Figure 2-5 and LQFP64 pin table]
 | Bluetooth module | 46 | PA13 | status / interrupt input | Input |
 | Real-time clock | 2 | PC13 | SDA | Bidirectional |
 | Real-time clock | 3 | PC14 | SCL | Output |
-| Log storage | 20 | PA4 | CS# | Output |
-| Log storage | 21 | PA5 | SPI0_SCK | Output |
-| Log storage | 22 | PA6 | SPI0_MISO ← flash SO | Input |
-| Log storage | 23 | PA7 | SPI0_MOSI → flash SI | Output |
-| Calibration / settings | 26 | PB0 | SDA | Bidirectional |
-| Calibration / settings | 25 | PC5 | SCL | Output |
-| Calibration / settings | 24 | PC4 | write-protect candidate | Output |
+| FLASH | 20 | PA4 | CS# | Output |
+| FLASH | 21 | PA5 | SPI0_SCK | Output |
+| FLASH | 22 | PA6 | SPI0_MISO ← flash SO | Input |
+| FLASH | 23 | PA7 | SPI0_MOSI → flash SI | Output |
+| EEPROM (settings) | 26 | PB0 | SDA | Bidirectional |
+| EEPROM (settings) | 25 | PC5 | SCL | Output |
+| EEPROM (settings) | 24 | PC4 | write-protect candidate | Output |
 | USB thumb-drive host | 16 | PA2 | USART1_TX → host RX | Output |
 | USB thumb-drive host | 17 | PA3 | USART1_RX ← host TX | Input |
 | USB thumb-drive host | 15 | PA1 | status / INT# candidate | Input |

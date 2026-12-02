@@ -11,24 +11,18 @@ Hardware exploration of the LineScale 3i: components, processor connections, pow
 
 | Part | Pins | Datasheet |
 | --- | --- | --- |
-| <sub>MAIN PROCESSOR</sub><br>**GigaDevice GD32F103RET6** | LQFP64 · 64 pins<br>MCU connections listed below | [GD32F103xx — English PDF](https://www.gd32mcu.com/data/documents/datasheet/GD32F103xx_Datasheet_Rev2.12.pdf) |
-| <sub>128 × 64 OLED</sub><br>**SSD1306/SSD1309-style interface** | 33 · PB12 · CS#<br>34 · PB13 · SCLK<br>35 · PB14 · D/C#<br>36 · PB15 · SDIN<br>37 · PC6 · RESET# | [SSD1306](https://cdn-shop.adafruit.com/datasheets/SSD1306.pdf) · [SSD1309](https://seengreat.com/upload/file/2024/158/SSD1309Datasheet.pdf)<br>English PDFs; interface references, exact controller unconfirmed. |
-| <sub>LOAD-CELL ADC</sub><br>**Chipsea CS1237-SO** | 14 · PA0 · DRDY / DOUT / DIN<br>11 · PC3 · SCLK | [CS1237 — English translation](https://crossic.com/wp-content/uploads/2022/09/DS_CS1237_V1.1_CN_1630303167689.1_CN.zh-CN.en_.pdf)<br>Machine translation of the manufacturer’s datasheet. |
-| <sub>TEMPERATURE SENSOR</sub><br>**NST1001-compatible** | 49 · PA14 · pulse input<br>50 · PA15 · control / enable | [NST1001 — English PDF](https://www.novosns.com/en/datasheet/NST1001-QTZB/NST1001.pdf)<br>Compatibility reference; exact part unconfirmed. |
-| <sub>REAL-TIME CLOCK</sub><br>**PCF8563-compatible** | 2 · PC13 · SDA<br>3 · PC14 · SCL | [PCF8563 — English PDF](https://www.nxp.com/docs/en/data-sheet/PCF8563.pdf)<br>Compatibility reference; exact part unconfirmed. |
-| <sub>CALIBRATION / SETTINGS</sub><br>**Likely 2 KiB · 24Cxx-style EEPROM** | 26 · PB0 · SDA<br>25 · PC5 · SCL<br>24 · PC4 · write-protect candidate | — Exact part unknown. |
-| <sub>BATTERY</sub><br>**Rechargeable battery** | BAT+ / BAT−<br>9 · PC1 · ADC_IN11 · battery voltage sense<br>59 · PB7 · V4 battery correction input<br>44 · PA11 · charging status | — Exact pack unknown. |
-| <sub>USB-UART BRIDGE</sub><br>**Exact bridge IC unknown** | 42 · PA9 · USART0_TX → bridge RX<br>43 · PA10 · USART0_RX ← bridge TX | — Exact part unknown. |
-| <sub>BLUETOOTH MODULE</sub><br>**HY-40R204PC · CC2640R2F** | 29 · PB10 · USART2_TX → module RX<br>30 · PB11 · USART2_RX ← module TX<br>38 · PC7 · control / reset candidate<br>40 · PC9 · control output<br>46 · PA13 · status / interrupt input | [HY-40R204PC — English module specifications](https://fccid.io/2ADXE-HY-40R204PC/User-Manual/User-Manual-3632817.pdf)<br>[CC2640R2F — English datasheet](https://www.ti.com/lit/ds/symlink/cc2640r2f.pdf) |
-| <sub>USB PORT</sub><br>**Micro-B receptacle** | D+ / D− → USB-UART bridge<br>VBUS → power latch · latch high<br>8 · PC0 · ADC_IN10 · USB power sense | — Exact connector unknown. |
-| <sub>LOG STORAGE</sub><br>**SPI NOR flash · 8 / 16 MiB supported** | 20 · PA4 · CS#<br>21 · PA5 · SPI0_SCK<br>22 · PA6 · SPI0_MISO ← flash SO<br>23 · PA7 · SPI0_MOSI → flash SI | — Exact part unknown. |
-| <sub>POWER LATCH</sub><br>**Latch circuit** | 51 · PC10 · MCU output<br>Latch low · power off<br>Latch high · power on | — Exact circuit / parts unknown. |
-| <sub>USB THUMB-DRIVE HOST</sub><br>**WCH CH376 family** | 16 · PA2 · USART1_TX → host RX<br>17 · PA3 · USART1_RX ← host TX<br>15 · PA1 · status / INT# candidate | [CH376 — English PDF](https://robu-prod-media.s3.ap-south-1.amazonaws.com/uploads/2020/09/CH376S-USB-Module-U-Disk-Read-Write-Module-1.pdf)<br>Family reference; exact variant unconfirmed. |
-| <sub>USB PORT FOR THUMB DRIVE</sub><br>**Micro-B receptacle** | D+ / D− → USB thumb-drive host<br>supplies 5v | — Exact connector unknown. |
-| <sub>POWER BUTTON</sub><br>**Push button** | 45 · PA12 · low<br>Press → latch high | — Exact switch unknown. |
-| <sub>SPEED / UP</sub><br>**Push button** | 41 · PA8 · low | — Exact switch unknown. |
-| <sub>UNIT / DOWN</sub><br>**Push button** | 39 · PC8 · low | — Exact switch unknown. |
-| <sub>ZERO</sub><br>**Push button** | 27 · PB1 · low | — Exact switch unknown. |
+| <sub>MAIN PROCESSOR</sub><br>**GigaDevice GD32F103RET6** | LQFP64 · 64 pins<br>MCU connections listed below | [GD32F103xx — PDF](https://www.gd32mcu.com/data/documents/datasheet/GD32F103xx_Datasheet_Rev2.12.pdf) |
+| <sub>128 × 64 OLED</sub><br>**SSD1306/SSD1309-style interface** | 33 · PB12 · CS#<br>34 · PB13 · SCLK<br>35 · PB14 · D/C#<br>36 · PB15 · SDIN<br>37 · PC6 · RESET# | [SSD1306](https://cdn-shop.adafruit.com/datasheets/SSD1306.pdf) · [SSD1309](https://seengreat.com/upload/file/2024/158/SSD1309Datasheet.pdf)<br>Interface references, exact controller unconfirmed. |
+| <sub>LOAD-CELL ADC</sub><br>**Chipsea CS1237-SO** | 14 · PA0 · DRDY / DOUT / DIN<br>11 · PC3 · SCLK | [CS1237 — translation](https://crossic.com/wp-content/uploads/2022/09/DS_CS1237_V1.1_CN_1630303167689.1_CN.zh-CN.en_.pdf)<br>Machine translation of the manufacturer’s datasheet. |
+| <sub>TEMPERATURE SENSOR</sub><br>**NST1001-compatible** | 49 · PA14 · pulse input<br>50 · PA15 · control / enable | [NST1001 — PDF](https://www.novosns.com/en/datasheet/NST1001-QTZB/NST1001.pdf)<br>Compatibility reference; exact part unconfirmed. |
+| <sub>REAL-TIME CLOCK</sub><br>**PCF8563-compatible** | 2 · PC13 · SDA<br>3 · PC14 · SCL | [PCF8563 — PDF](https://www.nxp.com/docs/en/data-sheet/PCF8563.pdf)<br>Compatibility reference; exact part unconfirmed. |
+| <sub>EEPROM (settings)</sub><br>**Likely 2 KiB · 24Cxx-style EEPROM** | 26 · PB0 · SDA<br>25 · PC5 · SCL<br>24 · PC4 · write-protect candidate | Exact part unknown. |
+| <sub>BATTERY</sub><br>**Rechargeable battery** | 9 · PC1 · ADC_IN11 · battery voltage sense<br>59 · PB7 · V4 battery correction input<br>44 · PA11 · charging status | Exact pack unknown. |
+| <sub>USB-UART BRIDGE</sub><br>**Exact bridge IC unknown** | 42 · PA9 · USART0_TX → bridge RX<br>43 · PA10 · USART0_RX ← bridge TX | Exact part unknown. |
+| <sub>BLUETOOTH MODULE</sub><br>**HY-40R204PC · CC2640R2F** | 29 · PB10 · USART2_TX → module RX<br>30 · PB11 · USART2_RX ← module TX<br>38 · PC7 · control / reset candidate<br>40 · PC9 · control output<br>46 · PA13 · status / interrupt input | [HY-40R204PC — module specifications](https://fccid.io/2ADXE-HY-40R204PC/User-Manual/User-Manual-3632817.pdf)<br>[CC2640R2F — datasheet](https://www.ti.com/lit/ds/symlink/cc2640r2f.pdf) |
+| <sub>FLASH</sub><br>**SPI NOR flash · 8 / 16 MiB supported** | 20 · PA4 · CS#<br>21 · PA5 · SPI0_SCK<br>22 · PA6 · SPI0_MISO ← flash SO<br>23 · PA7 · SPI0_MOSI → flash SI | Exact part unknown. |
+| <sub>POWER LATCH</sub><br>**Latch circuit** | 51 · PC10 · MCU output<br>Latch low · power off<br>Latch high · power on | Exact circuit / parts unknown. |
+| <sub>USB THUMB-DRIVE HOST</sub><br>**WCH CH376 family** | 16 · PA2 · USART1_TX → host RX<br>17 · PA3 · USART1_RX ← host TX<br>15 · PA1 · status / INT# candidate | [CH376 — PDF](https://robu-prod-media.s3.ap-south-1.amazonaws.com/uploads/2020/09/CH376S-USB-Module-U-Disk-Read-Write-Module-1.pdf)<br>Family reference; exact variant unconfirmed. |
 
 ## Power latch and four buttons
 
