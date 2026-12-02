@@ -68,10 +68,8 @@ def tint(color,amount):
 
 def pin_table(s,x,y,rows,color,row_height=32,width=548):
  left=width-138
- s.text(x+12,y+22,'FUNCTION',20,'#536174',True)
- s.text(x+left+12,y+22,'MCU PIN',20,'#536174',True)
  for i,(role,gpio) in enumerate(rows):
-  yy=y+30+i*row_height
+  yy=y+i*row_height
   s.rect(x,yy,left,row_height,'#ffffff' if i%2==0 else '#e7ebef',r=0)
   s.rect(x+left,yy,138,row_height,tint(color,.83 if i%2==0 else .62),r=0)
   parts=role.split('\n')
@@ -120,9 +118,8 @@ s.text(250,1860,'VBUS / USB POWER',25,'#b85e3b',True)
 s.text(250,1898,'latch high',24)
 s.rect(60,1960,600,370,'#fff','#d9e1e8',16)
 icon(s,'latch',86,1988);s.text(210,2014,'Power latch',34,bold=True)
-s.text(86,2110,'latch low — power off',30,'#207b61',True)
-s.text(86,2155,'latch high — power on',30,'#207b61',True)
-pin_table(s,86,2190,[('MCU output','PC10')],'#207b61',48)
+s.text(86,2110,'active high',30,'#207b61',True)
+pin_table(s,86,2150,[('Latch control','PC10')],'#207b61',48)
 # Four separate buttons aligned along the bottom.
 for title,gpio,x in [('Power button','PA12',60),('Speed / Up','PA8',720),('Unit / Down','PC8',1380),('Zero','PB1',2040)]:
  s.rect(x,2750,600,190,'#fff','#d9e1e8',16)
