@@ -26,52 +26,82 @@ Hardware exploration of the LineScale 3i: components, processor connections, pow
 
 ## EEPROM (settings)
 
-| Offset (hex, byte position from zero) | Meaning | Captured value | How to read |
-| --- | --- | --- | --- |
-| 000–001 | Initialization markers | 55 AA, as expected by the vendor initialization path | Two literal marker bytes, hexadecimal. |
-| 002 | Power-save/lock timeout index | 0 | Single-byte index; not a duration directly. |
-| 003–006 | Relative-zero reference, binary32 | -0.0292205810546875; unit/scaling requires further tracing | IEEE-754 binary32, little-endian. |
-| 007–00A | Calibration acceleration setting | 9792 | Signed 32-bit little-endian integer; two’s complement. Display scaling needs verification. |
-| 00B–00E | User acceleration setting | 9807 | Signed 32-bit little-endian integer; two’s complement. Display scaling needs verification. |
-| 00F | Date format index | 1 | Single-byte index / setting; menu option mapping needs decoding. |
-| 010 | Power-save level | 0 | Single-byte index / setting; menu option mapping needs decoding. |
-| 011 | Auto-zero setting | 2 | Single-byte index / setting; menu option mapping needs decoding. |
-| 012 | Auto-off setting | 0 | Single-byte index / setting; menu option mapping needs decoding. |
-| 013 | Unit index | 2 | Single-byte index / setting; menu option mapping needs decoding. |
-| 014 | Sampling-rate index | 3 | Single-byte index / setting; menu option mapping needs decoding. |
-| 015–018 | Absolute-zero baseline, binary32 | -123.89522552490234; unit/scaling requires further tracing | IEEE-754 binary32, little-endian. |
-| 019 | Absolute/relative selector | 1 | Single-byte selector; option mapping needs decoding. |
-| 01A | Log count | 4 | Single-byte count; metadata, not a read of actual logs. |
-| 01B | Overwrite index | 0 | Single-byte index. |
-| 01C | Logging setting | 0 | Single-byte setting; option mapping needs decoding. |
-| 01D | Overwrite setting | 0 | Single-byte setting; option mapping needs decoding. |
-| 01E | UART index | 3 | Single-byte baud-rate index, not the baud rate itself. |
-| 03F–04A | Cached Bluetooth address | 12-byte text field exists; omitted here to avoid exposing an identifier. It need not equal the current module address. | 12-byte text field. |
-| 04B–066 | Seven reference-load calibration entries, signed 32-bit | 0, 500, 1000, 1500, 2000, 2500, 3000; exact unit/scale not yet confirmed | Seven signed 32-bit little-endian integers; two’s complement. Example: `F4 01 00 00` at `0x04F–0x052` = 500. |
-| 067–082 | Seven corresponding raw ADC calibration entries, signed 32-bit | 38856, 141713, 244571, 347696, 451027, 554625, 658260 | Seven signed 32-bit little-endian integers; two’s complement, paired with the reference loads. |
-| 083–086 | Calibration gain, IEEE-754 binary32 | 1.0 | IEEE-754 binary32, little-endian: `00 00 80 3F` = 1.0. |
-| 08B | Single/continuous selection | 1 | Single-byte setting; numeric meaning remains uncertain. |
-| 08C | Peak setting | 0 | Single-byte setting; numeric meaning remains uncertain. |
-| 08D | Overload selection | 0 | Single-byte setting; numeric meaning remains uncertain. |
-| 08E | Calibration status | 0 | Single-byte setting; numeric meaning remains uncertain. |
-| 09F | Vendor checksum | `0x01`. Matching it requires seed contribution `0xCB`; the actual MCU-derived seed was not captured, so **checksum unverified**. | Initialize an 8-bit accumulator with the bitwise OR of the low and high bytes of the 16-bit device-code-derived seed. For each offset `i` from `0x000` through `0x09D`, add `(byte[i] XOR i)` modulo 256. Store the result at `0x09F`. `0x09E` and all bytes after `0x09F` are excluded. This weak checksum cannot prove calibration accuracy. |
-| 0A0–0A3 | Maximum-load raw value | 553 | Signed 32-bit little-endian integer; two’s complement. Display scaling needs code mapping. |
-| 0A4 | Maximum-load decimal index | 2 | Single-byte index; display mapping needs verification. |
-| 0A5 | Maximum-load unit code | 2 | Single-byte unit code; unit mapping needs verification. |
-| 0A6 | Maximum-load date byte 1 | 25 | Single byte; calendar / year interpretation needs code mapping. |
-| 0A7 | Maximum-load date byte 2 | 3 | Single byte; calendar / year interpretation needs code mapping. |
-| 0A8 | Maximum-load date byte 3 | 13 | Single byte; calendar / year interpretation needs code mapping. |
-| 0A9 | Last-calibration date byte 1 | 0 | Single byte. The combined 0/0/0 date is invalid; absent-date / sentinel interpretation unconfirmed. |
-| 0AA | Last-calibration date byte 2 | 0 | Single byte. The combined 0/0/0 date is invalid; absent-date / sentinel interpretation unconfirmed. |
-| 0AB | Last-calibration date byte 3 | 0 | Single byte. The combined 0/0/0 date is invalid; absent-date / sentinel interpretation unconfirmed. |
-| 0AC | Display rotation | 0 | Single-byte setting; rotation mapping unconfirmed. |
-| 0AD | Advertising option | 0 | Single-byte option; numeric meaning unconfirmed. |
-| 0AE | Bluetooth disable flag | 0 | Single-byte flag; zero means Bluetooth enabled. |
-| 0B9–0E8 | Load-shift time table, 12 × 32-bit | All zero | 12 × 32-bit little-endian integers; four sampling-rate rows × three unit columns. Time unit not established here. |
-| 0E9–118 | Load-shift threshold table, 12 × 32-bit | All zero | 12 × 32-bit little-endian integer thresholds; four sampling-rate rows × three unit columns. |
-| 119–148 | Capture-start threshold table, 12 × 32-bit | All one | 12 × 32-bit little-endian integer thresholds; four sampling-rate rows × three unit columns. |
-| 149–178 | Capture-end threshold table, 12 × 32-bit | All zero | 12 × 32-bit little-endian integer thresholds; four sampling-rate rows × three unit columns. |
-| 179–190 | Minimum log duration, 12 × 16-bit | All one second | 12 × 16-bit little-endian durations in seconds; four sampling-rate rows × three unit columns. |
-| 191–1A8 | Pre-trigger duration, 12 × 16-bit | All zero seconds | 12 × 16-bit little-endian durations in seconds; four sampling-rate rows × three unit columns. |
-| 1A9–1C0 | Maximum log duration, 12 × 16-bit | All one second; investigate configuration/version before assigning operational meaning. | 12 × 16-bit little-endian durations in seconds; four sampling-rate rows × three unit columns. |
-| Other offsets | Undecoded fields | Retained in the exact capture, including `0x1C1–0x1DC`. | Preserve unknown bytes. Settings contain log metadata, not the separate stored log data. |
+| Offset (hex, byte position from zero) | Meaning | Format |
+| --- | --- | --- |
+| 000–001 | Initialization markers | `uint8_t[2]` · Initialization markers `55 AA` (hexadecimal). |
+| 002 | Power-save/lock timeout index | `uint8_t` · Index; not a duration directly. |
+| 003–006 | Relative-zero reference, binary32 | `IEEE-754 binary32` · 32-bit float, little-endian. |
+| 007–00A | Calibration acceleration setting | `int32_t` · Little-endian, two’s complement. Display scaling needs verification. |
+| 00B–00E | User acceleration setting | `int32_t` · Little-endian, two’s complement. Display scaling needs verification. |
+| 00F | Date format index | `uint8_t` · Index / setting; menu option mapping needs decoding. |
+| 010 | Power-save level | `uint8_t` · Index / setting; menu option mapping needs decoding. |
+| 011 | Auto-zero setting | `uint8_t` · Index / setting; menu option mapping needs decoding. |
+| 012 | Auto-off setting | `uint8_t` · Index / setting; menu option mapping needs decoding. |
+| 013 | Unit index | `uint8_t` · Index / setting; menu option mapping needs decoding. |
+| 014 | Sampling-rate index | `uint8_t` · Index / setting; menu option mapping needs decoding. |
+| 015–018 | Absolute-zero baseline, binary32 | `IEEE-754 binary32` · 32-bit float, little-endian. |
+| 019 | Absolute/relative selector | `uint8_t` · Selector; option mapping needs decoding. |
+| 01A | Log count | `uint8_t` · Count; metadata, not a read of actual logs. |
+| 01B | Overwrite index | `uint8_t` · Index. |
+| 01C | Logging setting | `uint8_t` · Setting; option mapping needs decoding. |
+| 01D | Overwrite setting | `uint8_t` · Setting; option mapping needs decoding. |
+| 01E | UART index | `uint8_t` · Baud-rate index, not the baud rate itself. |
+| 03F–04A | Cached Bluetooth address | `char[12]` · Text field. |
+| 04B–066 | Seven reference-load calibration entries (kgf), signed 32-bit | `int32_t[7]` · Whole kgf, little-endian, two’s complement. The vendor calibration prompt displays kgf with no decimal places and saves the entered values directly. |
+| 067–082 | Seven corresponding raw ADC calibration entries, signed 32-bit | `int32_t[7]` · Little-endian, two’s complement; paired with the reference loads. |
+| 083–086 | Calibration gain, IEEE-754 binary32 | `IEEE-754 binary32` · 32-bit float, little-endian. |
+| 08B | Single/continuous selection | `uint8_t` · Setting; numeric meaning remains uncertain. |
+| 08C | Peak setting | `uint8_t` · Setting; numeric meaning remains uncertain. |
+| 08D | Overload selection | `uint8_t` · Setting; numeric meaning remains uncertain. |
+| 08E | Calibration status | `uint8_t` · Setting; numeric meaning remains uncertain. |
+| 09F | Vendor checksum | `uint8_t` · Initialize an 8-bit accumulator with the bitwise OR of the low and high bytes of the 16-bit device-code-derived seed. For each offset `i` from `0x000` through `0x09D`, add `(byte[i] XOR i)` modulo 256. Store the result at `0x09F`. `0x09E` and all bytes after `0x09F` are excluded. This weak checksum cannot prove calibration accuracy. |
+| 0A0–0A3 | Maximum-load raw value | `int32_t` · Little-endian, two’s complement. Display scaling needs code mapping. |
+| 0A4 | Maximum-load decimal index | `uint8_t` · Index; display mapping needs verification. |
+| 0A5 | Maximum-load unit code | `uint8_t` · Unit code; unit mapping needs verification. |
+| 0A6 | Maximum-load date byte 1 | `uint8_t` · calendar / year interpretation needs code mapping. |
+| 0A7 | Maximum-load date byte 2 | `uint8_t` · calendar / year interpretation needs code mapping. |
+| 0A8 | Maximum-load date byte 3 | `uint8_t` · calendar / year interpretation needs code mapping. |
+| 0A9 | Last-calibration date byte 1 | `uint8_t` · Date byte; calendar / sentinel interpretation unconfirmed. |
+| 0AA | Last-calibration date byte 2 | `uint8_t` · Date byte; calendar / sentinel interpretation unconfirmed. |
+| 0AB | Last-calibration date byte 3 | `uint8_t` · Date byte; calendar / sentinel interpretation unconfirmed. |
+| 0AC | Display rotation | `uint8_t` · Setting; rotation mapping unconfirmed. |
+| 0AD | Advertising option | `uint8_t` · Option; numeric meaning unconfirmed. |
+| 0AE | Bluetooth disable flag | `uint8_t` · Flag; zero means Bluetooth enabled. |
+| 0B9–0E8 | Load-shift time table, 12 × 32-bit | `12 × 32-bit integer` · Little-endian; four sampling-rate rows × three unit columns. Time unit not established here. |
+| 0E9–118 | Load-shift threshold table, 12 × 32-bit | `12 × 32-bit integer` · Little-endian thresholds; four sampling-rate rows × three unit columns. |
+| 119–148 | Capture-start threshold table, 12 × 32-bit | `12 × 32-bit integer` · Little-endian thresholds; four sampling-rate rows × three unit columns. |
+| 149–178 | Capture-end threshold table, 12 × 32-bit | `12 × 32-bit integer` · Little-endian thresholds; four sampling-rate rows × three unit columns. |
+| 179–190 | Minimum log duration, 12 × 16-bit | `12 × 16-bit integer` · Little-endian durations in seconds; four sampling-rate rows × three unit columns. |
+| 191–1A8 | Pre-trigger duration, 12 × 16-bit | `12 × 16-bit integer` · Little-endian durations in seconds; four sampling-rate rows × three unit columns. |
+| 1A9–1C0 | Maximum log duration, 12 × 16-bit | `12 × 16-bit integer` · Little-endian durations in seconds; four sampling-rate rows × three unit columns. |
+| Other offsets | Undecoded fields | Preserve unknown bytes. Settings contain log metadata, not the separate stored log data. |
+
+## FLASH (log storage)
+
+The vendor V4.240 firmware divides external SPI flash into **100 fixed log slots of 72 KiB each**. Each slot spans **18 × 4 KiB erase sectors**. Together they occupy **7,372,800 bytes (7.03125 MiB)**, from `0x000000` through `0x707FFF`. Slot `n` starts at `n × 0x12000`, using zero-based slot numbers 0–99. A short recording still occupies one whole slot; a larger supported flash chip does not increase the slot count.
+
+![100 fixed vendor log slots](assets/flash-slots.svg)
+
+### Inside one slot
+
+**Each slot reserves 4 KiB for the header; the V4.240 header itself is 56 bytes.** Pre-trigger and active samples start in separate fixed regions; they do not follow immediately after those 56 bytes.
+
+![One slot divided into header, pre-trigger and active recording regions](assets/flash-slot-detail.svg)
+
+| Slot-relative offset | Allocation | Stored content |
+| --- | --- | --- |
+| `0x00000–0x00FFF` | 4 KiB · sector 0 | Header at `0x00000–0x00037` (56 bytes / 28 words). Remaining 4,040 bytes are outside the header and are not sample storage. |
+| `0x01000–0x04FFF` | 16 KiB · sectors 1–4 | Pre-trigger readings, starting at `0x01000`; physical room for 8,192 two-byte samples. |
+| `0x05000–0x11FFF` | 52 KiB · sectors 5–17 | Active-recording readings, starting at `0x05000`; physical room for 26,624 two-byte samples. |
+
+The header provides recording context: units, decimal scaling, configured sampling rate, recording settings, pre-trigger and active sample counts, and a header checksum. Counts determine how many samples to read from each region; unused space is not part of the recording. The regions' physical capacities exceed the inspected vendor RAM buffers: **3,840 pre-trigger readings and approximately 19,200 active readings**. Those buffer limits are separate from the flash allocation.
+
+### How readings are stored
+
+Each vendor sample is a **signed 16-bit little-endian integer**, already processed by the measurement pipeline. It is not a raw 24-bit ADC conversion or text. Interpret the signed integer using the header's decimal places and unit: for example, integer `1234` with two decimal places and unit kN means **12.34 kN**. Samples occupy two bytes each, with no observed sample-to-sample compression or individual timestamps; nominal sample spacing comes from the stored sampling rate.
+
+Before a trigger, the vendor retains recent samples in a circular RAM buffer. It collects active samples in a separate RAM buffer, then saves the completed recording as header, pre-trigger data and active data. The recovered saver writes these three regions in that order. Flash programming uses 256-byte pages and sector-preserving write helpers for 4 KiB erases. An unfinished recording remains dependent on RAM and can be lost on power-off.
+
+The vendor fills up to 100 slots. With overwrite disabled it stops allocating new slots when full; with overwrite enabled its replacement index cycles through the slots. EEPROM holds the log-count and overwrite-index metadata; the recordings themselves live in SPI flash. UART and thumb-drive exports read the stored integers and format them as decimal text using the saved unit/scaling metadata.
+
+Sources: [vendor region writer](https://github.com/beniseman/open-linescale/blob/main/outputs/linescale-research/decompiled/0800fe96_log_slot_write_words_by_region.c), [region reader](https://github.com/beniseman/open-linescale/blob/main/outputs/linescale-research/decompiled/0800fee8_log_slot_read_words_by_region.c), [completed-recording saver](https://github.com/beniseman/open-linescale/blob/main/outputs/linescale-research/decompiled/0800ff54_log_save_completed_recording.c), and [logging/storage analysis](https://github.com/beniseman/open-linescale/blob/main/outputs/LOGGING-AND-TRANSFER.md). This section describes the recovered vendor format, not later custom-firmware extensions.
