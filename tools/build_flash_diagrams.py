@@ -28,11 +28,12 @@ for n,c in enumerate(colors):
 text(a,40,242,'Used / unused space within the same allocations',24,True)
 for sector,sectors,used in [(0,1,56),(1,4,3840*2),(5,13,19200*2)]:
  x=40+sector*68;w=sectors*68;occupied=used/4096*68
- a.append(f'<rect x="{x}" y="262" width="{w}" height="66" fill="#fff"/>')
- a.append(f'<rect x="{x+occupied}" y="262" width="{w-occupied}" height="66" fill="#cf6e98"/>')
+ a.append(f'<rect x="{x}" y="262" width="{w}" height="66" fill="{colors[sector]}"/>')
+ a.append(f'<rect x="{x+occupied}" y="262" width="{w-occupied}" height="66" fill="#d4d7dc"/>')
  a.append(f'<rect x="{x}" y="262" width="{w}" height="66" fill="none" stroke="#243449" stroke-width="2"/>')
-box(a,40,352,22,22,'#fff');text(a,74,371,'Used',21)
-box(a,165,352,22,22,'#cf6e98');text(a,199,371,'Unused',21)
+for i,c in enumerate([colors[0],colors[1],colors[5]]):box(a,40+i*24,352,22,22,c)
+text(a,122,371,'Used',21)
+box(a,210,352,22,22,'#d4d7dc');text(a,244,371,'Unused',21)
 text(a,360,371,'3,840 pre-trigger + approximately 19,200 active readings',23)
 text(a,40,417,'Room for 4,352 more pre-trigger + approximately 7,424 more active readings.',24,True)
 text(a,40,454,'Header: 4,040 unused bytes, reserved for metadata. Shorter logs leave more space.',23)
