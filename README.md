@@ -102,10 +102,6 @@ External SPI flash is divided into **100 fixed log slots of 72 KiB each**. Each 
 
 The header provides recording context: units, decimal scaling, configured sampling rate, recording settings, pre-trigger and active sample counts, and a header checksum. Counts determine how many samples to read from each region; unused space is not part of the recording. The physical regions can hold **8,192 pre-trigger readings and 26,624 active readings**. Recording uses up to **3,840 pre-trigger readings and approximately 19,200 active readings**, leaving part of each region unused.
 
-### Unused space within each allocation
-
-![Used and unused space in one log slot](assets/flash-slot-unused.svg)
-
 At 3,840 pre-trigger and approximately 19,200 active readings, the pre-trigger allocation has room for **4,352 more readings**, and the active allocation has room for **approximately 7,424 more readings**: **approximately 11,776 additional two-byte readings** combined. This is physical space, not additional recording capacity enabled by the current format and recording limits. Shorter recordings leave more unused space.
 
 The header allocation leaves **4,040 bytes unused**. That equals 2,020 two-byte readings in size, but it is reserved for the header and is excluded from the additional sample capacity above.

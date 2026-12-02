@@ -18,12 +18,26 @@ text(a,40,850,'Slot n starts at n × 0x12000. Slot numbers here are zero-based.'
 text(a,40,890,'Allocated: 0x000000–0x707FFF · 7,372,800 bytes · 7.03125 MiB',24,True)
 text(a,40,925,'Remaining chip capacity is outside this 100-slot allocation.',22)
 save(a,'flash-slots.svg')
-a=start(1320,780,'One log slot: header, pre-trigger and active recording regions')
+a=start(1320,1080,'One log slot: header, pre-trigger and active recording regions')
 text(a,40,50,'ONE SLOT · 72 KiB',34,True)
 text(a,40,90,'18 sectors; each square represents 4 KiB. Offsets are relative to the slot base.',22)
 colors=['#f1d5a4']+['#bfe0dc']*4+['#c8dbef']*13
 for n,c in enumerate(colors):
- x=40+n*68;box(a,x,130,62,70,c);text(a,x+16,173,str(n),22,True)
+ x=40+n*68;box(a,x,130,68,70,c);text(a,x+16,173,str(n),22,True)
+# Same horizontal byte scale as the sector row above; only allocation borders below.
+text(a,40,242,'Used / unused space within the same allocations',24,True)
+for sector,sectors,used in [(0,1,56),(1,4,3840*2),(5,13,19200*2)]:
+ x=40+sector*68;w=sectors*68;occupied=used/4096*68
+ a.append(f'<rect x="{x}" y="262" width="{w}" height="66" fill="#fff"/>')
+ a.append(f'<rect x="{x+occupied}" y="262" width="{w-occupied}" height="66" fill="#cf6e98"/>')
+ a.append(f'<rect x="{x}" y="262" width="{w}" height="66" fill="none" stroke="#243449" stroke-width="2"/>')
+box(a,40,352,22,22,'#fff');text(a,74,371,'Used',21)
+box(a,165,352,22,22,'#cf6e98');text(a,199,371,'Unused',21)
+text(a,360,371,'3,840 pre-trigger + approximately 19,200 active readings',23)
+text(a,40,417,'Room for 4,352 more pre-trigger + approximately 7,424 more active readings.',24,True)
+text(a,40,454,'Header: 4,040 unused bytes, reserved for metadata. Shorter logs leave more space.',23)
+text(a,40,490,'Additional sample capacity requires changes to recording limits.',22)
+a.append('<g transform="translate(0,300)">')
 for y,c,title,detail in [(240,colors[0],'HEADER · sector 0 · 4 KiB','+0x00000–0x00FFF · 56 bytes written for the header'),(340,colors[1],'PRE-TRIGGER · sectors 1–4 · 16 KiB','+0x01000–0x04FFF · room for 8,192 two-byte samples'),(440,colors[5],'ACTIVE RECORDING · sectors 5–17 · 52 KiB','+0x05000–0x11FFF · room for 26,624 two-byte samples')]:
  box(a,40,y,28,28,c);text(a,90,y+25,title,26,True);text(a,90,y+64,detail,23)
 text(a,40,575,'Header sector detail (expanded; not to scale)',26,True)
@@ -31,26 +45,6 @@ box(a,40,605,350,80,colors[0]);box(a,390,605,874,80,'#fff')
 text(a,60,637,'56-byte header',24,True);text(a,60,670,'+0x0000–0x0037',22)
 text(a,420,637,'4,040 bytes outside the header',24,True);text(a,420,670,'+0x0038–0x0FFF · not sample storage',22)
 text(a,40,735,'Region capacity is not recording length: saved counts identify the valid samples.',23)
+a.append('</g>')
 save(a,'flash-slot-detail.svg')
-# Allocation-relative bars: each full bar represents its own region's capacity.
-a=start(1320,900,'Unused space within one log slot')
-text(a,40,50,'ONE SLOT · used and unused space',34,True)
-text(a,40,90,'At 3,840 pre-trigger and approximately 19,200 active readings; two bytes per reading.',23)
-box(a,40,118,26,26,'#cf6e98');text(a,80,140,'Unused space',22)
-text(a,400,140,'Each bar spans its own allocation; other colors mark occupied space.',22)
-regions=[
- (195,'HEADER · 4,096 bytes',4096,56,'#f1d5a4','56 bytes used','4,040 bytes unused','Reserved header space; not available for readings in this layout.'),
- (405,'PRE-TRIGGER · 16,384 bytes',16384,3840*2,'#bfe0dc','7,680 bytes used · 3,840 readings','8,704 bytes unused','Space for 4,352 more two-byte readings within this allocation.'),
- (615,'ACTIVE RECORDING · 53,248 bytes',53248,19200*2,'#c8dbef','Approximately 38,400 bytes used · 19,200 readings','Approximately 14,848 bytes unused','Space for approximately 7,424 more two-byte readings within this allocation.')]
-for y,title,capacity,used,color,used_label,free_label,extra in regions:
- text(a,40,y,title,26,True)
- width=1240*used/capacity
- box(a,40,y+24,1240,52,'#cf6e98')
- box(a,40,y+24,width,52,color)
- text(a,40,y+112,used_label,23)
- text(a,730,y+112,free_label,23)
- text(a,40,y+153,extra,24,True)
-text(a,40,845,'Combined sample regions: space for approximately 11,776 additional readings.',25,True)
-text(a,40,880,'Physical room only: using it would require changes to recording limits. Shorter logs leave more unused space.',22)
-save(a,'flash-slot-unused.svg')
-print('Built flash-slots.svg, flash-slot-detail.svg and flash-slot-unused.svg')
+print('Built flash-slots.svg and flash-slot-detail.svg')
