@@ -15,7 +15,6 @@ GROUPS=[
  ('eeprom','Calibration / settings','Likely 2 KiB · 24Cxx-style','I²C 0x50–0x57 · settings 477 bytes','left',1540,[('PB0','SDA','both'),('PC5','SCL','out'),('PC4','write-protect candidate','out')]),
  ('host','USB thumb-drive host','CH376 family','Exact variant unconfirmed','right',1540,[('PA2','USART1_TX → host RX','out'),('PA3','USART1_RX ← host TX','in'),('PA1','status / INT# candidate','in')]),
  ('bridge','USB-UART bridge','Exact bridge IC unconfirmed','PC / programming USB data path','left',1850,[('PA9','USART0_TX → bridge RX','out'),('PA10','USART0_RX ← bridge TX','in')]),
- ('sense','USB / charging status','Power inputs','Circuit endpoints partly inferred','right',1850,[('PC0','ADC_IN10 · USB power sense','in'),('PA11','charging status','in')]),
 ]
 COLORS={'adc':'#267c92','oled':'#326baf','temp':'#bb622e','bt':'#6753aa','rtc':'#267d77','flash':'#94588c','eeprom':'#9a7728','host':'#326baf','bridge':'#326baf','sense':'#b85e3b'}
 class SVG:
@@ -71,7 +70,7 @@ s.a.append('<g transform="translate(-560,-300)">')
 s.rect(2440,480,485,270,'#fff','#d9e1e8',14)
 icon(s,'battery',2462,502,100,70);s.text(2580,527,'Battery',27,bold=True)
 s.text(2580,561,'BAT+ / BAT−',20,'#b85e3b',True)
-s.text(2462,596,'Voltage sensing / correction inputs',18)
+s.text(2462,596,'Voltage / correction / charging status',18)
 s.text(2462,715,'BAT+ / BAT− links to power circuit below',17)
 # All regular signal blocks remain aligned with their own labeled lines.
 s.text(675,439,'SIGNAL CONNECTIONS',21,bold=True)
@@ -82,25 +81,18 @@ for yy in range(520,2260,26):
 s.circle(1677,507,7,'#cbd5de')
 for y,t,size in [(720,'GigaDevice',24),(760,'GD32F103RET6',26),(802,'LQFP64',21),(900,'Cortex-M3',23),(940,'512 KiB flash',20),(974,'64 KiB SRAM',20),(1080,'Ports grouped',20),(1110,'by function',20),(1200,'Numbers refer to',18),(1228,'physical MCU pins.',18),(1320,'Not a footprint',18),(1348,'or pad placement.',18)]:s.text(1800,y,t,size,'#eff4f8',False,'middle')
 # Battery signals use the same line and pin-label style as all peripheral blocks.
-for yy,gpio,role in [(622,'PC1','ADC_IN11 · battery voltage sense'),(648,'PB7','V4 battery correction input')]:
+for yy,gpio,role in [(622,'PC1','ADC_IN11 · battery voltage sense'),(648,'PB7','V4 battery correction input'),(674,'PA11','charging status')]:
  s.line([(2440,yy),(1964,yy)],'#b85e3b',2,False,'end')
  s.rect(1977,yy-23,450,23,'#f5f7fa',r=2)
  s.text(2202,yy-5,f'{PINS[gpio]} · {gpio} · {role}',18,'#b85e3b',True,'middle')
  s.circle(2440,yy,4,'#b85e3b')
-layout={'oled':('left',480),'adc':('left',790),'temp':('left',1100),'eeprom':('left',1410),'bridge':('left',1720),'bt':('right',790),'rtc':('right',1100),'flash':('right',1410),'host':('right',1720),'sense':('right',2450)}
+layout={'oled':('left',480),'adc':('left',790),'temp':('left',1100),'eeprom':('left',1410),'bridge':('left',1720),'bt':('right',790),'rtc':('right',1100),'flash':('right',1410),'host':('right',1720)}
 for key,title,part,note,side,old_y,signals in GROUPS:
  side,y=layout[key]
  x=675 if side=='left' else 2440;c=COLORS[key]
  s.rect(x,y,485,270,'#fff','#d8e1e9',12);icon(s,key,x+22,y+22)
  s.text(x+140,y+42,title,24,bold=True);s.text(x+140,y+72,part,17);s.text(x+22,y+116,note,18)
  for i,(gpio,role,direction) in enumerate(signals):
-  if key=='sense':
-   my=2210+i*30; lane=2040+i*60; hy=2390-i*40; px=2500+i*200
-   s.line([(px,y),(px,hy),(lane,hy),(lane,my),(1964,my)],c,2,False,'end')
-   s.rect(lane+8,hy-23,px-lane-16,23,'#f5f7fa',r=2)
-   s.text((lane+px)/2,hy-5,f'{PINS[gpio]} · {gpio} · {role}',17,c,True,'middle')
-   s.circle(px,y,4,c)
-   continue
   yy=y+142+i*26;a,b=(1160,1636) if side=='left' else (1964,2440)
   path=[(a,yy),(b,yy)]
   if (side=='left' and direction=='out') or (side=='right' and direction=='in'):path.reverse()
@@ -119,6 +111,11 @@ s.text(710,2085,'USB port',27,bold=True);icon(s,'micro_b_female',710,2120,110,72
 s.line([(850,2050),(850,1990)],'#326baf',3,False,'both')
 s.line([(980,2050),(980,1990)],'#6753aa',3,False,'both')
 s.text(865,2028,'D+',18,'#326baf',True);s.text(995,2028,'D−',18,'#6753aa',True)
+# USB power sense runs directly from the left USB port to the MCU.
+s.line([(1155,2192),(1636,2192)],'#b85e3b',2,False,'end')
+s.circle(1155,2192,4,'#b85e3b')
+s.rect(1168,2169,455,23,'#f5f7fa',r=2)
+s.text(1395,2187,'8 · PC0 · ADC_IN10 · USB power sense',18,'#b85e3b',True,'middle')
 s.text(840,2240,'Female USB micro-B',17)
 s.line([(765,2300),(765,2450)],'#c3673c',4,False,'end')
 s.text(800,2363,'VBUS / USB POWER',21,'#b85e3b',True);s.text(800,2393,'latch high',18)
@@ -162,7 +159,8 @@ for kind in ['battery','micro_b_female','usb_a','usb','charger','latch','sense',
 rows=['# MCU pin reference','', 'Physical pin numbers are for **GD32F103RET6, LQFP64**. Roles describe this board, not all possible alternate functions. TX/RX are named from the MCU. Peripheral package pad numbers are not guessed.','#SOURCE#','| Component | MCU pin | GPIO | Signal / role | Direction at MCU |','| --- | ---: | --- | --- | --- |']
 for key,title,part,note,side,y,signals in GROUPS:
  for gpio,role,direction in signals:rows.append(f'| {title} | {PINS[gpio]} | {gpio} | {role} | '+{'in':'Input','out':'Output','both':'Bidirectional'}[direction]+' |')
-for gpio,role in [('PC1','ADC_IN11 · battery voltage sense'),('PB7','V4 battery correction input')]:rows.append(f'| Battery | {PINS[gpio]} | {gpio} | {role} | Input |')
+for gpio,role in [('PC1','ADC_IN11 · battery voltage sense'),('PB7','V4 battery correction input'),('PA11','Charging status')]:rows.append(f'| Battery | {PINS[gpio]} | {gpio} | {role} | Input |')
+rows.append('| USB port (power/programming) | 8 | PC0 | ADC_IN10 · USB power sense | Input |')
 for name,gpio,direction in [('Power button','PA12','Input, active low'),('Speed / Up button','PA8','Input, active low'),('Unit / Down button','PC8','Input, active low'),('Zero button','PB1','Input, active low'),('Power latch','PC10','Output: high holds; low turns power off')]: rows.append(f'| {name} | {PINS[gpio]} | {gpio} | {name} | {direction} |')
 rows+=['','MCU supply pins: VBAT 1; VDDA 13; VDD 19, 32, 48, 64. Ground: VSSA 12; VSS 18, 31, 47, 63. These are package assignments; this overview does not establish board rail routing or VBAT backup wiring.','','SDA/SCL for the EEPROM and RTC are software-driven GPIO. The OLED uses GPIO-driven four-wire serial signaling, not a hardware SPI peripheral. CS# and RESET# are active low. Power-monitoring GPIO roles are software observations; resistor values and exact charger circuit connections remain unresolved.']
 source='\nPin numbering: [GigaDevice GD32F103xx Rev 2.12, Figure 2-5 and LQFP64 pin table](https://www.gd32mcu.com/data/documents/datasheet/GD32F103xx_Datasheet_Rev2.12.pdf).\n'

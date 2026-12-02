@@ -35,3 +35,5 @@ PC1 (pin 9, ADC channel 11) measures battery voltage. PA11 (pin 44) is the separ
 [Back to hardware overview](../README.md)
 
 Power-button signal distinction: pressing the switch pulls **PA12 (pin 45) low**. After startup qualification, the **firmware drives PC10 (pin 51) high** to hold the latch on. The initial press starts the hardware power path; the button does not directly drive the PC10 GPIO.
+
+In the diagram, PC0 USB power sense connects directly from the left USB port to the MCU. PA11 charging status is grouped with the battery and connects directly to the MCU; it represents charger status, not a direct wire from the battery cell. The separate USB/charging-status block is removed.
