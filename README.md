@@ -31,19 +31,42 @@ Hardware exploration of the LineScale 3i: components, processor connections, pow
 | 000–001 | Initialization markers | 55 AA, as expected by the vendor initialization path | Two literal marker bytes, hexadecimal. |
 | 002 | Power-save/lock timeout index | 0 | Single-byte index; not a duration directly. |
 | 003–006 | Relative-zero reference, binary32 | -0.0292205810546875; unit/scaling requires further tracing | IEEE-754 binary32, little-endian. |
-| 007–00A / 00B–00E | Calibration / user acceleration settings, signed 32-bit | 9792 / 9807; exact display scaling needs verification | Two signed 32-bit little-endian integers; two’s complement. |
-| 00F–014 | Date format, power-save level, auto-zero, auto-off, unit, rate indexes | 1, 0, 2, 0, 2, 3 respectively; menu option labels need decoding | Six single-byte indexes / flags, in the listed order. |
+| 007–00A | Calibration acceleration setting | 9792 | Signed 32-bit little-endian integer; two’s complement. Display scaling needs verification. |
+| 00B–00E | User acceleration setting | 9807 | Signed 32-bit little-endian integer; two’s complement. Display scaling needs verification. |
+| 00F | Date format index | 1 | Single-byte index / setting; menu option mapping needs decoding. |
+| 010 | Power-save level | 0 | Single-byte index / setting; menu option mapping needs decoding. |
+| 011 | Auto-zero setting | 2 | Single-byte index / setting; menu option mapping needs decoding. |
+| 012 | Auto-off setting | 0 | Single-byte index / setting; menu option mapping needs decoding. |
+| 013 | Unit index | 2 | Single-byte index / setting; menu option mapping needs decoding. |
+| 014 | Sampling-rate index | 3 | Single-byte index / setting; menu option mapping needs decoding. |
 | 015–018 | Absolute-zero baseline, binary32 | -123.89522552490234; unit/scaling requires further tracing | IEEE-754 binary32, little-endian. |
-| 019–01E | Absolute/relative selector, log count, overwrite index, logging, overwrite, UART index | 1, 4, 0, 0, 0, 3 respectively. Count is metadata, not a read of actual logs. | Six single-byte fields, in the listed order; indexes / flags are not necessarily displayed values. |
+| 019 | Absolute/relative selector | 1 | Single-byte selector; option mapping needs decoding. |
+| 01A | Log count | 4 | Single-byte count; metadata, not a read of actual logs. |
+| 01B | Overwrite index | 0 | Single-byte index. |
+| 01C | Logging setting | 0 | Single-byte setting; option mapping needs decoding. |
+| 01D | Overwrite setting | 0 | Single-byte setting; option mapping needs decoding. |
+| 01E | UART index | 3 | Single-byte baud-rate index, not the baud rate itself. |
 | 03F–04A | Cached Bluetooth address | 12-byte text field exists; omitted here to avoid exposing an identifier. It need not equal the current module address. | 12-byte text field. |
 | 04B–066 | Seven reference-load calibration entries, signed 32-bit | 0, 500, 1000, 1500, 2000, 2500, 3000; exact unit/scale not yet confirmed | Seven signed 32-bit little-endian integers; two’s complement. Example: `F4 01 00 00` at `0x04F–0x052` = 500. |
 | 067–082 | Seven corresponding raw ADC calibration entries, signed 32-bit | 38856, 141713, 244571, 347696, 451027, 554625, 658260 | Seven signed 32-bit little-endian integers; two’s complement, paired with the reference loads. |
 | 083–086 | Calibration gain, IEEE-754 binary32 | 1.0 | IEEE-754 binary32, little-endian: `00 00 80 3F` = 1.0. |
-| 08B–08E | Single/continuous, peak, overload selection, calibration status | 1, 0, 0, 0; numeric status meaning remains uncertain | Four single-byte settings, in the listed order. |
+| 08B | Single/continuous selection | 1 | Single-byte setting; numeric meaning remains uncertain. |
+| 08C | Peak setting | 0 | Single-byte setting; numeric meaning remains uncertain. |
+| 08D | Overload selection | 0 | Single-byte setting; numeric meaning remains uncertain. |
+| 08E | Calibration status | 0 | Single-byte setting; numeric meaning remains uncertain. |
 | 09F | Vendor checksum | `0x01`. Matching it requires seed contribution `0xCB`; the actual MCU-derived seed was not captured, so **checksum unverified**. | Initialize an 8-bit accumulator with the bitwise OR of the low and high bytes of the 16-bit device-code-derived seed. For each offset `i` from `0x000` through `0x09D`, add `(byte[i] XOR i)` modulo 256. Store the result at `0x09F`. `0x09E` and all bytes after `0x09F` are excluded. This weak checksum cannot prove calibration accuracy. |
-| 0A0–0A8 | Maximum-load record and metadata | Raw signed value 553; decimal index 2, unit code 2, date bytes 25/3/13. Exact display and year interpretation require code mapping. | Signed 32-bit little-endian load, followed by single-byte decimal index, unit code and three date bytes. |
-| 0A9–0AB | Last-calibration date bytes | 0/0/0; not a valid calendar date. Unknown whether device lacks a stored date or uses a sentinel. | Three individual date bytes; calendar mapping / sentinel interpretation unconfirmed. |
-| 0AC–0AE | Display rotation, advertising option, Bluetooth disable flag | 0, 0, 0; zero disable flag means Bluetooth enabled. | Three single-byte settings, in the listed order. |
+| 0A0–0A3 | Maximum-load raw value | 553 | Signed 32-bit little-endian integer; two’s complement. Display scaling needs code mapping. |
+| 0A4 | Maximum-load decimal index | 2 | Single-byte index; display mapping needs verification. |
+| 0A5 | Maximum-load unit code | 2 | Single-byte unit code; unit mapping needs verification. |
+| 0A6 | Maximum-load date byte 1 | 25 | Single byte; calendar / year interpretation needs code mapping. |
+| 0A7 | Maximum-load date byte 2 | 3 | Single byte; calendar / year interpretation needs code mapping. |
+| 0A8 | Maximum-load date byte 3 | 13 | Single byte; calendar / year interpretation needs code mapping. |
+| 0A9 | Last-calibration date byte 1 | 0 | Single byte. The combined 0/0/0 date is invalid; absent-date / sentinel interpretation unconfirmed. |
+| 0AA | Last-calibration date byte 2 | 0 | Single byte. The combined 0/0/0 date is invalid; absent-date / sentinel interpretation unconfirmed. |
+| 0AB | Last-calibration date byte 3 | 0 | Single byte. The combined 0/0/0 date is invalid; absent-date / sentinel interpretation unconfirmed. |
+| 0AC | Display rotation | 0 | Single-byte setting; rotation mapping unconfirmed. |
+| 0AD | Advertising option | 0 | Single-byte option; numeric meaning unconfirmed. |
+| 0AE | Bluetooth disable flag | 0 | Single-byte flag; zero means Bluetooth enabled. |
 | 0B9–0E8 | Load-shift time table, 12 × 32-bit | All zero | 12 × 32-bit little-endian integers; four sampling-rate rows × three unit columns. Time unit not established here. |
 | 0E9–118 | Load-shift threshold table, 12 × 32-bit | All zero | 12 × 32-bit little-endian integer thresholds; four sampling-rate rows × three unit columns. |
 | 119–148 | Capture-start threshold table, 12 × 32-bit | All one | 12 × 32-bit little-endian integer thresholds; four sampling-rate rows × three unit columns. |
