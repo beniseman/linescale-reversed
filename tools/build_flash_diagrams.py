@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Draw the recovered V4.240 fixed-slot flash allocation."""
+"""Draw the recovered fixed-slot flash allocation."""
 from pathlib import Path
 from html import escape
 ROOT=Path(__file__).resolve().parents[1]
@@ -24,7 +24,7 @@ text(a,40,90,'18 sectors; each square represents 4 KiB. Offsets are relative to 
 colors=['#f1d5a4']+['#bfe0dc']*4+['#c8dbef']*13
 for n,c in enumerate(colors):
  x=40+n*68;box(a,x,130,62,70,c);text(a,x+16,173,str(n),22,True)
-for y,c,title,detail in [(240,colors[0],'HEADER · sector 0 · 4 KiB','+0x00000–0x00FFF · 56 bytes written for the V4.240 header'),(340,colors[1],'PRE-TRIGGER · sectors 1–4 · 16 KiB','+0x01000–0x04FFF · room for 8,192 two-byte samples'),(440,colors[5],'ACTIVE RECORDING · sectors 5–17 · 52 KiB','+0x05000–0x11FFF · room for 26,624 two-byte samples')]:
+for y,c,title,detail in [(240,colors[0],'HEADER · sector 0 · 4 KiB','+0x00000–0x00FFF · 56 bytes written for the header'),(340,colors[1],'PRE-TRIGGER · sectors 1–4 · 16 KiB','+0x01000–0x04FFF · room for 8,192 two-byte samples'),(440,colors[5],'ACTIVE RECORDING · sectors 5–17 · 52 KiB','+0x05000–0x11FFF · room for 26,624 two-byte samples')]:
  box(a,40,y,28,28,c);text(a,90,y+25,title,26,True);text(a,90,y+64,detail,23)
 text(a,40,575,'Header sector detail (expanded; not to scale)',26,True)
 box(a,40,605,350,80,colors[0]);box(a,390,605,874,80,'#fff')

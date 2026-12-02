@@ -80,13 +80,13 @@ All multi-byte values are stored little-endian.
 
 ## FLASH (log storage)
 
-In V4.240, external SPI flash is divided into **100 fixed log slots of 72 KiB each**. Each slot spans **18 × 4 KiB erase sectors**. Together they occupy **7,372,800 bytes (7.03125 MiB)**, from `0x000000` through `0x707FFF`. Slot `n` starts at `n × 0x12000`, using zero-based slot numbers 0–99. A short recording still occupies one whole slot; a larger supported flash chip does not increase the slot count.
+External SPI flash is divided into **100 fixed log slots of 72 KiB each**. Each slot spans **18 × 4 KiB erase sectors**. Together they occupy **7,372,800 bytes (7.03125 MiB)**, from `0x000000` through `0x707FFF`. Slot `n` starts at `n × 0x12000`, using zero-based slot numbers 0–99. A short recording still occupies one whole slot.
 
 ![100 fixed log slots](assets/flash-slots.svg)
 
 ### Inside one slot
 
-**Each slot reserves 4 KiB for the header; the V4.240 header itself is 56 bytes.** Pre-trigger and active samples start in separate fixed regions; they do not follow immediately after those 56 bytes.
+**Each slot reserves 4 KiB for the header; the header itself is 56 bytes.** Pre-trigger and active samples start in separate fixed regions; they do not follow immediately after those 56 bytes.
 
 ![One slot divided into header, pre-trigger and active recording regions](assets/flash-slot-detail.svg)
 
@@ -106,4 +106,4 @@ Before a trigger, recent samples are retained in a circular RAM buffer. Active s
 
 Up to 100 slots can hold recordings. With overwrite disabled, no new slots are allocated when full; with overwrite enabled, the replacement index cycles through the slots. EEPROM holds the log-count and overwrite-index metadata; the recordings themselves live in SPI flash. UART and thumb-drive exports read the stored integers and format them as decimal text using the saved unit/scaling metadata.
 
-Sources: [region writer](https://github.com/beniseman/open-linescale/blob/main/outputs/linescale-research/decompiled/0800fe96_log_slot_write_words_by_region.c), [region reader](https://github.com/beniseman/open-linescale/blob/main/outputs/linescale-research/decompiled/0800fee8_log_slot_read_words_by_region.c), [completed-recording saver](https://github.com/beniseman/open-linescale/blob/main/outputs/linescale-research/decompiled/0800ff54_log_save_completed_recording.c), and [logging/storage analysis](https://github.com/beniseman/open-linescale/blob/main/outputs/LOGGING-AND-TRANSFER.md). Storage format: V4.240.
+Sources: [region writer](https://github.com/beniseman/open-linescale/blob/main/outputs/linescale-research/decompiled/0800fe96_log_slot_write_words_by_region.c), [region reader](https://github.com/beniseman/open-linescale/blob/main/outputs/linescale-research/decompiled/0800fee8_log_slot_read_words_by_region.c), [completed-recording saver](https://github.com/beniseman/open-linescale/blob/main/outputs/linescale-research/decompiled/0800ff54_log_save_completed_recording.c), and [logging/storage analysis](https://github.com/beniseman/open-linescale/blob/main/outputs/LOGGING-AND-TRANSFER.md).
