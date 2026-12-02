@@ -22,10 +22,10 @@ Pin numbering: [GigaDevice GD32F103xx Rev 2.12, Figure 2-5 and LQFP64 pin table]
 | Bluetooth module | 46 | PA13 | status / interrupt input | Input |
 | Real-time clock | 2 | PC13 | SDA | Bidirectional |
 | Real-time clock | 3 | PC14 | SCL | Output |
-| FLASH | 20 | PA4 | CS# | Output |
-| FLASH | 21 | PA5 | SPI0_SCK | Output |
-| FLASH | 22 | PA6 | SPI0_MISO ← flash SO | Input |
-| FLASH | 23 | PA7 | SPI0_MOSI → flash SI | Output |
+| FLASH (log storage) | 20 | PA4 | CS# | Output |
+| FLASH (log storage) | 21 | PA5 | SPI0_SCK | Output |
+| FLASH (log storage) | 22 | PA6 | SPI0_MISO ← flash SO | Input |
+| FLASH (log storage) | 23 | PA7 | SPI0_MOSI → flash SI | Output |
 | EEPROM (settings) | 26 | PB0 | SDA | Bidirectional |
 | EEPROM (settings) | 25 | PC5 | SCL | Output |
 | EEPROM (settings) | 24 | PC4 | write-protect candidate | Output |
