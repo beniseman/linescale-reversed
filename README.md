@@ -26,54 +26,56 @@ Hardware exploration of the LineScale 3i: components, processor connections, pow
 
 ## EEPROM (settings)
 
+All multi-byte values are stored little-endian.
+
 | Offset (hex, byte position from zero) | Meaning | Format |
 | --- | --- | --- |
 | 000–001 | Initialization markers | `uint8_t[2]` · Initialization markers `55 AA` (hexadecimal). |
 | 002 | Power-save/lock timeout index | `uint8_t` · Index; not a duration directly. |
-| 003–006 | Relative-zero reference, binary32 | `IEEE-754 binary32` · 32-bit float, little-endian. |
-| 007–00A | Calibration acceleration setting | `int32_t` · Little-endian, two’s complement. Display scaling needs verification. |
-| 00B–00E | User acceleration setting | `int32_t` · Little-endian, two’s complement. Display scaling needs verification. |
-| 00F | Date format index | `uint8_t` · Index / setting; menu option mapping needs decoding. |
-| 010 | Power-save level | `uint8_t` · Index / setting; menu option mapping needs decoding. |
-| 011 | Auto-zero setting | `uint8_t` · Index / setting; menu option mapping needs decoding. |
-| 012 | Auto-off setting | `uint8_t` · Index / setting; menu option mapping needs decoding. |
-| 013 | Unit index | `uint8_t` · Index / setting; menu option mapping needs decoding. |
-| 014 | Sampling-rate index | `uint8_t` · Index / setting; menu option mapping needs decoding. |
-| 015–018 | Absolute-zero baseline, binary32 | `IEEE-754 binary32` · 32-bit float, little-endian. |
-| 019 | Absolute/relative selector | `uint8_t` · Selector; option mapping needs decoding. |
+| 003–006 | Relative-zero reference, binary32 | `IEEE-754 binary32` · 32-bit float. |
+| 007–00A | Calibration acceleration setting | `int32_t` · Two’s complement. |
+| 00B–00E | User acceleration setting | `int32_t` · Two’s complement. |
+| 00F | Date format index | `uint8_t` · Index / setting. |
+| 010 | Power-save level | `uint8_t` · Index / setting. |
+| 011 | Auto-zero setting | `uint8_t` · Index / setting. |
+| 012 | Auto-off setting | `uint8_t` · Index / setting. |
+| 013 | Unit index | `uint8_t` · Index / setting. |
+| 014 | Sampling-rate index | `uint8_t` · Index / setting. |
+| 015–018 | Absolute-zero baseline, binary32 | `IEEE-754 binary32` · 32-bit float. |
+| 019 | Absolute/relative selector | `uint8_t` · Selector. |
 | 01A | Log count | `uint8_t` · Count; metadata, not a read of actual logs. |
 | 01B | Overwrite index | `uint8_t` · Index. |
-| 01C | Logging setting | `uint8_t` · Setting; option mapping needs decoding. |
-| 01D | Overwrite setting | `uint8_t` · Setting; option mapping needs decoding. |
+| 01C | Logging setting | `uint8_t` · Setting. |
+| 01D | Overwrite setting | `uint8_t` · Setting. |
 | 01E | UART index | `uint8_t` · Baud-rate index, not the baud rate itself. |
 | 03F–04A | Cached Bluetooth address | `char[12]` · Text field. |
-| 04B–066 | Seven reference-load calibration entries (kgf), signed 32-bit | `int32_t[7]` · Whole kgf, little-endian, two’s complement. The vendor calibration prompt displays kgf with no decimal places and saves the entered values directly. |
-| 067–082 | Seven corresponding raw ADC calibration entries, signed 32-bit | `int32_t[7]` · Little-endian, two’s complement; paired with the reference loads. |
-| 083–086 | Calibration gain, IEEE-754 binary32 | `IEEE-754 binary32` · 32-bit float, little-endian. |
-| 08B | Single/continuous selection | `uint8_t` · Setting; numeric meaning remains uncertain. |
-| 08C | Peak setting | `uint8_t` · Setting; numeric meaning remains uncertain. |
-| 08D | Overload selection | `uint8_t` · Setting; numeric meaning remains uncertain. |
-| 08E | Calibration status | `uint8_t` · Setting; numeric meaning remains uncertain. |
+| 04B–066 | Seven reference-load calibration entries (kgf), signed 32-bit | `int32_t[7]` · Whole kgf, two’s complement. The vendor calibration prompt displays kgf with no decimal places and saves the entered values directly. |
+| 067–082 | Seven corresponding raw ADC calibration entries, signed 32-bit | `int32_t[7]` · Two’s complement; paired with the reference loads. |
+| 083–086 | Calibration gain, IEEE-754 binary32 | `IEEE-754 binary32` · 32-bit float. |
+| 08B | Single/continuous selection | `uint8_t` · Setting. |
+| 08C | Peak setting | `uint8_t` · Setting. |
+| 08D | Overload selection | `uint8_t` · Setting. |
+| 08E | Calibration status | `uint8_t` · Setting. |
 | 09F | Vendor checksum | `uint8_t` · Initialize an 8-bit accumulator with the bitwise OR of the low and high bytes of the 16-bit device-code-derived seed. For each offset `i` from `0x000` through `0x09D`, add `(byte[i] XOR i)` modulo 256. Store the result at `0x09F`. `0x09E` and all bytes after `0x09F` are excluded. This weak checksum cannot prove calibration accuracy. |
-| 0A0–0A3 | Maximum-load raw value | `int32_t` · Little-endian, two’s complement. Display scaling needs code mapping. |
-| 0A4 | Maximum-load decimal index | `uint8_t` · Index; display mapping needs verification. |
-| 0A5 | Maximum-load unit code | `uint8_t` · Unit code; unit mapping needs verification. |
-| 0A6 | Maximum-load date byte 1 | `uint8_t` · calendar / year interpretation needs code mapping. |
-| 0A7 | Maximum-load date byte 2 | `uint8_t` · calendar / year interpretation needs code mapping. |
-| 0A8 | Maximum-load date byte 3 | `uint8_t` · calendar / year interpretation needs code mapping. |
-| 0A9 | Last-calibration date byte 1 | `uint8_t` · Date byte; calendar / sentinel interpretation unconfirmed. |
-| 0AA | Last-calibration date byte 2 | `uint8_t` · Date byte; calendar / sentinel interpretation unconfirmed. |
-| 0AB | Last-calibration date byte 3 | `uint8_t` · Date byte; calendar / sentinel interpretation unconfirmed. |
-| 0AC | Display rotation | `uint8_t` · Setting; rotation mapping unconfirmed. |
-| 0AD | Advertising option | `uint8_t` · Option; numeric meaning unconfirmed. |
+| 0A0–0A3 | Maximum-load raw value | `int32_t` · Two’s complement. |
+| 0A4 | Maximum-load decimal index | `uint8_t` · Index. |
+| 0A5 | Maximum-load unit code | `uint8_t` · Unit code. |
+| 0A6 | Maximum-load date byte 1 | `uint8_t` · Date byte. |
+| 0A7 | Maximum-load date byte 2 | `uint8_t` · Date byte. |
+| 0A8 | Maximum-load date byte 3 | `uint8_t` · Date byte. |
+| 0A9 | Last-calibration date byte 1 | `uint8_t` · Date byte. |
+| 0AA | Last-calibration date byte 2 | `uint8_t` · Date byte. |
+| 0AB | Last-calibration date byte 3 | `uint8_t` · Date byte. |
+| 0AC | Display rotation | `uint8_t` · Setting. |
+| 0AD | Advertising option | `uint8_t` · Option. |
 | 0AE | Bluetooth disable flag | `uint8_t` · Flag; zero means Bluetooth enabled. |
-| 0B9–0E8 | Load-shift time table, 12 × 32-bit | `12 × 32-bit integer` · Little-endian; four sampling-rate rows × three unit columns. Time unit not established here. |
-| 0E9–118 | Load-shift threshold table, 12 × 32-bit | `12 × 32-bit integer` · Little-endian thresholds; four sampling-rate rows × three unit columns. |
-| 119–148 | Capture-start threshold table, 12 × 32-bit | `12 × 32-bit integer` · Little-endian thresholds; four sampling-rate rows × three unit columns. |
-| 149–178 | Capture-end threshold table, 12 × 32-bit | `12 × 32-bit integer` · Little-endian thresholds; four sampling-rate rows × three unit columns. |
-| 179–190 | Minimum log duration, 12 × 16-bit | `12 × 16-bit integer` · Little-endian durations in seconds; four sampling-rate rows × three unit columns. |
-| 191–1A8 | Pre-trigger duration, 12 × 16-bit | `12 × 16-bit integer` · Little-endian durations in seconds; four sampling-rate rows × three unit columns. |
-| 1A9–1C0 | Maximum log duration, 12 × 16-bit | `12 × 16-bit integer` · Little-endian durations in seconds; four sampling-rate rows × three unit columns. |
+| 0B9–0E8 | Load-shift time table, 12 × 32-bit | `12 × 32-bit integer` · Four sampling-rate rows × three unit columns. |
+| 0E9–118 | Load-shift threshold table, 12 × 32-bit | `12 × 32-bit integer` · Thresholds; four sampling-rate rows × three unit columns. |
+| 119–148 | Capture-start threshold table, 12 × 32-bit | `12 × 32-bit integer` · Thresholds; four sampling-rate rows × three unit columns. |
+| 149–178 | Capture-end threshold table, 12 × 32-bit | `12 × 32-bit integer` · Thresholds; four sampling-rate rows × three unit columns. |
+| 179–190 | Minimum log duration, 12 × 16-bit | `12 × 16-bit integer` · Durations in seconds; four sampling-rate rows × three unit columns. |
+| 191–1A8 | Pre-trigger duration, 12 × 16-bit | `12 × 16-bit integer` · Durations in seconds; four sampling-rate rows × three unit columns. |
+| 1A9–1C0 | Maximum log duration, 12 × 16-bit | `12 × 16-bit integer` · Durations in seconds; four sampling-rate rows × three unit columns. |
 | Other offsets | Undecoded fields | Preserve unknown bytes. Settings contain log metadata, not the separate stored log data. |
 
 ## FLASH (log storage)
