@@ -34,10 +34,10 @@ Pin numbering: [GigaDevice GD32F103xx Rev 2.12, Figure 2-5 and LQFP64 pin table]
 | USB thumb-drive host | INT# | PA1 | Input |
 | USB-UART bridge | USART0_TX → bridge RX | PA9 | Output |
 | USB-UART bridge | USART0_RX ← bridge TX | PA10 | Input |
+| USB-UART bridge | USB power sense · ADC_IN10 | PC0 | Input |
 | Battery | ADC_IN11 · battery voltage sense | PC1 | Input |
 | Battery | V4 battery correction input | PB7 | Input |
 | Battery | Charging status | PA11 | Input |
-| USB port (power/programming) | ADC_IN10 · USB power sense | PC0 | Input |
 | Power button | Power button | PA12 | Input, active low |
 | Speed / Up button | Speed / Up button | PA8 | Input, active low |
 | Unit / Down button | Unit / Down button | PC8 | Input, active low |

@@ -14,7 +14,7 @@ GROUPS=[
  ('flash','FLASH (log storage)','8 / 16 MiB supported · SPI NOR','100 log slots · 7.37 MB allocated','right',1230,[('PA4','CS#','out'),('PA5','SPI0_SCK','out'),('PA6','SPI0_MISO ← flash SO','in'),('PA7','SPI0_MOSI → flash SI','out')]),
  ('eeprom','EEPROM (settings)','Likely 2 KiB · 24Cxx-style','I²C 0x50–0x57 · settings 477 bytes','left',1540,[('PB0','SDA','both'),('PC5','SCL','out'),('PC4','write-protect candidate','out')]),
  ('host','USB thumb-drive host','CH376 family','Exact variant unconfirmed','right',1540,[('PA2','USART1_TX → host RX','out'),('PA3','USART1_RX ← host TX','in'),('PA1','INT#','in')]),
- ('bridge','USB-UART bridge','WCH CH340 family','PC / programming USB data path','left',1850,[('PA9','USART0_TX → bridge RX','out'),('PA10','USART0_RX ← bridge TX','in')]),
+ ('bridge','USB-UART bridge','WCH CH340 family','PC / programming USB data path','left',1850,[('PA9','USART0_TX → bridge RX','out'),('PA10','USART0_RX ← bridge TX','in'),('PC0','USB power sense · ADC_IN10','in')]),
 ]
 COLORS={'adc':'#267c92','oled':'#326baf','temp':'#bb622e','bt':'#6753aa','rtc':'#267d77','flash':'#94588c','eeprom':'#9a7728','host':'#326baf','bridge':'#326baf','sense':'#b85e3b'}
 class SVG:
@@ -90,6 +90,7 @@ for key,title,part,note,side,old_y,signals in GROUPS:
  if "unconfirmed" not in part: s.text(x+26,y+124,part,28)
  if key not in {"oled", "adc", "temp", "bt", "host"}: s.text(x+26,y+160,note,26)
  pin_table(s,x+26,y+174,[(role,gpio) for gpio,role,direction in signals],c)
+ if key in {'bridge','host'}:s.text(x+26,y+340,'Micro-B USB · D+ / D−',26)
 # Compact MCU, without connection wires.
 s.rect(1130,1215,440,670,'#263746','#172a37',18)
 for yy in range(1255,1855,30):
@@ -102,18 +103,8 @@ s.rect(720,590,600,370,'#fff','#d9e1e8',16)
 icon(s,'battery',746,618);s.text(870,644,'Battery',34,bold=True)
 s.text(746,714,'BAT+ / BAT−',28,'#b85e3b',True)
 pin_table(s,746,738,[('Battery voltage · ADC_IN11','PC1'),('Battery correction input','PB7'),('Charging status','PA11')],'#b85e3b',44)
-# Both USB connectors use matching artwork and bubble styling.
-for x,y,title in [(60,1490,'USB port'),(2040,1490,'USB port for thumb drive')]:
- s.rect(x,y,600,300,'#fff','#d9e1e8',16)
- s.text(x+26,y+52,title,34,bold=True)
- icon(s,'micro_b_female',x+26,y+86,110,72)
- for dx,color,label in [(200,'#326baf','D+'),(360,'#6753aa','D−')]:
-  s.line([(x+dx,y),(x+dx,y-100)],color,3,False,'both')
-  s.text(x+dx+15,y-40,label,23,color,True)
- if x==60:
-  pin_table(s,x+26,y+194,[('USB power sense · ADC_IN10','PC0')],'#b85e3b',52)
 # USB and Power button start the latch; MCU output is documented inside.
-s.line([(220,1790),(220,1960)],'#c3673c',4,False,'end')
+s.line([(220,1390),(220,1960)],'#c3673c',4,False,'end')
 s.text(250,1860,'VBUS / USB POWER',25,'#b85e3b',True)
 s.text(250,1898,'latch high',24)
 s.rect(60,1960,600,370,'#fff','#d9e1e8',16)
@@ -136,7 +127,6 @@ rows=['# MCU pin reference','', 'MCU pins use GPIO names for the **GD32F103RET6*
 for key,title,part,note,side,y,signals in GROUPS:
  for gpio,role,direction in signals:rows.append(f'| {title} | {role} | {gpio} | '+{'in':'Input','out':'Output','both':'Bidirectional'}[direction]+' |')
 for gpio,role in [('PC1','ADC_IN11 · battery voltage sense'),('PB7','V4 battery correction input'),('PA11','Charging status')]:rows.append(f'| Battery | {role} | {gpio} | Input |')
-rows.append('| USB port (power/programming) | ADC_IN10 · USB power sense | PC0 | Input |')
 for name,gpio,direction in [('Power button','PA12','Input, active low'),('Speed / Up button','PA8','Input, active low'),('Unit / Down button','PC8','Input, active low'),('Zero button','PB1','Input, active low'),('Power latch','PC10','Output: high holds; low turns power off')]: rows.append(f'| {name} | {name} | {gpio} | {direction} |')
 rows+=['','MCU supply pins: VBAT 1; VDDA 13; VDD 19, 32, 48, 64. Ground: VSSA 12; VSS 18, 31, 47, 63. These are package assignments; this overview does not establish board rail routing or VBAT backup wiring.','','SDA/SCL for the EEPROM and RTC are software-driven GPIO. The OLED uses GPIO-driven four-wire serial signaling, not a hardware SPI peripheral. CS# and RESET# are active low. Power-monitoring GPIO roles are software observations; resistor values and exact charger circuit connections remain unresolved.']
 source='\nPin numbering: [GigaDevice GD32F103xx Rev 2.12, Figure 2-5 and LQFP64 pin table](https://www.gd32mcu.com/data/documents/datasheet/GD32F103xx_Datasheet_Rev2.12.pdf).\n'
