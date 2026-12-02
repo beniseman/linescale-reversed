@@ -33,7 +33,7 @@ Component inventory from 2026-11-15; latch and OLED interpretation updated 2026-
 
 ## Power latch and four buttons
 
-The USB-A connection symbol, power latch, and Power button run down the left side. USB D+/D− go up to the USB-to-UART bridge; VBUS goes down into the latch/power circuit. USB insertion starts the device, while the exact electrical startup route remains inferred. The battery is at the top with named connections for PC1 voltage sense and PB7 battery correction. **Power starts the latch; PC10 high holds it on and sending low turns it off.** This behavior was confirmed by the owner through use. PC10 is **LQFP64 pin 51**; high holds and low turns the latch off. The same Power button is read by the MCU on **PA12, pin 45**.
+The USB-A connection symbol, power latch, and Power button sit in the left component column directly below the EEPROM. USB D+/D− go up to the USB-to-UART bridge; VBUS goes down into the latch/power circuit. USB insertion starts the device, while the exact electrical startup route remains inferred. The battery is at the top with named connections for PC1 voltage sense and PB7 battery correction. **Power starts the latch; PC10 high holds it on and sending low turns it off.** This behavior was confirmed by the owner through use. PC10 is **LQFP64 pin 51**; high holds and low turns the latch off. The same Power button is read by the MCU on **PA12, pin 45**.
 
 The other three buttons are **Speed / Up (PA8, pin 41)**, **Unit / Down (PC8, pin 39)**, and **Zero (PB1, pin 27)**. All four are active low. Dashed power routes describe functional relationships, not a recovered transistor-level circuit or verified USB/battery switching arrangement.
 
@@ -80,3 +80,5 @@ python3 tools/build_diagram.py
 ```
 
 The generator contains the pin map and component signal definitions. Physical pin assignments follow the manufacturer's LQFP64 table; signal roles follow the inspected firmware. Original photos and measured component drawings can replace the illustrative symbols as they become available.
+
+Power-button signal distinction: pressing the switch pulls **PA12 (pin 45) low**. After startup qualification, the **firmware drives PC10 (pin 51) high** to hold the latch on. The initial press starts the hardware power path; the button does not directly drive the PC10 GPIO.

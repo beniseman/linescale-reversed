@@ -22,7 +22,7 @@ Source: `firmware/src/board_hw.c` and `firmware/src/bringup.c` in the local open
 
 ## Power sources are separate
 
-The USB connection, latch, and Power button are arranged down the left side. The USB-A drawing represents the external USB connection; the source hardware notes identify the device-side connector as micro-USB. D+/D− lead upward to the bridge, while VBUS leads downward into the latch/power circuit. The Power button below also starts the latch.
+The USB connection, latch, and Power button are arranged in the left component column directly below the EEPROM. The USB-A drawing represents the external USB connection; the source hardware notes identify the device-side connector as micro-USB. D+/D− lead upward to the bridge, while VBUS leads downward into the latch/power circuit. The Power button below also starts the latch.
 
 The owner reports that plugging in USB starts the device and tentatively attributes this to the latch. The current firmware confirms that it can run the charging-screen loop while PC10 is low, and sets PC10 high only after a qualified Power press. Thus USB startup is shown as a functional power/start route; the exact electrical trigger or bypass arrangement remains inferred. Sending PC10 low is the firmware's shutdown action and turns off the latch hold, but does not guarantee removal of USB-supplied power.
 
@@ -33,3 +33,5 @@ Battery voltage sense (PC1, pin 9) and battery correction (PB7, pin 59) are grou
 PC1 (pin 9, ADC channel 11) measures battery voltage. PA11 (pin 44) is the separate charging-status input; PB7 (pin 59) affects the V4 battery estimate. These signal roles are identified; the physical divider and charger components remain unmapped.
 
 [Back to hardware overview](../README.md)
+
+Power-button signal distinction: pressing the switch pulls **PA12 (pin 45) low**. After startup qualification, the **firmware drives PC10 (pin 51) high** to hold the latch on. The initial press starts the hardware power path; the button does not directly drive the PC10 GPIO.
