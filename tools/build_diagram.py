@@ -139,7 +139,6 @@ s.rect(1320,2302,350,29,'#f5f7fa');s.text(1330,2325,'51 · PC10 · MCU output',1
 s.rect(675,2820,480,240,'#fff','#d9e1e8',14)
 icon(s,'button',710,2870,88,65);s.text(830,2898,'Power button',25,bold=True)
 s.text(830,2930,'45 · PA12 · low',19)
-s.text(830,2962,'51 · PC10 · high',19)
 s.line([(754,2820),(754,2700)],'#207b61',4,False,'end')
 s.text(790,2765,'latch high',19,'#207b61',True)
 s.line([(1100,2820),(1740,2300)],'#52687e',2,False,'end')
