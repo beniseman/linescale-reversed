@@ -13,7 +13,7 @@ GROUPS=[
  ('rtc','Real-time clock','PCF8563-compatible','Software I²C · address 0x51','left',1230,[('PC13','SDA','both'),('PC14','SCL','out')]),
  ('flash','FLASH (log storage)','8 / 16 MiB supported · SPI NOR','100 log slots · 7.37 MB allocated','right',1230,[('PA4','CS#','out'),('PA5','SPI0_SCK','out'),('PA6','SPI0_MISO ← flash SO','in'),('PA7','SPI0_MOSI → flash SI','out')]),
  ('eeprom','EEPROM (settings)','Likely 2 KiB · 24Cxx-style','I²C 0x50–0x57 · settings 477 bytes','left',1540,[('PB0','SDA','both'),('PC5','SCL','out'),('PC4','write-protect candidate','out')]),
- ('host','USB thumb-drive host','CH376 family','Exact variant unconfirmed','right',1540,[('PA2','USART1_TX → host RX','out'),('PA3','USART1_RX ← host TX','in'),('PA1','status / INT# candidate','in')]),
+ ('host','USB thumb-drive host','CH376 family','Exact variant unconfirmed','right',1540,[('PA2','USART1_TX → host RX','out'),('PA3','USART1_RX ← host TX','in'),('PA1','INT#','in')]),
  ('bridge','USB-UART bridge','WCH CH340 family','PC / programming USB data path','left',1850,[('PA9','USART0_TX → bridge RX','out'),('PA10','USART0_RX ← bridge TX','in')]),
 ]
 COLORS={'adc':'#267c92','oled':'#326baf','temp':'#bb622e','bt':'#6753aa','rtc':'#267d77','flash':'#94588c','eeprom':'#9a7728','host':'#326baf','bridge':'#326baf','sense':'#b85e3b'}
@@ -101,7 +101,6 @@ for x,y,title in [(60,1490,'USB port'),(2040,2350,'USB port for thumb drive')]:
  if x==60:
   s.text(x+26,y+220,'8 · PC0 · ADC_IN10',28,'#b85e3b',True)
   s.text(x+26,y+262,'USB power sense',28,'#b85e3b',True)
- else:s.text(x+26,y+238,'supplies 5v',30)
 # USB and Power button start the latch; MCU output is documented inside.
 s.line([(220,1790),(220,1960)],'#c3673c',4,False,'end')
 s.text(250,1860,'VBUS / USB POWER',25,'#b85e3b',True)

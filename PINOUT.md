@@ -31,7 +31,7 @@ Pin numbering: [GigaDevice GD32F103xx Rev 2.12, Figure 2-5 and LQFP64 pin table]
 | EEPROM (settings) | 24 | PC4 | write-protect candidate | Output |
 | USB thumb-drive host | 16 | PA2 | USART1_TX → host RX | Output |
 | USB thumb-drive host | 17 | PA3 | USART1_RX ← host TX | Input |
-| USB thumb-drive host | 15 | PA1 | status / INT# candidate | Input |
+| USB thumb-drive host | 15 | PA1 | INT# | Input |
 | USB-UART bridge | 42 | PA9 | USART0_TX → bridge RX | Output |
 | USB-UART bridge | 43 | PA10 | USART0_RX ← bridge TX | Input |
 | Battery | 9 | PC1 | ADC_IN11 · battery voltage sense | Input |
