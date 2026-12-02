@@ -13,7 +13,7 @@ Hardware exploration of the LineScale 3i: components, processor connections, pow
 | --- | --- | --- |
 | <sub>MAIN PROCESSOR</sub><br>**GigaDevice GD32F103RET6** | LQFP64 · 64 pins<br>MCU connections listed below | [GD32F103xx — PDF](https://www.gd32mcu.com/data/documents/datasheet/GD32F103xx_Datasheet_Rev2.12.pdf) |
 | <sub>128 × 64 OLED</sub><br>**SSD1306/SSD1309-style interface** | 33 · PB12 · CS#<br>34 · PB13 · SCLK<br>35 · PB14 · D/C#<br>36 · PB15 · SDIN<br>37 · PC6 · RESET# | [SSD1306](https://cdn-shop.adafruit.com/datasheets/SSD1306.pdf) · [SSD1309](https://seengreat.com/upload/file/2024/158/SSD1309Datasheet.pdf)<br>Interface references, exact controller unconfirmed. |
-| <sub>LOAD-CELL ADC</sub><br>**Chipsea CS1237-SO** | 14 · PA0 · DRDY / DOUT / DIN<br>11 · PC3 · SCLK | [CS1237 — translation](https://crossic.com/wp-content/uploads/2022/09/DS_CS1237_V1.1_CN_1630303167689.1_CN.zh-CN.en_.pdf)<br>Machine translation of the manufacturer’s datasheet. |
+| <sub>LOAD-CELL ADC</sub><br>**Chipsea CS1237-SO** | 14 · PA0 · DRDY / DOUT / DIN<br>11 · PC3 · SCLK | [CS1237 — translation](https://crossic.com/wp-content/uploads/2022/09/DS_CS1237_V1.1_CN_1630303167689.1_CN.zh-CN.en_.pdf)<br>Machine-translated datasheet. |
 | <sub>TEMPERATURE SENSOR</sub><br>**NST1001-compatible** | 49 · PA14 · pulse input<br>50 · PA15 · control / enable | [NST1001 — PDF](https://www.novosns.com/en/datasheet/NST1001-QTZB/NST1001.pdf)<br>Compatibility reference; exact part unconfirmed. |
 | <sub>REAL-TIME CLOCK</sub><br>**PCF8563-compatible** | 2 · PC13 · SDA<br>3 · PC14 · SCL | [PCF8563 — PDF](https://www.nxp.com/docs/en/data-sheet/PCF8563.pdf)<br>Compatibility reference; exact part unconfirmed. |
 | <sub>EEPROM (settings)</sub><br>**Likely 2 KiB · 24Cxx-style EEPROM** | 26 · PB0 · SDA<br>25 · PC5 · SCL<br>24 · PC4 · write-protect candidate | Exact part unknown. |
@@ -49,14 +49,14 @@ All multi-byte values are stored little-endian.
 | 01D | Overwrite setting | `uint8_t` · Setting. |
 | 01E | UART index | `uint8_t` · Baud-rate index, not the baud rate itself. |
 | 03F–04A | Cached Bluetooth address | `char[12]` · Text field. |
-| 04B–066 | Seven reference-load calibration entries (kgf), signed 32-bit | `int32_t[7]` · Whole kgf, two’s complement. The vendor calibration prompt displays kgf with no decimal places and saves the entered values directly. |
+| 04B–066 | Seven reference-load calibration entries (kgf), signed 32-bit | `int32_t[7]` · Whole kgf, two’s complement. |
 | 067–082 | Seven corresponding raw ADC calibration entries, signed 32-bit | `int32_t[7]` · Two’s complement; paired with the reference loads. |
 | 083–086 | Calibration gain, IEEE-754 binary32 | `IEEE-754 binary32` · 32-bit float. |
 | 08B | Single/continuous selection | `uint8_t` · Setting. |
 | 08C | Peak setting | `uint8_t` · Setting. |
 | 08D | Overload selection | `uint8_t` · Setting. |
 | 08E | Calibration status | `uint8_t` · Setting. |
-| 09F | Vendor checksum | `uint8_t` · Initialize an 8-bit accumulator with the bitwise OR of the low and high bytes of the 16-bit device-code-derived seed. For each offset `i` from `0x000` through `0x09D`, add `(byte[i] XOR i)` modulo 256. Store the result at `0x09F`. `0x09E` and all bytes after `0x09F` are excluded. This weak checksum cannot prove calibration accuracy. |
+| 09F | Checksum | `uint8_t` · Initialize an 8-bit accumulator with the bitwise OR of the low and high bytes of the 16-bit device-code-derived seed. For each offset `i` from `0x000` through `0x09D`, add `(byte[i] XOR i)` modulo 256. Store the result at `0x09F`. `0x09E` and all bytes after `0x09F` are excluded. This weak checksum cannot prove calibration accuracy. |
 | 0A0–0A3 | Maximum-load raw value | `int32_t` · Two’s complement. |
 | 0A4 | Maximum-load decimal index | `uint8_t` · Index. |
 | 0A5 | Maximum-load unit code | `uint8_t` · Unit code. |
@@ -80,9 +80,9 @@ All multi-byte values are stored little-endian.
 
 ## FLASH (log storage)
 
-The vendor V4.240 firmware divides external SPI flash into **100 fixed log slots of 72 KiB each**. Each slot spans **18 × 4 KiB erase sectors**. Together they occupy **7,372,800 bytes (7.03125 MiB)**, from `0x000000` through `0x707FFF`. Slot `n` starts at `n × 0x12000`, using zero-based slot numbers 0–99. A short recording still occupies one whole slot; a larger supported flash chip does not increase the slot count.
+In V4.240, external SPI flash is divided into **100 fixed log slots of 72 KiB each**. Each slot spans **18 × 4 KiB erase sectors**. Together they occupy **7,372,800 bytes (7.03125 MiB)**, from `0x000000` through `0x707FFF`. Slot `n` starts at `n × 0x12000`, using zero-based slot numbers 0–99. A short recording still occupies one whole slot; a larger supported flash chip does not increase the slot count.
 
-![100 fixed vendor log slots](assets/flash-slots.svg)
+![100 fixed log slots](assets/flash-slots.svg)
 
 ### Inside one slot
 
@@ -96,14 +96,14 @@ The vendor V4.240 firmware divides external SPI flash into **100 fixed log slots
 | `0x01000–0x04FFF` | 16 KiB · sectors 1–4 | Pre-trigger readings, starting at `0x01000`; physical room for 8,192 two-byte samples. |
 | `0x05000–0x11FFF` | 52 KiB · sectors 5–17 | Active-recording readings, starting at `0x05000`; physical room for 26,624 two-byte samples. |
 
-The header provides recording context: units, decimal scaling, configured sampling rate, recording settings, pre-trigger and active sample counts, and a header checksum. Counts determine how many samples to read from each region; unused space is not part of the recording. The regions' physical capacities exceed the inspected vendor RAM buffers: **3,840 pre-trigger readings and approximately 19,200 active readings**. Those buffer limits are separate from the flash allocation.
+The header provides recording context: units, decimal scaling, configured sampling rate, recording settings, pre-trigger and active sample counts, and a header checksum. Counts determine how many samples to read from each region; unused space is not part of the recording. The regions' physical capacities exceed the recording RAM buffers: **3,840 pre-trigger readings and approximately 19,200 active readings**. Those buffer limits are separate from the flash allocation.
 
 ### How readings are stored
 
-Each vendor sample is a **signed 16-bit little-endian integer**, already processed by the measurement pipeline. It is not a raw 24-bit ADC conversion or text. Interpret the signed integer using the header's decimal places and unit: for example, integer `1234` with two decimal places and unit kN means **12.34 kN**. Samples occupy two bytes each, with no observed sample-to-sample compression or individual timestamps; nominal sample spacing comes from the stored sampling rate.
+Each sample is a **signed 16-bit little-endian integer**, already processed by the measurement pipeline. It is not a raw 24-bit ADC conversion or text. Interpret the signed integer using the header's decimal places and unit: for example, integer `1234` with two decimal places and unit kN means **12.34 kN**. Samples occupy two bytes each, with no observed sample-to-sample compression or individual timestamps; nominal sample spacing comes from the stored sampling rate.
 
-Before a trigger, the vendor retains recent samples in a circular RAM buffer. It collects active samples in a separate RAM buffer, then saves the completed recording as header, pre-trigger data and active data. The recovered saver writes these three regions in that order. Flash programming uses 256-byte pages and sector-preserving write helpers for 4 KiB erases. An unfinished recording remains dependent on RAM and can be lost on power-off.
+Before a trigger, recent samples are retained in a circular RAM buffer. Active samples accumulate in a separate RAM buffer. When recording finishes, the header, pre-trigger data and active data are saved in that order. Flash programming uses 256-byte pages and sector-preserving write helpers for 4 KiB erases. An unfinished recording remains dependent on RAM and can be lost on power-off.
 
-The vendor fills up to 100 slots. With overwrite disabled it stops allocating new slots when full; with overwrite enabled its replacement index cycles through the slots. EEPROM holds the log-count and overwrite-index metadata; the recordings themselves live in SPI flash. UART and thumb-drive exports read the stored integers and format them as decimal text using the saved unit/scaling metadata.
+Up to 100 slots can hold recordings. With overwrite disabled, no new slots are allocated when full; with overwrite enabled, the replacement index cycles through the slots. EEPROM holds the log-count and overwrite-index metadata; the recordings themselves live in SPI flash. UART and thumb-drive exports read the stored integers and format them as decimal text using the saved unit/scaling metadata.
 
-Sources: [vendor region writer](https://github.com/beniseman/open-linescale/blob/main/outputs/linescale-research/decompiled/0800fe96_log_slot_write_words_by_region.c), [region reader](https://github.com/beniseman/open-linescale/blob/main/outputs/linescale-research/decompiled/0800fee8_log_slot_read_words_by_region.c), [completed-recording saver](https://github.com/beniseman/open-linescale/blob/main/outputs/linescale-research/decompiled/0800ff54_log_save_completed_recording.c), and [logging/storage analysis](https://github.com/beniseman/open-linescale/blob/main/outputs/LOGGING-AND-TRANSFER.md). This section describes the recovered vendor format, not later custom-firmware extensions.
+Sources: [region writer](https://github.com/beniseman/open-linescale/blob/main/outputs/linescale-research/decompiled/0800fe96_log_slot_write_words_by_region.c), [region reader](https://github.com/beniseman/open-linescale/blob/main/outputs/linescale-research/decompiled/0800fee8_log_slot_read_words_by_region.c), [completed-recording saver](https://github.com/beniseman/open-linescale/blob/main/outputs/linescale-research/decompiled/0800ff54_log_save_completed_recording.c), and [logging/storage analysis](https://github.com/beniseman/open-linescale/blob/main/outputs/LOGGING-AND-TRANSFER.md). Storage format: V4.240.

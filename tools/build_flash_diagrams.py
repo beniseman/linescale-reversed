@@ -8,7 +8,7 @@ def start(w,h,title):
 def text(a,x,y,t,size=22,bold=False):a.append(f'<text x="{x}" y="{y}" font-size="{size}" font-weight="{700 if bold else 400}">{escape(t)}</text>')
 def box(a,x,y,w,h,color):a.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="6" fill="{color}" stroke="#bbc9d6"/>')
 def save(a,name): (ROOT/'assets'/name).write_text(''.join(a)+'</g></svg>')
-a=start(1320,950,'Vendor flash allocation: 100 fixed 72 KiB log slots')
+a=start(1320,950,'Flash allocation: 100 fixed 72 KiB log slots')
 text(a,40,50,'FLASH · 100 fixed log slots',34,True)
 text(a,40,90,'Each slot = 72 KiB = 18 erase sectors × 4 KiB',24)
 for n in range(100):
@@ -18,7 +18,7 @@ text(a,40,850,'Slot n starts at n × 0x12000. Slot numbers here are zero-based.'
 text(a,40,890,'Allocated: 0x000000–0x707FFF · 7,372,800 bytes · 7.03125 MiB',24,True)
 text(a,40,925,'Remaining chip capacity is outside this 100-slot allocation.',22)
 save(a,'flash-slots.svg')
-a=start(1320,780,'One vendor log slot: header, pre-trigger and active recording regions')
+a=start(1320,780,'One log slot: header, pre-trigger and active recording regions')
 text(a,40,50,'ONE SLOT · 72 KiB',34,True)
 text(a,40,90,'18 sectors; each square represents 4 KiB. Offsets are relative to the slot base.',22)
 colors=['#f1d5a4']+['#bfe0dc']*4+['#c8dbef']*13
