@@ -11,7 +11,7 @@ def box(x,y,w,h,color):a.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}"
 def arrow(x1,y1,x2,y2,both=False):
  a.append(f'<path d="M{x1} {y1} L{x2} {y2}" fill="none" stroke="#536174" stroke-width="3" marker-end="url(#arrow)"'+(' marker-start="url(#arrow)"' if both else '')+'/>')
 text(700,55,'LineScale · hardware blocks',36)
-box(535,120,330,700,'#263746');text(700,465,'GD32',42,'#fff')
+box(535,120,330,700,'#263746');text(700,465,'MCU',42,'#fff')
 counts={'left':0,'right':0}
 for label,side,direction,color in parts:
  i=counts[side];counts[side]+=1;y=120+i*115;x=60 if side=='left' else 1030
