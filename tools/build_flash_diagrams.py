@@ -32,4 +32,25 @@ text(a,60,637,'56-byte header',24,True);text(a,60,670,'+0x0000–0x0037',22)
 text(a,420,637,'4,040 bytes outside the header',24,True);text(a,420,670,'+0x0038–0x0FFF · not sample storage',22)
 text(a,40,735,'Region capacity is not recording length: saved counts identify the valid samples.',23)
 save(a,'flash-slot-detail.svg')
-print('Built flash-slots.svg and flash-slot-detail.svg')
+# Allocation-relative bars: each full bar represents its own region's capacity.
+a=start(1320,900,'Unused space within one log slot')
+text(a,40,50,'ONE SLOT · used and unused space',34,True)
+text(a,40,90,'At 3,840 pre-trigger and approximately 19,200 active readings; two bytes per reading.',23)
+box(a,40,118,26,26,'#cf6e98');text(a,80,140,'Unused space',22)
+text(a,400,140,'Each bar spans its own allocation; other colors mark occupied space.',22)
+regions=[
+ (195,'HEADER · 4,096 bytes',4096,56,'#f1d5a4','56 bytes used','4,040 bytes unused','Reserved header space; not available for readings in this layout.'),
+ (405,'PRE-TRIGGER · 16,384 bytes',16384,3840*2,'#bfe0dc','7,680 bytes used · 3,840 readings','8,704 bytes unused','Space for 4,352 more two-byte readings within this allocation.'),
+ (615,'ACTIVE RECORDING · 53,248 bytes',53248,19200*2,'#c8dbef','Approximately 38,400 bytes used · 19,200 readings','Approximately 14,848 bytes unused','Space for approximately 7,424 more two-byte readings within this allocation.')]
+for y,title,capacity,used,color,used_label,free_label,extra in regions:
+ text(a,40,y,title,26,True)
+ width=1240*used/capacity
+ box(a,40,y+24,1240,52,'#cf6e98')
+ box(a,40,y+24,width,52,color)
+ text(a,40,y+112,used_label,23)
+ text(a,730,y+112,free_label,23)
+ text(a,40,y+153,extra,24,True)
+text(a,40,845,'Combined sample regions: space for approximately 11,776 additional readings.',25,True)
+text(a,40,880,'Physical room only: using it would require changes to recording limits. Shorter logs leave more unused space.',22)
+save(a,'flash-slot-unused.svg')
+print('Built flash-slots.svg, flash-slot-detail.svg and flash-slot-unused.svg')
