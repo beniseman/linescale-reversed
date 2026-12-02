@@ -32,3 +32,7 @@ The current local firmware had uncommitted changes when inspected. Its observati
 ## Later memory evidence
 
 The 2026-12-02 clarification adds current `eeprom_readonly.c` and `log_flash_hw.c` plus the saved 2026-11-23 EEPROM probe results. See [addressing and capacity](docs/MEMORY.md). The owner recalled the larger EEPROM test; the saved diagnostic confirms repeat-read differences 0, 512-byte shift differences 181, and 1,024-byte shift differences 145.
+
+## USB startup layout clarification
+
+On 2026-12-02 the owner reported USB insertion starts the device and suggested it acts through the latch. Current `bringup.c` runs the charging loop with PC10 low and asserts it after button qualification; `board_hw.c` clears PC10 for shutdown. The diagram shows the requested functional USB power/start path and labels its exact electrical route as inferred. USB-A is an illustrative external connector; the source notes still identify the device-side micro-USB port.

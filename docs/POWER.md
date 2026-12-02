@@ -6,7 +6,7 @@ On 2026-12-02 the owner confirmed through use that Power starts the device and P
 
 | Connection | MCU pin | Role |
 | --- | ---: | --- |
-| PC10 | 51 | High holds the power latch; low releases |
+| PC10 | 51 | High holds the power latch; sending low turns it off |
 | PA12 | 45 | Active-low Power button input; the physical button also starts the latch |
 | PA8 | 41 | Active-low Speed / Up button |
 | PC8 | 39 | Active-low Unit / Down button |
@@ -22,7 +22,11 @@ Source: `firmware/src/board_hw.c` and `firmware/src/bringup.c` in the local open
 
 ## Power sources are separate
 
-Battery and PC USB VBUS feed the diagram's functional charging/power-path block. The latch and system supply are separate blocks. The diagram does not specify USB bypass, battery isolation, regulator sequencing, component values, or which peripherals lose power when the latch releases. A USB-connected device may remain powered after a hold signal is released; that case is not established by the source documents.
+The USB connection, latch, and Power button are arranged down the left side. The USB-A drawing represents the external USB connection; the source hardware notes identify the device-side connector as micro-USB. D+/D− lead upward to the bridge, while VBUS leads downward into the latch/power circuit. The Power button below also starts the latch.
+
+The owner reports that plugging in USB starts the device and tentatively attributes this to the latch. The current firmware confirms that it can run the charging-screen loop while PC10 is low, and sets PC10 high only after a qualified Power press. Thus USB startup is shown as a functional power/start route; the exact electrical trigger or bypass arrangement remains inferred. Sending PC10 low is the firmware's shutdown action and turns off the latch hold, but does not guarantee removal of USB-supplied power.
+
+Battery voltage sense (PC1, pin 9) and battery correction (PB7, pin 59) are grouped with the battery at the top. Matching named labels replace long battery wires; these are not claims about regulator, charger, protection or divider topology.
 
 **PC0 (physical MCU pin 8, ADC0 channel 10) is USB power sense.** The current `battery_hw.c` samples this channel for USB supply presence/loss and passes its filtered value to `ls_supply_loss_update()`. Charging indication additionally requires the measured supply to meet the firmware threshold and PA11 to be low.
 

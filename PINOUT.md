@@ -34,15 +34,15 @@ Pin numbering: [GigaDevice GD32F103xx Rev 2.12, Figure 2-5 and LQFP64 pin table]
 | USB thumb-drive host | 15 | PA1 | status / INT# candidate | Input |
 | PC USB-to-UART bridge | 42 | PA9 | USART0_TX → bridge RX | Output |
 | PC USB-to-UART bridge | 43 | PA10 | USART0_RX ← bridge TX | Input |
-| Power monitoring | 9 | PC1 | ADC_IN11 · battery sense | Input |
-| Power monitoring | 8 | PC0 | ADC_IN10 · USB power sense | Input |
-| Power monitoring | 44 | PA11 | charging status | Input |
-| Power monitoring | 59 | PB7 | V4 battery correction input | Input |
+| USB / charging status | 8 | PC0 | ADC_IN10 · USB power sense | Input |
+| USB / charging status | 44 | PA11 | charging status | Input |
+| Battery | 9 | PC1 | ADC_IN11 · battery voltage sense | Input |
+| Battery | 59 | PB7 | V4 battery correction input | Input |
 | Power button | 45 | PA12 | Power button | Input, active low |
 | Speed / Up button | 41 | PA8 | Speed / Up button | Input, active low |
 | Unit / Down button | 39 | PC8 | Unit / Down button | Input, active low |
 | Zero button | 27 | PB1 | Zero button | Input, active low |
-| Power latch | 51 | PC10 | Power latch | Output: high holds; low releases |
+| Power latch | 51 | PC10 | Power latch | Output: high holds; low turns power off |
 
 MCU supply pins: VBAT 1; VDDA 13; VDD 19, 32, 48, 64. Ground: VSSA 12; VSS 18, 31, 47, 63. These are package assignments; this overview does not establish board rail routing or VBAT backup wiring.
 
