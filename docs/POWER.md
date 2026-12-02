@@ -22,7 +22,7 @@ Source: `firmware/src/board_hw.c` and `firmware/src/bringup.c` in the local open
 
 ## Power sources are separate
 
-The USB connection, latch, and Power button are arranged in the left component column directly below the EEPROM. The USB-A drawing represents the external USB connection; the source hardware notes identify the device-side connector as micro-USB. D+/D− lead upward to the bridge, while VBUS leads downward into the latch/power circuit. The Power button below also starts the latch.
+The USB connection, latch, and Power button are arranged in the left component column directly below the EEPROM. Both USB ports use female micro-B connector drawings. The right port connects to the thumb-drive host; the left connects to the USB-UART bridge and power circuit. D+/D− lead upward to the bridge, while VBUS leads downward into the latch/power circuit. The Power button below also starts the latch.
 
 The owner reports that plugging in USB starts the device and tentatively attributes this to the latch. The current firmware confirms that it can run the charging-screen loop while PC10 is low, and sets PC10 high only after a qualified Power press. Thus USB startup is shown as a functional power/start route; the exact electrical trigger or bypass arrangement remains inferred. Sending PC10 low is the firmware's shutdown action and turns off the latch hold, but does not guarantee removal of USB-supplied power.
 

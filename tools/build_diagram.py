@@ -33,6 +33,14 @@ def icon(s,kind,x,y,w=100,h=70):
  """Original Fritzing-inspired pictorial symbols, deliberately not package pinouts."""
  if kind=='battery':
   s.rect(x,y+8,w-10,h-16,'#c4cbd0','#78838d');s.rect(x+w-10,y+25,10,20,'#a5afb7');s.rect(x+8,y+15,20,h-30,'#e09b39');s.text(x+40,y+44,'+  −',23)
+ elif kind=='micro_b_female':
+  # Front view of a female micro-B receptacle: tapered metal shell and five contacts.
+  points=[(x+8,y+10),(x+w-8,y+10),(x+w,y+25),(x+w-8,y+h-10),(x+8,y+h-10),(x,y+25)]
+  s.a.append('<polygon points="'+' '.join(f'{a},{b}' for a,b in points)+'" fill="#b8c3cb" stroke="#667988" stroke-width="2"/>')
+  points=[(x+15,y+18),(x+w-15,y+18),(x+w-8,y+28),(x+w-15,y+h-18),(x+15,y+h-18),(x+8,y+28)]
+  s.a.append('<polygon points="'+' '.join(f'{a},{b}' for a,b in points)+'" fill="#25313c"/>')
+  s.rect(x+19,y+29,w-38,12,'#53606b',r=2)
+  for i in range(5):s.rect(x+24+i*12,y+27,6,15,'#d4b45e',r=1)
  elif kind=='usb_a':
   s.rect(x,y,w,h,'#bdc6ce','#667988',4);s.rect(x+6,y+7,w-12,h-14,'#465360','#71828f',2)
   s.rect(x+12,y+16,w-24,h-30,'#1d2630',r=1)
@@ -79,13 +87,20 @@ for yy,gpio,role in [(622,'PC1','ADC_IN11 · battery voltage sense'),(648,'PB7',
  s.rect(1977,yy-23,450,23,'#f5f7fa',r=2)
  s.text(2202,yy-5,f'{PINS[gpio]} · {gpio} · {role}',18,'#b85e3b',True,'middle')
  s.circle(2440,yy,4,'#b85e3b')
-layout={'oled':('left',480),'adc':('left',790),'temp':('left',1100),'eeprom':('left',1410),'bridge':('left',1720),'bt':('right',790),'rtc':('right',1100),'flash':('right',1410),'host':('right',1720),'sense':('right',2030)}
+layout={'oled':('left',480),'adc':('left',790),'temp':('left',1100),'eeprom':('left',1410),'bridge':('left',1720),'bt':('right',790),'rtc':('right',1100),'flash':('right',1410),'host':('right',1720),'sense':('right',2450)}
 for key,title,part,note,side,old_y,signals in GROUPS:
  side,y=layout[key]
  x=675 if side=='left' else 2440;c=COLORS[key]
  s.rect(x,y,485,270,'#fff','#d8e1e9',12);icon(s,key,x+22,y+22)
  s.text(x+140,y+42,title,24,bold=True);s.text(x+140,y+72,part,17);s.text(x+22,y+116,note,18)
  for i,(gpio,role,direction) in enumerate(signals):
+  if key=='sense':
+   my=2210+i*30; lane=2040+i*60; hy=2390-i*40; px=2500+i*200
+   s.line([(px,y),(px,hy),(lane,hy),(lane,my),(1964,my)],c,2,False,'end')
+   s.rect(lane+8,hy-23,px-lane-16,23,'#f5f7fa',r=2)
+   s.text((lane+px)/2,hy-5,f'{PINS[gpio]} · {gpio} · {role}',17,c,True,'middle')
+   s.circle(px,y,4,c)
+   continue
   yy=y+142+i*26;a,b=(1160,1636) if side=='left' else (1964,2440)
   path=[(a,yy),(b,yy)]
   if (side=='left' and direction=='out') or (side=='right' and direction=='in'):path.reverse()
@@ -100,21 +115,27 @@ for key,title,part,note,side,old_y,signals in GROUPS:
   s.text(x+22,y+240,'USB D+ / D− from connector below',18,c)
 # USB / latch / Power form a continuation of the left component column below EEPROM.
 s.rect(675,2050,480,250,'#fff','#d9e1e8',14)
-s.text(710,2085,'USB connection',27,bold=True);icon(s,'usb_a',710,2120,110,72)
+s.text(710,2085,'USB port',27,bold=True);icon(s,'micro_b_female',710,2120,110,72)
 s.line([(850,2050),(850,1990)],'#326baf',3,False,'both')
 s.line([(980,2050),(980,1990)],'#6753aa',3,False,'both')
 s.text(865,2028,'D+',18,'#326baf',True);s.text(995,2028,'D−',18,'#6753aa',True)
-s.text(840,2240,'USB-A connection symbol',17)
-s.text(840,2270,'Device port: micro-USB',17)
+s.text(840,2240,'Female USB micro-B',17)
 s.line([(765,2300),(765,2450)],'#c3673c',4,False,'end')
-s.text(800,2363,'VBUS / USB POWER',21,'#b85e3b',True);s.text(800,2393,'USB insertion starts device',18)
+s.text(800,2363,'VBUS / USB POWER',21,'#b85e3b',True);s.text(800,2393,'latch high',18)
 s.rect(675,2450,480,250,'#fff','#d9e1e8',14)
 icon(s,'latch',710,2490);s.text(835,2518,'Power latch',27,bold=True)
 s.text(710,2590,'51 · PC10 · LOW TURNS POWER OFF',20,'#207b61',True)
 s.text(710,2623,'Firmware holds PC10 HIGH',19,'#207b61',True)
 s.text(710,2650,'to keep the latch on.',19,'#207b61')
 s.text(710,2680,'USB startup route through circuit: inferred',16)
-s.line([(995,2407),(995,2450)],'#b85e3b',3,True,'end');s.text(920,2432,'BAT+ / BAT−',18,'#b85e3b',True)
+# Matching female micro-B thumb-drive port directly beneath the USB host.
+s.rect(2440,2050,480,250,'#fff','#d9e1e8',14)
+s.text(2475,2085,'USB port',27,bold=True);icon(s,'micro_b_female',2475,2120,110,72)
+s.line([(2615,2050),(2615,1990)],'#326baf',3,False,'both')
+s.line([(2745,2050),(2745,1990)],'#6753aa',3,False,'both')
+s.text(2630,2028,'D+',18,'#326baf',True);s.text(2760,2028,'D−',18,'#6753aa',True)
+s.text(2605,2240,'Female USB micro-B',17)
+s.text(2605,2270,'Thumb-drive connection',17)
 # The firmware drives PC10; the switch separately pulls PA12 low.
 s.line([(1700,2300),(1700,2320),(1220,2320),(1220,2570),(1155,2570)],'#207b61',3,False,'end')
 s.rect(1320,2302,350,29,'#f5f7fa');s.text(1330,2325,'51 · PC10 · MCU output',19,'#207b61',True)
@@ -122,9 +143,8 @@ s.rect(675,2820,480,240,'#fff','#d9e1e8',14)
 icon(s,'button',710,2870,88,65);s.text(830,2898,'Power button',25,bold=True)
 s.text(830,2930,'45 · PA12 · low',19)
 s.text(830,2962,'51 · PC10 · high',19)
-s.text(710,3020,'PC10 high is sent by firmware at startup',16,'#207b61')
 s.line([(754,2820),(754,2700)],'#207b61',4,False,'end')
-s.text(790,2765,'Initial hardware start',19,'#207b61',True)
+s.text(790,2765,'latch high',19,'#207b61',True)
 s.line([(1100,2820),(1740,2300)],'#52687e',2,False,'end')
 # Remaining three buttons retain their individual MCU inputs.
 for i,(title,gpio,x) in enumerate([('Speed / Up','PA8',1380),('Unit / Down','PC8',1900),('Zero','PB1',2420)]):
@@ -137,7 +157,7 @@ s.text(80,2830,'Power drawing is functional: charger, regulator, battery protect
 s.text(80,2862,'PC10 low is the firmware shutdown action; USB can keep the charging screen powered. Component symbols are illustrative.',19)
 s.save(ROOT/'assets/hardware.svg')
 # Reusable component pictures; no external assets or fonts.
-for kind in ['battery','usb_a','usb','charger','latch','sense','adc','sensor','oled','bt','rtc','temp','eeprom','flash','host','bridge','button']:
+for kind in ['battery','micro_b_female','usb_a','usb','charger','latch','sense','adc','sensor','oled','bt','rtc','temp','eeprom','flash','host','bridge','button']:
  a=SVG(140,110,f'Illustrative {kind} component');icon(a,kind,20,20);a.save(ROOT/f'assets/{kind}.svg')
 rows=['# MCU pin reference','', 'Physical pin numbers are for **GD32F103RET6, LQFP64**. Roles describe this board, not all possible alternate functions. TX/RX are named from the MCU. Peripheral package pad numbers are not guessed.','#SOURCE#','| Component | MCU pin | GPIO | Signal / role | Direction at MCU |','| --- | ---: | --- | --- | --- |']
 for key,title,part,note,side,y,signals in GROUPS:
@@ -148,4 +168,4 @@ rows+=['','MCU supply pins: VBAT 1; VDDA 13; VDD 19, 32, 48, 64. Ground: VSSA 12
 source='\nPin numbering: [GigaDevice GD32F103xx Rev 2.12, Figure 2-5 and LQFP64 pin table](https://www.gd32mcu.com/data/documents/datasheet/GD32F103xx_Datasheet_Rev2.12.pdf).\n'
 (ROOT/'PINOUT.md').write_text('\n'.join(rows).replace('#SOURCE#',source)+'\n')
 (ROOT/'assets/pins.json').write_text(json.dumps(PINS,indent=2)+'\n')
-print('Built hardware.svg, 17 component illustrations, PINOUT.md and pins.json')
+print('Built hardware.svg, 18 component illustrations, PINOUT.md and pins.json')
