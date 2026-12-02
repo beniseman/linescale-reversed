@@ -26,7 +26,7 @@ The USB connection, latch, and Power button are arranged in the left component c
 
 The owner reports that plugging in USB starts the device and tentatively attributes this to the latch. The current firmware confirms that it can run the charging-screen loop while PC10 is low, and sets PC10 high only after a qualified Power press. Thus USB startup is shown as a functional power/start route; the exact electrical trigger or bypass arrangement remains inferred. Sending PC10 low is the firmware's shutdown action and turns off the latch hold, but does not guarantee removal of USB-supplied power.
 
-Battery voltage sense (PC1, pin 9) and battery correction (PB7, pin 59) are grouped with the battery in the top-right component slot. PC1 and PB7 connect directly to the MCU in the diagram, with the same pin-number/GPIO/role labels as the other components. BAT+ / BAT− remain named power links; regulator, charger, protection and divider topology remain unresolved.
+Battery voltage sense (PC1, pin 9) and battery correction (PB7, pin 59) are grouped with the battery in the top-right component slot. PC1 and PB7 are listed inside the battery bubble using the same pin-number/GPIO/role format as other components. BAT+ / BAT− remain named power links; regulator, charger, protection and divider topology remain unresolved.
 
 **PC0 (physical MCU pin 8, ADC0 channel 10) is USB power sense.** The current `battery_hw.c` samples this channel for USB supply presence/loss and passes its filtered value to `ls_supply_loss_update()`. Charging indication additionally requires the measured supply to meet the firmware threshold and PA11 to be low.
 
@@ -36,4 +36,4 @@ PC1 (pin 9, ADC channel 11) measures battery voltage. PA11 (pin 44) is the separ
 
 Power-button signal distinction: pressing the switch pulls **PA12 (pin 45) low**. After startup qualification, the **firmware drives PC10 (pin 51) high** to hold the latch on. The initial press starts the hardware power path; the button does not directly drive the PC10 GPIO.
 
-In the diagram, PC0 USB power sense connects directly from the left USB port to the MCU. PA11 charging status is grouped with the battery and connects directly to the MCU; it represents charger status, not a direct wire from the battery cell. The separate USB/charging-status block is removed.
+In the diagram, PC0 USB power sense is listed inside the left USB port. PA11 charging status is listed inside the battery bubble; it represents charger status, not a direct wire from the battery cell. The separate USB/charging-status block is removed.
