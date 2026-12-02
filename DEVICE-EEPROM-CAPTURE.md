@@ -1,5 +1,7 @@
 # Device EEPROM capture and encoding
 
+> **Later evidence:** repeated 2,048-byte reads support a likely 2 KiB EEPROM with 0x50–0x57 banked addressing. See [current memory findings](docs/MEMORY.md). The historical analysis below retains its original capture scope.
+
 > Source: [outputs/DEVICE-EEPROM-CAPTURE.md](https://github.com/beniseman/open-linescale/blob/main/outputs/DEVICE-EEPROM-CAPTURE.md). Imported 2026-12-02; linked supporting research remains in the source repository.
 
 > **Private device data.** This page and its linked files include the exact device-specific settings, calibration, cached identifiers and potentially credentials. Keep them private; review before publishing, sharing or committing to a public repository.

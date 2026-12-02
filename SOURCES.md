@@ -28,3 +28,7 @@ The current local firmware had uncommitted changes when inspected. Its observati
 - Solid green lines describe the confirmed power-start/hold functions.
 - Dashed orange lines describe unresolved power-path topology.
 - Fritzing-inspired component illustrations are original SVG symbols. Their stylized pins do not represent exact package pad counts or placement. These are not Fritzing `.fzz` files.
+
+## Later memory evidence
+
+The 2026-12-02 clarification adds current `eeprom_readonly.c` and `log_flash_hw.c` plus the saved 2026-11-23 EEPROM probe results. See [addressing and capacity](docs/MEMORY.md). The owner recalled the larger EEPROM test; the saved diagnostic confirms repeat-read differences 0, 512-byte shift differences 181, and 1,024-byte shift differences 145.
