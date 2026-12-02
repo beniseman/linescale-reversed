@@ -101,7 +101,7 @@ for x,y,title in [(60,1490,'USB port'),(2040,2350,'USB port for thumb drive')]:
  if x==60:
   s.text(x+26,y+220,'8 · PC0 · ADC_IN10',28,'#b85e3b',True)
   s.text(x+26,y+262,'USB power sense',28,'#b85e3b',True)
- else:s.text(x+26,y+238,'Supplies five volts',30)
+ else:s.text(x+26,y+238,'supplies 5v',30)
 # USB and Power button start the latch; MCU output is documented inside.
 s.line([(220,1790),(220,1960)],'#c3673c',4,False,'end')
 s.text(250,1860,'VBUS / USB POWER',25,'#b85e3b',True)
