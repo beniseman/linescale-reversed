@@ -2,12 +2,16 @@
 
 Reverse engineering the LineScale 3i: its hardware, user settings, calibration data, and recording storage.
 
-[Hardware diagram](#hardware-block-diagram) · [Components and pins](#component-names-and-reference-links) · [EEPROM settings](#eeprom-settings) · [Flash storage](#flash-log-storage)
+[Hardware diagram](#hardware-block-diagram) · [Block diagram](#simplified-block-diagram) · [Components and pins](#component-names-and-reference-links) · [EEPROM settings](#eeprom-settings) · [Flash storage](#flash-log-storage)
 
 ## Hardware block diagram
 
 [![LineScale hardware, power latch and pin connections](assets/hardware.svg)](assets/hardware.svg)
 
+
+## Simplified block diagram
+
+[![Simplified hardware blocks and signal directions](assets/hardware-blocks.svg)](assets/hardware-blocks.svg)
 
 ## Component names and reference links
 
