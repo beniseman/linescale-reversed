@@ -53,19 +53,8 @@ def icon(s,kind,x,y,w=100,h=70):
 s=SVG(2400,2470,'LineScale 3i hardware: components, power latch and MCU pin connections')
 s.text(70,64,'LineScale 3i · inside the hardware',38,bold=True)
 s.text(70,102,'Physical MCU pin number · GPIO · signal role. Functional connections, not PCB placement or a fabrication schematic.',21)
-s.rect(65,133,2270,405,'#fff','#d9e1e8',16)
-s.text(90,170,'POWER SOURCES, POWER LATCH & START BUTTON',20,bold=True)
-for kind,x,title,sub in [('battery',100,'Battery','Battery source'),('usb',100,'PC USB power','VBUS · separate from data'),('charger',580,'Charging / power path','Exact circuit and parts unresolved'),('latch',1160,'Power latch','Operation confirmed through use'),('sense',1840,'System supply','Regulation / rail topology unresolved')]:
- y=210 if kind!='usb' else 365
- icon(s,kind,x,y,100,65);s.text(x+125,y+24,title,25,bold=True);s.text(x+125,y+55,sub,17)
-s.line([(490,240),(555,240),(555,280),(580,280)],'#c3673c',4,True,'end')
-s.line([(490,395),(555,395),(555,330),(580,330)],'#c3673c',4,True,'end')
-s.line([(1000,280),(1145,280)],'#c3673c',4,True,'end');s.text(1030,260,'power',18)
-s.line([(1600,280),(1815,280)],'#c3673c',4,True,'end');s.text(1620,260,'switched supply',18)
-s.text(710,430,'Dashed power routes: functional grouping; exact charger / bypass / regulator topology is not established.',18)
-s.text(710,466,'Solid green control: Power starts the latch; PC10 high holds it, low releases it.',19,'#207b61',True)
-s.line([(1260,610),(1260,515),(2260,515),(2260,340),(1330,340),(1330,320)],'#207b61',4,False,'end')
-s.rect(1338,478,435,33,'#fff');s.text(1350,501,'51 · PC10 · HOLD (high = on)',21,'#207b61',True)
+# Move signal circuitry up; power controls are grouped below the buttons.
+s.a.append('<g transform="translate(0,-430)">')
 s.text(70,579,'SIGNAL CONNECTIONS',21,bold=True)
 s.text(1510,579,'# = active low  ·  TX / RX named from MCU',20)
 # Central processor, arranged by function rather than physical pin order.
@@ -94,7 +83,7 @@ for key,title,part,note,side,y,signals in GROUPS:
   icon(s,'sensor',x+20,y+171,105,68);s.text(x+143,y+200,'Strain-gauge bridge → ADC',18);s.text(x+143,y+228,'Analog pad numbers unverified',16)
  if key=='host':
   s.text(x+22,y+245,'↔ Separate USB thumb-drive port (D+ / D−)',17)
- if key=='bridge':s.text(x+22,y+242,'↔ PC USB data (D+ / D−); VBUS shown above',17)
+ if key=='bridge':s.text(x+22,y+242,'↔ PC USB data (D+ / D−); VBUS shown below',17)
 # Four individually drawn physical buttons and direct labeled input paths.
 s.rect(65,2180,2270,213,'#fff','#d9e1e8',16)
 s.text(90,2378,'FOUR PHYSICAL BUTTONS · all four MCU inputs are active low',19,bold=True)
@@ -103,9 +92,30 @@ for i,(title,gpio,x) in enumerate([('Power','PA12',140),('Speed / Up','PA8',690)
  yy=2140+i*10;mx=1100+i*65
  s.line([(x+44,2260),(x+44,yy),(mx,yy),(mx,2120)],'#52687e',2,False,'end')
  s.text(x+105,2350,'Also starts power latch' if i==0 else 'Firmware-scanned input',17,'#207b61' if i==0 else '#53657a')
-# The same Power button's startup function, distinct from PA12 sensing.
-s.line([(150,2270),(28,2270),(28,195),(1310,195),(1310,210)],'#207b61',4,False,'end')
-s.rect(370,176,600,31,'#fff');s.text(385,199,'POWER BUTTON → hardware start / latch trigger',19,'#207b61',True)
+s.a.append('</g>')
+# Power port and latch sit directly below the physical Power button.
+s.rect(65,1990,2270,405,'#fff','#d9e1e8',16)
+for kind,x,y,title,sub in [
+ ('usb',100,2040,'PC USB power port','VBUS · data path in bridge above'),
+ ('latch',660,2040,'Power latch','Confirmed through use'),
+ ('battery',100,2200,'Battery','Separate battery source'),
+ ('charger',660,2200,'Charging / power path','Exact circuit and parts unresolved'),
+ ('sense',1730,2200,'System supply','Regulation / rail topology unresolved')]:
+ icon(s,kind,x,y,100,65);s.text(x+125,y+24,title,25,bold=True);s.text(x+125,y+55,sub,17)
+# Battery / USB feed the functional power path; the exact topology remains dashed.
+s.line([(500,2070),(570,2070),(570,2215),(645,2215)],'#c3673c',4,True,'end')
+s.line([(500,2230),(645,2230)],'#c3673c',4,True,'end')
+s.line([(710,2190),(710,2118)],'#c3673c',4,True,'end');s.text(730,2160,'power',18)
+s.line([(1100,2080),(1620,2080),(1620,2230),(1715,2230)],'#c3673c',4,True,'end')
+s.text(1210,2108,'switched supply',18)
+# Power has two distinct paths: PA12 sensing above, and hardware latch start below.
+s.line([(150,1840),(45,1840),(45,1974),(710,1974),(710,2040)],'#207b61',4,False,'end')
+s.rect(115,1958,505,30,'#f5f7fa');s.text(130,1980,'POWER BUTTON → hardware latch start',20,'#207b61',True)
+s.line([(1340,1690),(1340,1705),(1660,1705),(1660,2015),(970,2015),(970,2040)],'#207b61',4,False,'end')
+s.rect(1070,1998,520,29,'#fff');s.text(1080,2020,'51 · PC10 · HOLD (high = on)',21,'#207b61',True)
+s.text(100,2320,'POWER SOURCES & LATCH · beside the Power button',21,bold=True)
+s.text(100,2350,'Dashed: unresolved charger / bypass / regulator topology. Solid green: confirmed start and hold functions.',18)
+s.text(100,2378,'PC10 high holds power; low releases it. USB power, battery and the latch remain separate blocks.',18)
 s.text(75,2425,'Artwork: Fritzing-inspired component symbols; no exact package pin count or physical board layout implied.',19)
 s.text(75,2455,'Digital routes are firmware-derived. Latch behavior: owner-confirmed in use, 2026-12-02. See PINOUT.md and docs/POWER.md.',18)
 s.save(ROOT/'assets/hardware.svg')
