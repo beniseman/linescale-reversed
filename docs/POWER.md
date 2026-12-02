@@ -26,7 +26,7 @@ The USB connection, latch, and Power button are arranged in the left component c
 
 The owner reports that plugging in USB starts the device and tentatively attributes this to the latch. The current firmware confirms that it can run the charging-screen loop while PC10 is low, and sets PC10 high only after a qualified Power press. Thus USB startup is shown as a functional power/start route; the exact electrical trigger or bypass arrangement remains inferred. Sending PC10 low is the firmware's shutdown action and turns off the latch hold, but does not guarantee removal of USB-supplied power.
 
-Battery voltage sense (PC1, pin 9) and battery correction (PB7, pin 59) are grouped with the battery at the top. Matching named labels replace long battery wires; these are not claims about regulator, charger, protection or divider topology.
+Battery voltage sense (PC1, pin 9) and battery correction (PB7, pin 59) are grouped with the battery in the top-right component slot. Matching named labels replace long battery wires; these are not claims about regulator, charger, protection or divider topology.
 
 **PC0 (physical MCU pin 8, ADC0 channel 10) is USB power sense.** The current `battery_hw.c` samples this channel for USB supply presence/loss and passes its filtered value to `ls_supply_loss_update()`. Charging indication additionally requires the measured supply to meet the firmware threshold and PA11 to be low.
 

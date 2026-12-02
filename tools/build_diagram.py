@@ -14,7 +14,7 @@ GROUPS=[
  ('flash','Log storage','8 / 16 MiB supported · SPI NOR','100 log slots · 7.37 MB allocated','right',1230,[('PA4','CS#','out'),('PA5','SPI0_SCK','out'),('PA6','SPI0_MISO ← flash SO','in'),('PA7','SPI0_MOSI → flash SI','out')]),
  ('eeprom','Calibration / settings','Likely 2 KiB · 24Cxx-style','I²C 0x50–0x57 · settings 477 bytes','left',1540,[('PB0','SDA','both'),('PC5','SCL','out'),('PC4','write-protect candidate','out')]),
  ('host','USB thumb-drive host','CH376 family','Exact variant unconfirmed','right',1540,[('PA2','USART1_TX → host RX','out'),('PA3','USART1_RX ← host TX','in'),('PA1','status / INT# candidate','in')]),
- ('bridge','PC USB-to-UART bridge','Exact bridge IC unconfirmed','PC / programming USB data path','left',1850,[('PA9','USART0_TX → bridge RX','out'),('PA10','USART0_RX ← bridge TX','in')]),
+ ('bridge','USB-UART bridge','Exact bridge IC unconfirmed','PC / programming USB data path','left',1850,[('PA9','USART0_TX → bridge RX','out'),('PA10','USART0_RX ← bridge TX','in')]),
  ('sense','USB / charging status','Power inputs','Circuit endpoints partly inferred','right',1850,[('PC0','ADC_IN10 · USB power sense','in'),('PA11','charging status','in')]),
 ]
 COLORS={'adc':'#267c92','oled':'#326baf','temp':'#bb622e','bt':'#6753aa','rtc':'#267d77','flash':'#94588c','eeprom':'#9a7728','host':'#326baf','bridge':'#326baf','sense':'#b85e3b'}
@@ -55,38 +55,32 @@ def icon(s,kind,x,y,w=100,h=70):
    s.rect(x+12+i*22,y,10,14,'#a6b0b8',r=1);s.rect(x+12+i*22,y+h-14,10,14,'#a6b0b8',r=1)
   s.rect(x+5,y+10,w-10,h-20,'#28333d','#15222b',5);s.circle(x+16,y+21,3,'#9aa7b0');s.text(x+w/2,y+42,{'rtc':'RTC','eeprom':'EEPROM','flash':'FLASH','adc':'ADC','temp':'TEMP','latch':'HOLD','sense':'SENSE','host':'HOST','charger':'POWER'}.get(kind,'IC'),12,'#e2e8ed',True,'middle')
 
-s=SVG(2440,3220,'LineScale 3i hardware: USB power path, battery and MCU pins')
+s=SVG(2440,2920,'LineScale 3i hardware: USB power path, battery and MCU pins')
 s.text(70,64,'LineScale 3i · inside the hardware',38,bold=True)
 s.text(70,102,'MCU physical pin · GPIO · signal role. Named battery connections replace long wires.',21)
-# Battery and both battery-related MCU inputs are together at the top.
-s.rect(65,140,2300,240,'#fff','#d9e1e8',16)
-icon(s,'battery',100,190,120,80);s.text(250,216,'Battery',29,bold=True)
-s.text(250,251,'BAT+ / BAT−',21,'#b85e3b',True)
-s.line([(220,235),(240,235)],'#b85e3b',3)
-s.text(690,195,'BATTERY VOLTAGE SENSE',18,bold=True)
-s.line([(690,250),(800,250)],'#b85e3b',3,False,'end')
-s.text(820,257,'9 · PC1 · ADC_IN11',23,'#b85e3b',True)
-s.text(690,300,'Named connection to MCU · sensing divider not drawn',18)
-s.text(1530,195,'BATTERY CORRECTION',18,bold=True)
-s.line([(1530,250),(1640,250)],'#b85e3b',3,False,'end')
-s.text(1660,257,'59 · PB7 · V4 correction input',23,'#b85e3b',True)
-s.text(1530,300,'Named connection to MCU · physical circuit unresolved',18)
-s.text(250,300,'To power circuit below',18)
-s.text(250,330,'Named links · no long wires',18)
-s.a.append('<g transform="translate(-560,0)">')
+s.a.append('<g transform="translate(-560,-300)">')
+# Battery takes the top-right component slot, beside the MCU.
+s.rect(2440,480,485,270,'#fff','#d9e1e8',14)
+icon(s,'battery',2462,502,100,70);s.text(2580,527,'Battery',27,bold=True)
+s.text(2580,561,'BAT+ / BAT−',20,'#b85e3b',True)
+s.text(2462,611,'VOLTAGE SENSE',17,bold=True)
+s.text(2462,641,'9 · PC1 · ADC_IN11',21,'#b85e3b',True)
+s.text(2462,680,'CORRECTION INPUT',17,bold=True)
+s.text(2462,710,'59 · PB7 · V4 battery correction',20,'#b85e3b',True)
+s.text(2462,738,'Named links to MCU / power circuit',16)
 # All regular signal blocks remain aligned with their own labeled lines.
 s.text(675,439,'SIGNAL CONNECTIONS',21,bold=True)
 s.text(2440,439,'# = active low · MCU TX / RX',18)
-s.rect(1650,480,300,1510,'#263746','#172a37',16)
-for yy in range(520,1950,26):
+s.rect(1650,480,300,1820,'#263746','#172a37',16)
+for yy in range(520,2260,26):
  s.rect(1636,yy,14,9,'#adb9c4',r=1);s.rect(1950,yy,14,9,'#adb9c4',r=1)
 s.circle(1677,507,7,'#cbd5de')
 for y,t,size in [(720,'GigaDevice',24),(760,'GD32F103RET6',26),(802,'LQFP64',21),(900,'Cortex-M3',23),(940,'512 KiB flash',20),(974,'64 KiB SRAM',20),(1080,'Ports grouped',20),(1110,'by function',20),(1200,'Numbers refer to',18),(1228,'physical MCU pins.',18),(1320,'Not a footprint',18),(1348,'or pad placement.',18)]:s.text(1800,y,t,size,'#eff4f8',False,'middle')
 for yy,t in [(1450,'BATTERY SENSE'),(1480,'9 · PC1 · ADC_IN11'),(1550,'BATTERY CORRECTION'),(1580,'59 · PB7')]:s.text(1800,yy,t,17,'#f4c8a3',False,'middle')
 s.text(1800,1630,'↗ Named links above',17,'#e6edf3',False,'middle')
-left_y={'bridge':480,'adc':790,'temp':1100,'rtc':1410,'eeprom':1720}
+layout={'oled':('left',480),'adc':('left',790),'temp':('left',1100),'eeprom':('left',1410),'bridge':('left',1720),'bt':('right',790),'rtc':('right',1100),'flash':('right',1410),'host':('right',1720),'sense':('right',2030)}
 for key,title,part,note,side,old_y,signals in GROUPS:
- y=left_y[key] if side=='left' else old_y-130
+ side,y=layout[key]
  x=675 if side=='left' else 2440;c=COLORS[key]
  s.rect(x,y,485,270,'#fff','#d8e1e9',12);icon(s,key,x+22,y+22)
  s.text(x+140,y+42,title,24,bold=True);s.text(x+140,y+72,part,17);s.text(x+22,y+116,note,18)
@@ -106,8 +100,8 @@ for key,title,part,note,side,old_y,signals in GROUPS:
 # USB / latch / Power form a continuation of the left component column below EEPROM.
 s.rect(675,2050,480,250,'#fff','#d9e1e8',14)
 s.text(710,2085,'USB connection',27,bold=True);icon(s,'usb_a',710,2120,110,72)
-s.line([(820,2140),(580,2140),(580,690),(675,690)],'#326baf',3,False,'both')
-s.line([(820,2165),(610,2165),(610,720),(675,720)],'#6753aa',3,False,'both')
+s.line([(820,2140),(580,2140),(580,1930),(675,1930)],'#326baf',3,False,'both')
+s.line([(820,2165),(610,2165),(610,1960),(675,1960)],'#6753aa',3,False,'both')
 s.text(855,2140,'D+ → bridge above',18,'#326baf',True)
 s.text(855,2172,'D− → bridge above',18,'#6753aa',True)
 s.text(840,2240,'USB-A connection symbol',17)
@@ -121,32 +115,25 @@ s.text(710,2623,'PC10 HIGH holds the latch ON',19,'#207b61',True)
 s.text(710,2660,'USB startup route through circuit: inferred',17)
 s.line([(995,2407),(995,2450)],'#b85e3b',3,True,'end');s.text(920,2432,'BAT+ / BAT−',18,'#b85e3b',True)
 # The firmware drives PC10; the switch separately pulls PA12 low.
-s.line([(1700,1990),(1700,2010),(1220,2010),(1220,2570),(1155,2570)],'#207b61',3,False,'end')
-s.rect(1320,1992,350,29,'#f5f7fa');s.text(1330,2015,'51 · PC10 · MCU output',19,'#207b61',True)
+s.line([(1700,2300),(1700,2320),(1220,2320),(1220,2570),(1155,2570)],'#207b61',3,False,'end')
+s.rect(1320,2302,350,29,'#f5f7fa');s.text(1330,2325,'51 · PC10 · MCU output',19,'#207b61',True)
 s.rect(675,2820,480,240,'#fff','#d9e1e8',14)
 icon(s,'button',710,2870,88,65);s.text(830,2898,'Power button',25,bold=True)
 s.text(710,2980,'1 · Press → PA12 LOW (pin 45)',20,bold=True)
 s.text(710,3020,'2 · Firmware → PC10 HIGH (pin 51)',19,'#207b61',True)
 s.line([(754,2870),(754,2700)],'#207b61',4,False,'end')
 s.text(790,2765,'Initial hardware start',19,'#207b61',True)
-s.line([(1155,2970),(1270,2970),(1270,2038),(1740,2038),(1740,1990)],'#52687e',2,False,'end')
-s.rect(1320,2023,370,28,'#f5f7fa');s.text(1330,2044,'45 · PA12 · LOW when pressed',19)
+s.line([(1155,2970),(1270,2970),(1270,2348),(1740,2348),(1740,2300)],'#52687e',2,False,'end')
+s.rect(1320,2333,370,28,'#f5f7fa');s.text(1330,2354,'45 · PA12 · LOW when pressed',19)
 # Remaining three buttons retain their individual MCU inputs.
-s.rect(1340,2140,1585,150,'#fff','#d9e1e8',14)
+s.rect(1340,2820,1585,240,'#fff','#d9e1e8',14)
 for i,(title,gpio,x) in enumerate([('Speed / Up','PA8',1380),('Unit / Down','PC8',1900),('Zero','PB1',2420)]):
- icon(s,'button',x,2170,88,65);s.text(x+110,2198,title,24,bold=True);s.text(x+110,2230,f'{PINS[gpio]} · {gpio} · active low',19)
- yy=2080+i*10;mx=1800+i*65
- s.line([(x+44,2170),(x+44,yy),(mx,yy),(mx,1990)],'#52687e',2,False,'end')
-s.rect(1400,2440,1450,350,'#fff','#d9e1e8',14)
-s.text(1440,2490,'POWER BUTTON: TWO SIGNAL EFFECTS',25,bold=True)
-s.text(1440,2550,'1. PA12 goes LOW while the button is pressed — MCU pin 45.',23)
-s.text(1440,2600,'2. After the startup press qualifies, firmware drives PC10 HIGH',23)
-s.text(1470,2640,'to hold the power latch on — MCU pin 51.',23)
-s.text(1440,2700,'The initial press starts power before firmware takes over the hold.',21)
-s.text(1440,2745,'PC10 is an MCU output; the button does not directly drive that GPIO.',21)
+ icon(s,'button',x,2870,88,65);s.text(x+110,2898,title,24,bold=True);s.text(x+110,2930,f'{PINS[gpio]} · {gpio} · active low',19)
+ yy=2390+i*35;mx=1800+i*65
+ s.line([(x+44,2870),(x+44,yy),(mx,yy),(mx,2300)],'#52687e',2,False,'end')
 s.a.append('</g>')
-s.text(80,3130,'Power drawing is functional: charger, regulator, battery protection and exact USB/latch topology are not resolved.',19)
-s.text(80,3162,'PC10 low is the firmware shutdown action; USB can keep the charging screen powered. Component symbols are illustrative.',19)
+s.text(80,2830,'Power drawing is functional: charger, regulator, battery protection and exact USB/latch topology are not resolved.',19)
+s.text(80,2862,'PC10 low is the firmware shutdown action; USB can keep the charging screen powered. Component symbols are illustrative.',19)
 s.save(ROOT/'assets/hardware.svg')
 # Reusable component pictures; no external assets or fonts.
 for kind in ['battery','usb_a','usb','charger','latch','sense','adc','sensor','oled','bt','rtc','temp','eeprom','flash','host','bridge','button']:

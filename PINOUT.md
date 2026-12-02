@@ -32,8 +32,8 @@ Pin numbering: [GigaDevice GD32F103xx Rev 2.12, Figure 2-5 and LQFP64 pin table]
 | USB thumb-drive host | 16 | PA2 | USART1_TX → host RX | Output |
 | USB thumb-drive host | 17 | PA3 | USART1_RX ← host TX | Input |
 | USB thumb-drive host | 15 | PA1 | status / INT# candidate | Input |
-| PC USB-to-UART bridge | 42 | PA9 | USART0_TX → bridge RX | Output |
-| PC USB-to-UART bridge | 43 | PA10 | USART0_RX ← bridge TX | Input |
+| USB-UART bridge | 42 | PA9 | USART0_TX → bridge RX | Output |
+| USB-UART bridge | 43 | PA10 | USART0_RX ← bridge TX | Input |
 | USB / charging status | 8 | PC0 | ADC_IN10 · USB power sense | Input |
 | USB / charging status | 44 | PA11 | charging status | Input |
 | Battery | 9 | PC1 | ADC_IN11 · battery voltage sense | Input |
