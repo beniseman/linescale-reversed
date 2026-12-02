@@ -29,19 +29,19 @@ regions=[('HEADER',4096,56,colors[0],0),('PRE-RECORDINGS',16384,7680,colors[1],1
 for i,(title,capacity,used,color,sector) in enumerate(regions):
  y=292+i*185;unused=capacity-used;pct=100*unused/capacity
  text(a,40,y,f'{title} · {capacity:,} bytes',26,True)
- prefix='≈ ' if i==2 else ''
- text(a,920,y,f'{prefix}{pct:.2f}% unused',26,True)
+ prefix=''
+ text(a,920,y,f'{prefix}{pct:.0f}% unused',26,True)
  width=1224*used/capacity
  a.append(f'<rect x="40" y="{y+22}" width="1224" height="56" fill="#d4d7dc"/>')
  a.append(f'<rect x="40" y="{y+22}" width="{width}" height="56" fill="{color}"/>')
  a.append(f'<rect x="40" y="{y+22}" width="1224" height="56" fill="none" stroke="#243449" stroke-width="2"/>')
  text(a,40,y+112,f'{prefix}{used:,} bytes used · {unused:,} bytes unused',23)
- note=['56-byte header; remaining space is reserved for metadata.','3,840 readings · room for 4,352 more two-byte readings.','Approximately 19,200 readings · room for approximately 7,424 more.'][i]
+ note=['56-byte header; remaining space is reserved for metadata.','3,840 readings · room for 4,352 more two-byte readings.','19,200 readings · room for 7,424 more.'][i]
  text(a,40,y+147,note,23)
 total_unused=sum(cap-used for title,cap,used,color,sector in regions)
 text(a,40,875,'COMBINED SLOT · same byte scale as the numbered row',26,True)
-text(a,920,913,f'≈ {100*total_unused/73728:.2f}% unused',26,True)
-text(a,40,913,f'Approximately {total_unused:,} of 73,728 bytes unused, including header space.',23)
+text(a,920,913,f'{100*total_unused/73728:.0f}% unused',26,True)
+text(a,40,913,f'{total_unused:,} of 73,728 bytes unused, including header space.',23)
 for title,capacity,used,color,sector in regions:
  x=40+sector*68;w=capacity/4096*68;occupied=used/4096*68
  a.append(f'<rect x="{x}" y="935" width="{w}" height="66" fill="#d4d7dc"/>')
@@ -50,7 +50,7 @@ for title,capacity,used,color,sector in regions:
 for i,c in enumerate([colors[0],colors[1],colors[5]]):box(a,40+i*24,1024,22,22,c)
 text(a,122,1044,'Used',21)
 box(a,210,1024,22,22,'#d4d7dc');text(a,244,1044,'Unused',21)
-text(a,40,1095,'Sample regions: room for approximately 11,776 additional readings.',25,True)
+text(a,40,1095,'Sample regions: room for 11,776 additional readings.',25,True)
 text(a,40,1135,'Using this space requires changes to recording limits. Shorter recordings leave more unused space.',22)
 save(a,'flash-slot-detail.svg')
 print('Built flash-slots.svg and flash-slot-detail.svg')
