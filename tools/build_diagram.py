@@ -11,7 +11,7 @@ GROUPS=[
  ('temp','Temperature sensor','NST1001-compatible','Exact part unconfirmed','left',920,[('PA14','pulse input','in'),('PA15','control / enable','out')]),
  ('bt','Bluetooth module','HY-40R204PC · CC2640R2F','Module control roles partly inferred','right',920,[('PB10','USART2_TX','out'),('PB11','USART2_RX','in'),('PC7','control / reset candidate','out'),('PC9','control output','out'),('PA13','status / interrupt input','in')]),
  ('rtc','Real-time clock','PCF8563-compatible','Software I²C · address 0x51','left',1230,[('PC13','SDA','both'),('PC14','SCL','out')]),
- ('flash','FLASH (log storage)','8 / 16 MiB supported · SPI NOR','100 log slots · 7.37 MB allocated','right',1230,[('PA4','CS#','out'),('PA5','SPI0_SCK','out'),('PA6','SPI0_MISO','in'),('PA7','SPI0_MOSI','out')]),
+ ('flash','FLASH (log storage)','SPI NOR','100 log slots · 7.37 MB allocated','right',1230,[('PA4','CS#','out'),('PA5','SPI0_SCK','out'),('PA6','SPI0_MISO','in'),('PA7','SPI0_MOSI','out')]),
  ('eeprom','EEPROM (settings)','Likely 2 KiB · 24Cxx-style','I²C 0x50–0x57 · settings 477 bytes','left',1540,[('PB0','SDA','both'),('PC5','SCL','out'),('PC4','write-protect candidate','out')]),
  ('host','USB thumb-drive host','CH376 family','Exact variant unconfirmed','right',1540,[('PA2','USART1_TX','out'),('PA3','USART1_RX','in'),('PA1','INT#','in')]),
  ('bridge','USB-UART bridge','WCH CH340 family','PC / programming USB data path','left',1850,[('PA9','USART0_TX','out'),('PA10','USART0_RX','in'),('PC0','USB power sense · ADC_IN10','in')]),
