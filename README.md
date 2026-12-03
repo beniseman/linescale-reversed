@@ -16,42 +16,42 @@ Reverse engineering the LineScale 3i: its hardware, user settings, calibration d
 ## Component names and reference links
 
 <table>
-<thead><tr><th>Part</th><th>Function</th><th>MCU pin</th><th>Datasheet</th></tr></thead>
+<thead><tr><th valign="top">Part</th><th valign="top">Function</th><th valign="top">MCU pin</th></tr></thead>
 <tbody>
-<tr><td><sub>MAIN PROCESSOR</sub><br><strong>GigaDevice GD32F103RET6</strong></td><td colspan="2">LQFP64 · 64 pins<br>MCU connections listed below</td><td><a href="https://www.gd32mcu.com/data/documents/datasheet/GD32F103xx_Datasheet_Rev2.12.pdf">GD32F103xx — PDF</a></td></tr>
-<tr><td rowspan="5"><sub>128 × 64 OLED</sub><br><strong>SSD1306/SSD1309-style interface</strong></td><td>CS#</td><td><strong>PB12</strong></td><td rowspan="5"><a href="https://cdn-shop.adafruit.com/datasheets/SSD1306.pdf">SSD1306</a> · <a href="https://seengreat.com/upload/file/2024/158/SSD1309Datasheet.pdf">SSD1309</a><br>Interface references, exact controller unconfirmed.</td></tr>
-<tr><td>SCLK</td><td><strong>PB13</strong></td></tr>
-<tr><td>D/C#</td><td><strong>PB14</strong></td></tr>
-<tr><td>SDIN</td><td><strong>PB15</strong></td></tr>
-<tr><td>RESET#</td><td><strong>PC6</strong></td></tr>
-<tr><td rowspan="2"><sub>LOAD-CELL ADC</sub><br><strong>Chipsea CS1237-SO</strong></td><td>DRDY / DOUT / DIN</td><td><strong>PA0</strong></td><td rowspan="2"><a href="https://crossic.com/wp-content/uploads/2022/09/DS_CS1237_V1.1_CN_1630303167689.1_CN.zh-CN.en_.pdf">CS1237 — translation</a><br>Machine-translated datasheet.</td></tr>
-<tr><td>SCLK</td><td><strong>PC3</strong></td></tr>
-<tr><td rowspan="2"><sub>TEMPERATURE SENSOR</sub><br><strong>NST1001-compatible</strong></td><td>pulse input</td><td><strong>PA14</strong></td><td rowspan="2"><a href="https://www.novosns.com/en/datasheet/NST1001-QTZB/NST1001.pdf">NST1001 — PDF</a><br>Compatibility reference; exact part unconfirmed.</td></tr>
-<tr><td>control / enable</td><td><strong>PA15</strong></td></tr>
-<tr><td rowspan="2"><sub>REAL-TIME CLOCK</sub><br><strong>PCF8563-compatible</strong></td><td>SDA</td><td><strong>PC13</strong></td><td rowspan="2"><a href="https://www.nxp.com/docs/en/data-sheet/PCF8563.pdf">PCF8563 — PDF</a><br>Compatibility reference; exact part unconfirmed.</td></tr>
-<tr><td>SCL</td><td><strong>PC14</strong></td></tr>
-<tr><td rowspan="3"><sub>EEPROM (settings)</sub><br><strong>Likely 2 KiB · 24Cxx-style EEPROM</strong></td><td>SDA</td><td><strong>PB0</strong></td><td rowspan="3">Exact part unknown.</td></tr>
-<tr><td>SCL</td><td><strong>PC5</strong></td></tr>
-<tr><td>write-protect candidate</td><td><strong>PC4</strong></td></tr>
-<tr><td rowspan="3"><sub>BATTERY</sub><br><strong>Rechargeable battery</strong></td><td>Battery voltage · ADC_IN11</td><td><strong>PC1</strong></td><td rowspan="3">Exact pack unknown.</td></tr>
-<tr><td>Battery correction input</td><td><strong>PB7</strong></td></tr>
-<tr><td>Charging status</td><td><strong>PA11</strong></td></tr>
-<tr><td rowspan="3"><sub>USB-UART BRIDGE</sub><br><strong>WCH CH340 family</strong></td><td>USART0_TX → bridge RX</td><td><strong>PA9</strong></td><td rowspan="3"><a href="https://datasheet.lcsc.com/lcsc/2304140030_WCH-Jiangsu-Qin-Heng-CH340C_C84681.pdf">CH340 — PDF</a><br>USB VID:PID <code>1A86:7523</code>; exact variant unknown.</td></tr>
-<tr><td>USART0_RX ← bridge TX</td><td><strong>PA10</strong></td></tr>
-<tr><td>USB power sense · ADC_IN10</td><td><strong>PC0</strong></td></tr>
-<tr><td rowspan="3"><sub>USB THUMB-DRIVE HOST</sub><br><strong>WCH CH376 family</strong></td><td>USART1_TX → host RX</td><td><strong>PA2</strong></td><td rowspan="3"><a href="https://robu-prod-media.s3.ap-south-1.amazonaws.com/uploads/2020/09/CH376S-USB-Module-U-Disk-Read-Write-Module-1.pdf">CH376 — PDF</a><br>Family reference; exact variant unconfirmed.</td></tr>
-<tr><td>USART1_RX ← host TX</td><td><strong>PA3</strong></td></tr>
-<tr><td>INT#</td><td><strong>PA1</strong></td></tr>
-<tr><td rowspan="5"><sub>BLUETOOTH MODULE</sub><br><strong>HY-40R204PC · CC2640R2F</strong></td><td>USART2_TX → module RX</td><td><strong>PB10</strong></td><td rowspan="5"><a href="https://fccid.io/2ADXE-HY-40R204PC/User-Manual/User-Manual-3632817.pdf">HY-40R204PC — module specifications</a><br><a href="https://www.ti.com/lit/ds/symlink/cc2640r2f.pdf">CC2640R2F — datasheet</a></td></tr>
-<tr><td>USART2_RX ← module TX</td><td><strong>PB11</strong></td></tr>
-<tr><td>control / reset candidate</td><td><strong>PC7</strong></td></tr>
-<tr><td>control output</td><td><strong>PC9</strong></td></tr>
-<tr><td>status / interrupt input</td><td><strong>PA13</strong></td></tr>
-<tr><td rowspan="4"><sub>FLASH (log storage)</sub><br><strong>SPI NOR flash · 8 / 16 MiB supported</strong></td><td>CS#</td><td><strong>PA4</strong></td><td rowspan="4">Exact part unknown.</td></tr>
-<tr><td>SPI0_SCK</td><td><strong>PA5</strong></td></tr>
-<tr><td>SPI0_MISO ← flash SO</td><td><strong>PA6</strong></td></tr>
-<tr><td>SPI0_MOSI → flash SI</td><td><strong>PA7</strong></td></tr>
-<tr><td rowspan="1"><sub>POWER LATCH</sub><br><strong>Latch circuit</strong><br>Active high</td><td>Latch control</td><td><strong>PC10</strong></td><td rowspan="1">Exact circuit / parts unknown.</td></tr>
+<tr><td valign="top"><sub>MAIN PROCESSOR</sub><br><strong>GigaDevice GD32F103RET6</strong><br><br><a href="https://www.gd32mcu.com/data/documents/datasheet/GD32F103xx_Datasheet_Rev2.12.pdf">GD32F103xx — PDF</a></td><td valign="top" colspan="2">LQFP64 · 64 pins<br>MCU connections listed below</td></tr>
+<tr><td valign="top" rowspan="5"><sub>128 × 64 OLED</sub><br><strong>SSD1306/SSD1309-style interface</strong><br><br><a href="https://cdn-shop.adafruit.com/datasheets/SSD1306.pdf">SSD1306</a> · <a href="https://seengreat.com/upload/file/2024/158/SSD1309Datasheet.pdf">SSD1309</a><br>Interface references, exact controller unconfirmed.</td><td valign="top">CS#</td><td valign="top"><strong>PB12</strong></td></tr>
+<tr><td valign="top">SCLK</td><td valign="top"><strong>PB13</strong></td></tr>
+<tr><td valign="top">D/C#</td><td valign="top"><strong>PB14</strong></td></tr>
+<tr><td valign="top">SDIN</td><td valign="top"><strong>PB15</strong></td></tr>
+<tr><td valign="top">RESET#</td><td valign="top"><strong>PC6</strong></td></tr>
+<tr><td valign="top" rowspan="2"><sub>LOAD-CELL ADC</sub><br><strong>Chipsea CS1237-SO</strong><br><br><a href="https://crossic.com/wp-content/uploads/2022/09/DS_CS1237_V1.1_CN_1630303167689.1_CN.zh-CN.en_.pdf">CS1237 — translation</a><br>Machine-translated datasheet.</td><td valign="top">DRDY / DOUT / DIN</td><td valign="top"><strong>PA0</strong></td></tr>
+<tr><td valign="top">SCLK</td><td valign="top"><strong>PC3</strong></td></tr>
+<tr><td valign="top" rowspan="2"><sub>TEMPERATURE SENSOR</sub><br><strong>NST1001-compatible</strong><br><br><a href="https://www.novosns.com/en/datasheet/NST1001-QTZB/NST1001.pdf">NST1001 — PDF</a><br>Compatibility reference; exact part unconfirmed.</td><td valign="top">pulse input</td><td valign="top"><strong>PA14</strong></td></tr>
+<tr><td valign="top">control / enable</td><td valign="top"><strong>PA15</strong></td></tr>
+<tr><td valign="top" rowspan="2"><sub>REAL-TIME CLOCK</sub><br><strong>PCF8563-compatible</strong><br><br><a href="https://www.nxp.com/docs/en/data-sheet/PCF8563.pdf">PCF8563 — PDF</a><br>Compatibility reference; exact part unconfirmed.</td><td valign="top">SDA</td><td valign="top"><strong>PC13</strong></td></tr>
+<tr><td valign="top">SCL</td><td valign="top"><strong>PC14</strong></td></tr>
+<tr><td valign="top" rowspan="3"><sub>EEPROM (settings)</sub><br><strong>Likely 2 KiB · 24Cxx-style EEPROM</strong><br><br>Exact part unknown.</td><td valign="top">SDA</td><td valign="top"><strong>PB0</strong></td></tr>
+<tr><td valign="top">SCL</td><td valign="top"><strong>PC5</strong></td></tr>
+<tr><td valign="top">write-protect candidate</td><td valign="top"><strong>PC4</strong></td></tr>
+<tr><td valign="top" rowspan="3"><sub>BATTERY</sub><br><strong>Rechargeable battery</strong><br><br>Exact pack unknown.</td><td valign="top">Battery voltage · ADC_IN11</td><td valign="top"><strong>PC1</strong></td></tr>
+<tr><td valign="top">Battery correction input</td><td valign="top"><strong>PB7</strong></td></tr>
+<tr><td valign="top">Charging status</td><td valign="top"><strong>PA11</strong></td></tr>
+<tr><td valign="top" rowspan="3"><sub>USB-UART BRIDGE</sub><br><strong>WCH CH340 family</strong><br><br><a href="https://datasheet.lcsc.com/lcsc/2304140030_WCH-Jiangsu-Qin-Heng-CH340C_C84681.pdf">CH340 — PDF</a><br>USB VID:PID <code>1A86:7523</code>; exact variant unknown.</td><td valign="top">USART0_TX → bridge RX</td><td valign="top"><strong>PA9</strong></td></tr>
+<tr><td valign="top">USART0_RX ← bridge TX</td><td valign="top"><strong>PA10</strong></td></tr>
+<tr><td valign="top">USB power sense · ADC_IN10</td><td valign="top"><strong>PC0</strong></td></tr>
+<tr><td valign="top" rowspan="3"><sub>USB THUMB-DRIVE HOST</sub><br><strong>WCH CH376 family</strong><br><br><a href="https://robu-prod-media.s3.ap-south-1.amazonaws.com/uploads/2020/09/CH376S-USB-Module-U-Disk-Read-Write-Module-1.pdf">CH376 — PDF</a><br>Family reference; exact variant unconfirmed.</td><td valign="top">USART1_TX → host RX</td><td valign="top"><strong>PA2</strong></td></tr>
+<tr><td valign="top">USART1_RX ← host TX</td><td valign="top"><strong>PA3</strong></td></tr>
+<tr><td valign="top">INT#</td><td valign="top"><strong>PA1</strong></td></tr>
+<tr><td valign="top" rowspan="5"><sub>BLUETOOTH MODULE</sub><br><strong>HY-40R204PC · CC2640R2F</strong><br><br><a href="https://fccid.io/2ADXE-HY-40R204PC/User-Manual/User-Manual-3632817.pdf">HY-40R204PC — module specifications</a><br><a href="https://www.ti.com/lit/ds/symlink/cc2640r2f.pdf">CC2640R2F — datasheet</a></td><td valign="top">USART2_TX → module RX</td><td valign="top"><strong>PB10</strong></td></tr>
+<tr><td valign="top">USART2_RX ← module TX</td><td valign="top"><strong>PB11</strong></td></tr>
+<tr><td valign="top">control / reset candidate</td><td valign="top"><strong>PC7</strong></td></tr>
+<tr><td valign="top">control output</td><td valign="top"><strong>PC9</strong></td></tr>
+<tr><td valign="top">status / interrupt input</td><td valign="top"><strong>PA13</strong></td></tr>
+<tr><td valign="top" rowspan="4"><sub>FLASH (log storage)</sub><br><strong>SPI NOR flash · 8 / 16 MiB supported</strong><br><br>Exact part unknown.</td><td valign="top">CS#</td><td valign="top"><strong>PA4</strong></td></tr>
+<tr><td valign="top">SPI0_SCK</td><td valign="top"><strong>PA5</strong></td></tr>
+<tr><td valign="top">SPI0_MISO ← flash SO</td><td valign="top"><strong>PA6</strong></td></tr>
+<tr><td valign="top">SPI0_MOSI → flash SI</td><td valign="top"><strong>PA7</strong></td></tr>
+<tr><td valign="top" rowspan="1"><sub>POWER LATCH</sub><br><strong>Latch circuit</strong><br>Active high<br><br>Exact circuit / parts unknown.</td><td valign="top">Latch control</td><td valign="top"><strong>PC10</strong></td></tr>
 </tbody>
 </table>
 
