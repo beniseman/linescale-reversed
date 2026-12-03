@@ -139,6 +139,22 @@ At 3,840 pre-trigger and 19,200 active readings, the pre-trigger allocation has 
 
 The header allocation leaves **4,040 bytes unused**. That equals 2,020 two-byte readings in size, but it is reserved for the header and is excluded from the additional sample capacity above.
 
+### Unused space across the chip
+
+Assuming an **8 MiB chip** and all 100 slots contain 3,840 pre-recording and 19,200 recording samples:
+
+| Space | Bytes |
+| --- | ---: |
+| Unused header space across 100 slots | 404,000 |
+| Unused pre-recording space across 100 slots | 870,400 |
+| Unused recording space across 100 slots | 1,484,800 |
+| Space beyond the 100 slots | 1,015,808 |
+| **Total unused** | **3,775,008 (45% of the chip)** |
+
+That space could physically hold **1,887,504 additional two-byte readings**. The existing recording limits across 100 full slots total **2,304,000 readings**, so the extra space is equivalent to **82%** of that number. The combined total would be **4,191,504 readings**, if all unused bytes could be repurposed.
+
+This is raw capacity: it includes header-reserved space and space outside the slot layout. Using it would require a different storage layout and recording implementation. Shorter recordings leave more space unused.
+
 ### How readings are stored
 
 Each sample is a **signed 16-bit little-endian integer**, already processed by the measurement pipeline. It is not a raw 24-bit ADC conversion or text. Interpret the signed integer using the header's decimal places and unit: for example, integer `1234` with two decimal places and unit kN means **12.34 kN**. Samples occupy two bytes each, with no observed sample-to-sample compression or individual timestamps. Nominal sample spacing is assumed to be `1 / configured ADC sample rate`, and the actual sample rate is assumed to match that ADC setting.
