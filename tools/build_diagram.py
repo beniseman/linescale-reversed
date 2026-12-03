@@ -112,7 +112,7 @@ icon(s,'latch',86,1538);s.text(210,1564,'Power latch',34,bold=True)
 s.text(86,1660,'Active high',28)
 pin_table(s,86,1700,[('Latch control','PC10')],'#207b61',48)
 # Four separate buttons aligned along the bottom.
-for title,gpio,x in [('Power button','PA12',60),('Speed / Up','PA8',720),('Unit / Down','PC8',1380),('Zero','PB1',2040)]:
+for title,gpio,x in [('Power / Menu','PA12',60),('Speed / Up','PA8',720),('Unit / Down','PC8',1380),('Zero / Enter','PB1',2040)]:
  s.rect(x,1960,600,190,'#fff','#d9e1e8',16)
  icon(s,'button',x+26,2000,100,70)
  s.text(x+150,2028,title.upper(),34,bold=True)
