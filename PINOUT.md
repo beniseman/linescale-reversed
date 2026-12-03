@@ -15,8 +15,8 @@ Pin numbering: [GigaDevice GD32F103xx Rev 2.12, Figure 2-5 and LQFP64 pin table]
 | 128 × 64 OLED | RESET# | PC6 | Output |
 | Temperature sensor | pulse input | PA14 | Input |
 | Temperature sensor | control / enable | PA15 | Output |
-| Bluetooth module | USART2_TX → module RX | PB10 | Output |
-| Bluetooth module | USART2_RX ← module TX | PB11 | Input |
+| Bluetooth module | USART2_TX | PB10 | Output |
+| Bluetooth module | USART2_RX | PB11 | Input |
 | Bluetooth module | control / reset candidate | PC7 | Output |
 | Bluetooth module | control output | PC9 | Output |
 | Bluetooth module | status / interrupt input | PA13 | Input |
@@ -24,16 +24,16 @@ Pin numbering: [GigaDevice GD32F103xx Rev 2.12, Figure 2-5 and LQFP64 pin table]
 | Real-time clock | SCL | PC14 | Output |
 | FLASH (log storage) | CS# | PA4 | Output |
 | FLASH (log storage) | SPI0_SCK | PA5 | Output |
-| FLASH (log storage) | SPI0_MISO ← flash SO | PA6 | Input |
-| FLASH (log storage) | SPI0_MOSI → flash SI | PA7 | Output |
+| FLASH (log storage) | SPI0_MISO | PA6 | Input |
+| FLASH (log storage) | SPI0_MOSI | PA7 | Output |
 | EEPROM (settings) | SDA | PB0 | Bidirectional |
 | EEPROM (settings) | SCL | PC5 | Output |
 | EEPROM (settings) | write-protect candidate | PC4 | Output |
-| USB thumb-drive host | USART1_TX → host RX | PA2 | Output |
-| USB thumb-drive host | USART1_RX ← host TX | PA3 | Input |
+| USB thumb-drive host | USART1_TX | PA2 | Output |
+| USB thumb-drive host | USART1_RX | PA3 | Input |
 | USB thumb-drive host | INT# | PA1 | Input |
-| USB-UART bridge | USART0_TX → bridge RX | PA9 | Output |
-| USB-UART bridge | USART0_RX ← bridge TX | PA10 | Input |
+| USB-UART bridge | USART0_TX | PA9 | Output |
+| USB-UART bridge | USART0_RX | PA10 | Input |
 | USB-UART bridge | USB power sense · ADC_IN10 | PC0 | Input |
 | Battery | ADC_IN11 · battery voltage sense | PC1 | Input |
 | Battery | V4 battery correction input | PB7 | Input |
