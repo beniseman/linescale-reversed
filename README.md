@@ -18,7 +18,7 @@ Reverse engineering the LineScale 3i: its hardware, user settings, calibration d
 <table>
 <thead><tr><th valign="top">Part</th><th valign="top">Function</th><th valign="top">MCU pin</th></tr></thead>
 <tbody>
-<tr><td valign="top"><sub>MAIN PROCESSOR</sub><br><strong>GigaDevice GD32F103RET6</strong><br><br><a href="https://www.gd32mcu.com/data/documents/datasheet/GD32F103xx_Datasheet_Rev2.12.pdf">GD32F103xx — PDF</a></td><td valign="top" colspan="2">LQFP64 · 64 pins<br>MCU connections listed below</td></tr>
+<tr><td valign="top"><sub>MCU</sub><br><strong>GigaDevice GD32F103RET6</strong><br><br><a href="https://www.gd32mcu.com/data/documents/datasheet/GD32F103xx_Datasheet_Rev2.12.pdf">GD32F103xx — PDF</a></td><td valign="top" colspan="2">LQFP64 · 64 pins<br>MCU connections listed below</td></tr>
 <tr><td valign="top" rowspan="5"><sub>128 × 64 OLED</sub><br><strong>SSD1306/SSD1309-style interface</strong><br><br><a href="https://cdn-shop.adafruit.com/datasheets/SSD1306.pdf">SSD1306</a> · <a href="https://seengreat.com/upload/file/2024/158/SSD1309Datasheet.pdf">SSD1309</a></td><td valign="top">CS#</td><td valign="top"><strong>PB12</strong></td></tr>
 <tr><td valign="top">SCLK</td><td valign="top"><strong>PB13</strong></td></tr>
 <tr><td valign="top">D/C#</td><td valign="top"><strong>PB14</strong></td></tr>
