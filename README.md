@@ -138,6 +138,12 @@ At 3,840 pre-trigger and 19,200 active readings, the pre-trigger allocation has 
 
 The header allocation leaves **4,040 bytes unused**. That equals 2,020 two-byte readings in size, but it is reserved for the header and is excluded from the additional sample capacity above.
 
+### Flash storage comparison
+
+![Storage usage for 100 logs with current and maximized reading formats](assets/flash-comparison.svg)
+
+The maximized examples assume an 8 MiB chip, 100 equal logs and a 128-byte header per log. The four-byte format reserves two bytes each for force and timestamp. These are raw capacity calculations; implementing either layout requires changes to storage and recording.
+
 ### Unused space across the chip
 
 Assuming an **8 MiB chip** and all 100 slots contain 3,840 pre-recording and 19,200 recording samples:

@@ -44,7 +44,24 @@ for i,(title,capacity,used,color,sector) in enumerate(regions):
  a.append(f'<rect x="40" y="{y+22}" width="{width}" height="56" fill="{color}"/>')
  a.append(f'<rect x="40" y="{y+22}" width="1224" height="56" fill="none" stroke="#243449" stroke-width="2"/>')
  text(a,40,y+112,f'{prefix}{used:,} bytes used · {unused:,} bytes unused',23)
- note=['56-byte header; remaining space is reserved for metadata.','3,840 readings · room for 4,352 more two-byte readings.','19,200 readings · room for 7,424 more.'][i]
+ note=['56-byte header; remaining space is unused in this layout.','3,840 readings · room for 4,352 more two-byte readings.','19,200 readings · room for 7,424 more.'][i]
  text(a,40,y+147,note,23)
 save(a,'flash-slot-detail.svg')
 print('Built flash-slots.svg and flash-slot-detail.svg')
+
+a=start(1320,860,'Flash storage comparison for 100 logs on an assumed 8 MiB chip')
+text(a,40,50,'FLASH STORAGE · 100 logs · assumed 8 MiB',34,True)
+text(a,40,92,'Bars use the same chip-wide scale. Gray shows unused space.',23)
+chip=8388608
+cases=[('CURRENT LAYOUT',4613600,2304000,'56-byte header · 2-byte force readings'),('MAXIMIZED · 2 BYTES',8388600,4187900,'128-byte header · 2-byte force readings'),('MAXIMIZED · 4 BYTES',8388400,2093900,'128-byte header · 2-byte force + 2-byte timestamp')]
+for i,(title,used,count,note) in enumerate(cases):
+ y=170+i*220
+ text(a,40,y,title,27,True)
+ text(a,850,y,f'{used/chip*100:.0f}% used',26,True)
+ a.append(f'<rect x="40" y="{y+20}" width="1240" height="62" fill="#d4d7dc"/>')
+ a.append(f'<rect x="40" y="{y+20}" width="{1240*used/chip}" height="62" fill="#94588c"/>')
+ a.append(f'<rect x="40" y="{y+20}" width="1240" height="62" fill="none" stroke="#243449" stroke-width="2"/>')
+ text(a,40,y+120,f'100 logs · {count:,} readings · {used:,} bytes used',23)
+ text(a,40,y+158,note,23)
+text(a,40,835,'Maximized layouts are theoretical and require changes to storage and recording.',22)
+save(a,'flash-comparison.svg')
