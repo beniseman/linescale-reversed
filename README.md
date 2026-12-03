@@ -18,17 +18,17 @@ Reverse engineering the LineScale 3i: its hardware, user settings, calibration d
 <table width="100%">
 <thead><tr><th valign="top" width="400">Part</th><th valign="top" width="350">Function</th><th valign="top" width="120">MCU pin</th></tr></thead>
 <tbody>
-<tr><td valign="top"><sub>MCU</sub><br><strong>GigaDevice GD32F103RET6</strong><br><br><a href="https://www.gd32mcu.com/data/documents/datasheet/GD32F103xx_Datasheet_Rev2.12.pdf">GD32F103xx — PDF</a></td><td valign="top" colspan="2">LQFP64 · 64 pins<br>MCU connections listed below</td></tr>
-<tr><td valign="top" rowspan="5"><sub>128 × 64 OLED</sub><br><strong>SSD1306/SSD1309-style interface</strong><br><br><a href="https://cdn-shop.adafruit.com/datasheets/SSD1306.pdf">SSD1306</a> · <a href="https://seengreat.com/upload/file/2024/158/SSD1309Datasheet.pdf">SSD1309</a></td><td valign="top">CS#</td><td valign="top"><strong>PB12</strong></td></tr>
+<tr><td valign="top"><sub>MCU</sub><br><strong>GigaDevice GD32F103RET6</strong><br><br><a href="datasheets/GD32F103xx.pdf">GD32F103xx — PDF</a></td><td valign="top" colspan="2">LQFP64 · 64 pins<br>MCU connections listed below</td></tr>
+<tr><td valign="top" rowspan="5"><sub>128 × 64 OLED</sub><br><strong>SSD1306/SSD1309-style interface</strong><br><br><a href="datasheets/SSD1306.pdf">SSD1306</a> · <a href="datasheets/SSD1309.pdf">SSD1309</a></td><td valign="top">CS#</td><td valign="top"><strong>PB12</strong></td></tr>
 <tr><td valign="top">SCLK</td><td valign="top"><strong>PB13</strong></td></tr>
 <tr><td valign="top">D/C#</td><td valign="top"><strong>PB14</strong></td></tr>
 <tr><td valign="top">SDIN</td><td valign="top"><strong>PB15</strong></td></tr>
 <tr><td valign="top">RESET#</td><td valign="top"><strong>PC6</strong></td></tr>
-<tr><td valign="top" rowspan="2"><sub>LOAD-CELL ADC</sub><br><strong>Chipsea CS1237-SO</strong><br><br><a href="https://crossic.com/wp-content/uploads/2022/09/DS_CS1237_V1.1_CN_1630303167689.1_CN.zh-CN.en_.pdf">CS1237 — translation</a><br>Machine-translated datasheet.</td><td valign="top">DRDY / DOUT / DIN</td><td valign="top"><strong>PA0</strong></td></tr>
+<tr><td valign="top" rowspan="2"><sub>LOAD-CELL ADC</sub><br><strong>Chipsea CS1237-SO</strong><br><br><a href="datasheets/CS1237-translated.pdf">CS1237 — translation</a><br>Machine-translated datasheet.</td><td valign="top">DRDY / DOUT / DIN</td><td valign="top"><strong>PA0</strong></td></tr>
 <tr><td valign="top">SCLK</td><td valign="top"><strong>PC3</strong></td></tr>
-<tr><td valign="top" rowspan="2"><sub>TEMPERATURE SENSOR</sub><br><strong>NST1001-compatible</strong><br><br><a href="https://www.novosns.com/en/datasheet/NST1001-QTZB/NST1001.pdf">NST1001 — PDF</a></td><td valign="top">pulse input</td><td valign="top"><strong>PA14</strong></td></tr>
+<tr><td valign="top" rowspan="2"><sub>TEMPERATURE SENSOR</sub><br><strong>NST1001-compatible</strong><br><br><a href="datasheets/NST1001.pdf">NST1001 — PDF</a></td><td valign="top">pulse input</td><td valign="top"><strong>PA14</strong></td></tr>
 <tr><td valign="top">control / enable</td><td valign="top"><strong>PA15</strong></td></tr>
-<tr><td valign="top" rowspan="2"><sub>REAL-TIME CLOCK</sub><br><strong>PCF8563-compatible</strong><br><br><a href="https://www.nxp.com/docs/en/data-sheet/PCF8563.pdf">PCF8563 — PDF</a></td><td valign="top">SDA</td><td valign="top"><strong>PC13</strong></td></tr>
+<tr><td valign="top" rowspan="2"><sub>REAL-TIME CLOCK</sub><br><strong>PCF8563-compatible</strong><br><br><a href="datasheets/PCF8563.pdf">PCF8563 — PDF</a></td><td valign="top">SDA</td><td valign="top"><strong>PC13</strong></td></tr>
 <tr><td valign="top">SCL</td><td valign="top"><strong>PC14</strong></td></tr>
 <tr><td valign="top" rowspan="3"><sub>EEPROM (settings)</sub><br><strong>24Cxx-style EEPROM</strong></td><td valign="top">SDA</td><td valign="top"><strong>PB0</strong></td></tr>
 <tr><td valign="top">SCL</td><td valign="top"><strong>PC5</strong></td></tr>
@@ -36,13 +36,13 @@ Reverse engineering the LineScale 3i: its hardware, user settings, calibration d
 <tr><td valign="top" rowspan="3"><sub>BATTERY</sub><br><strong>Rechargeable battery</strong></td><td valign="top">Battery voltage</td><td valign="top"><strong>PC1</strong></td></tr>
 <tr><td valign="top">Battery correction input</td><td valign="top"><strong>PB7</strong></td></tr>
 <tr><td valign="top">Charging status</td><td valign="top"><strong>PA11</strong></td></tr>
-<tr><td valign="top" rowspan="3"><sub>USB-UART BRIDGE</sub><br><strong>WCH CH340 family</strong><br><br><a href="https://datasheet.lcsc.com/lcsc/2304140030_WCH-Jiangsu-Qin-Heng-CH340C_C84681.pdf">CH340 — PDF</a><br>USB VID:PID <code>1A86:7523</code>.</td><td valign="top">TX</td><td valign="top"><strong>PA9</strong></td></tr>
+<tr><td valign="top" rowspan="3"><sub>USB-UART BRIDGE</sub><br><strong>WCH CH340 family</strong><br><br><a href="datasheets/CH340.pdf">CH340 — PDF</a><br>USB VID:PID <code>1A86:7523</code>.</td><td valign="top">TX</td><td valign="top"><strong>PA9</strong></td></tr>
 <tr><td valign="top">RX</td><td valign="top"><strong>PA10</strong></td></tr>
 <tr><td valign="top">USB power sense</td><td valign="top"><strong>PC0</strong></td></tr>
-<tr><td valign="top" rowspan="3"><sub>USB THUMB-DRIVE HOST</sub><br><strong>WCH CH376 family</strong><br><br><a href="https://robu-prod-media.s3.ap-south-1.amazonaws.com/uploads/2020/09/CH376S-USB-Module-U-Disk-Read-Write-Module-1.pdf">CH376 — PDF</a></td><td valign="top">TX</td><td valign="top"><strong>PA2</strong></td></tr>
+<tr><td valign="top" rowspan="3"><sub>USB THUMB-DRIVE HOST</sub><br><strong>WCH CH376 family</strong><br><br><a href="datasheets/CH376.pdf">CH376 — PDF</a></td><td valign="top">TX</td><td valign="top"><strong>PA2</strong></td></tr>
 <tr><td valign="top">RX</td><td valign="top"><strong>PA3</strong></td></tr>
 <tr><td valign="top">INT#</td><td valign="top"><strong>PA1</strong></td></tr>
-<tr><td valign="top" rowspan="5"><sub>BLUETOOTH MODULE</sub><br><strong>HY-40R204PC · CC2640R2F</strong><br><br><a href="https://fccid.io/2ADXE-HY-40R204PC/User-Manual/User-Manual-3632817.pdf">HY-40R204PC — module specifications</a><br><a href="https://www.ti.com/lit/ds/symlink/cc2640r2f.pdf">CC2640R2F — datasheet</a></td><td valign="top">TX</td><td valign="top"><strong>PB10</strong></td></tr>
+<tr><td valign="top" rowspan="5"><sub>BLUETOOTH MODULE</sub><br><strong>HY-40R204PC · CC2640R2F</strong><br><br><a href="datasheets/HY-40R204PC.pdf">HY-40R204PC — module specifications</a><br><a href="datasheets/CC2640R2F.pdf">CC2640R2F — datasheet</a></td><td valign="top">TX</td><td valign="top"><strong>PB10</strong></td></tr>
 <tr><td valign="top">RX</td><td valign="top"><strong>PB11</strong></td></tr>
 <tr><td valign="top">control / reset candidate</td><td valign="top"><strong>PC7</strong></td></tr>
 <tr><td valign="top">control output</td><td valign="top"><strong>PC9</strong></td></tr>
