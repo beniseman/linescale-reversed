@@ -117,7 +117,9 @@ All multi-byte values are stored little-endian.
 
 External SPI flash is divided into **100 fixed log slots of 72 KiB each**. Each slot spans **18 × 4 KiB erase sectors**. Together they occupy **7,372,800 bytes (7.03125 MiB)**, from `0x000000` through `0x707FFF`. Slot `n` starts at `n × 0x12000`, using zero-based slot numbers 0–99. A short recording still occupies one whole slot.
 
-![100 fixed log slots](assets/flash-slots.svg)
+![100 fixed log slots and remaining space assuming an 8 MiB chip](assets/flash-slots.svg)
+
+Assuming an **8 MiB** chip, the 100 slots allocate **7,372,800 bytes**, leaving **1,015,808 bytes (12%)** outside the slot allocation. The installed chip capacity has not been confirmed.
 
 ### Inside one slot
 
