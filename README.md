@@ -111,7 +111,7 @@ All multi-byte values are stored little-endian.
 | 1A9–1C0 | Maximum log duration, 12 × 16-bit | `12 × 16-bit integer` |
 | Other offsets | Undecoded fields | Preserve unknown bytes. Settings contain log metadata, not the separate stored log data. |
 
-**Checksum:** Initialize an 8-bit accumulator with the bitwise OR of the low and high bytes of the 16-bit device-code-derived seed. For each offset `i` from `0x000` through `0x09D`, add `(byte[i] XOR i)` modulo 256. Store the result at `0x09F`. `0x09E` and all bytes after `0x09F` are excluded. This weak checksum cannot prove calibration accuracy.
+**Checksum:** Initialize an 8-bit accumulator with the bitwise OR of the low and high bytes of the 16-bit device-code-derived seed. For each offset `i` from `0x000` through `0x09D`, add `(byte[i] XOR i)` modulo 256. Store the result at `0x09F`. `0x09E` and all bytes after `0x09F` are excluded.
 
 ## FLASH (log storage)
 
