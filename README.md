@@ -51,7 +51,7 @@ Reverse engineering the LineScale 3i: its hardware, user settings, calibration d
 <tr><td valign="top">SCK</td><td valign="top"><strong>PA5</strong></td></tr>
 <tr><td valign="top">MISO</td><td valign="top"><strong>PA6</strong></td></tr>
 <tr><td valign="top">MOSI</td><td valign="top"><strong>PA7</strong></td></tr>
-<tr><td valign="top" rowspan="1"><sub>POWER LATCH</sub><br><strong>Latch circuit</strong></td><td valign="top">Latch control<br>Active high</td><td valign="top"><strong>PC10</strong></td></tr>
+<tr><td valign="top" rowspan="1"><sub>POWER LATCH</sub><br>Active high</td><td valign="top">Latch control</td><td valign="top"><strong>PC10</strong></td></tr>
 <tr><td valign="top" rowspan="4"><sub>BUTTONS</sub><br><strong>Active low</strong></td><td valign="top">Power / Menu</td><td valign="top"><strong>PA12</strong></td></tr>
 <tr><td valign="top">Speed / Up</td><td valign="top"><strong>PA8</strong></td></tr>
 <tr><td valign="top">Unit / Down</td><td valign="top"><strong>PC8</strong></td></tr>
