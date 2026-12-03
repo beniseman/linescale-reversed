@@ -33,24 +33,24 @@ Reverse engineering the LineScale 3i: its hardware, user settings, calibration d
 <tr><td valign="top" rowspan="3"><sub>EEPROM (settings)</sub><br><strong>24Cxx-style EEPROM</strong></td><td valign="top">SDA</td><td valign="top"><strong>PB0</strong></td></tr>
 <tr><td valign="top">SCL</td><td valign="top"><strong>PC5</strong></td></tr>
 <tr><td valign="top">write-protect candidate</td><td valign="top"><strong>PC4</strong></td></tr>
-<tr><td valign="top" rowspan="3"><sub>BATTERY</sub><br><strong>Rechargeable battery</strong></td><td valign="top">Battery voltage · ADC_IN11</td><td valign="top"><strong>PC1</strong></td></tr>
+<tr><td valign="top" rowspan="3"><sub>BATTERY</sub><br><strong>Rechargeable battery</strong></td><td valign="top">Battery voltage</td><td valign="top"><strong>PC1</strong></td></tr>
 <tr><td valign="top">Battery correction input</td><td valign="top"><strong>PB7</strong></td></tr>
 <tr><td valign="top">Charging status</td><td valign="top"><strong>PA11</strong></td></tr>
-<tr><td valign="top" rowspan="3"><sub>USB-UART BRIDGE</sub><br><strong>WCH CH340 family</strong><br><br><a href="https://datasheet.lcsc.com/lcsc/2304140030_WCH-Jiangsu-Qin-Heng-CH340C_C84681.pdf">CH340 — PDF</a><br>USB VID:PID <code>1A86:7523</code>.</td><td valign="top">USART0_TX</td><td valign="top"><strong>PA9</strong></td></tr>
-<tr><td valign="top">USART0_RX</td><td valign="top"><strong>PA10</strong></td></tr>
-<tr><td valign="top">USB power sense · ADC_IN10</td><td valign="top"><strong>PC0</strong></td></tr>
-<tr><td valign="top" rowspan="3"><sub>USB THUMB-DRIVE HOST</sub><br><strong>WCH CH376 family</strong><br><br><a href="https://robu-prod-media.s3.ap-south-1.amazonaws.com/uploads/2020/09/CH376S-USB-Module-U-Disk-Read-Write-Module-1.pdf">CH376 — PDF</a></td><td valign="top">USART1_TX</td><td valign="top"><strong>PA2</strong></td></tr>
-<tr><td valign="top">USART1_RX</td><td valign="top"><strong>PA3</strong></td></tr>
+<tr><td valign="top" rowspan="3"><sub>USB-UART BRIDGE</sub><br><strong>WCH CH340 family</strong><br><br><a href="https://datasheet.lcsc.com/lcsc/2304140030_WCH-Jiangsu-Qin-Heng-CH340C_C84681.pdf">CH340 — PDF</a><br>USB VID:PID <code>1A86:7523</code>.</td><td valign="top">TX</td><td valign="top"><strong>PA9</strong></td></tr>
+<tr><td valign="top">RX</td><td valign="top"><strong>PA10</strong></td></tr>
+<tr><td valign="top">USB power sense</td><td valign="top"><strong>PC0</strong></td></tr>
+<tr><td valign="top" rowspan="3"><sub>USB THUMB-DRIVE HOST</sub><br><strong>WCH CH376 family</strong><br><br><a href="https://robu-prod-media.s3.ap-south-1.amazonaws.com/uploads/2020/09/CH376S-USB-Module-U-Disk-Read-Write-Module-1.pdf">CH376 — PDF</a></td><td valign="top">TX</td><td valign="top"><strong>PA2</strong></td></tr>
+<tr><td valign="top">RX</td><td valign="top"><strong>PA3</strong></td></tr>
 <tr><td valign="top">INT#</td><td valign="top"><strong>PA1</strong></td></tr>
-<tr><td valign="top" rowspan="5"><sub>BLUETOOTH MODULE</sub><br><strong>HY-40R204PC · CC2640R2F</strong><br><br><a href="https://fccid.io/2ADXE-HY-40R204PC/User-Manual/User-Manual-3632817.pdf">HY-40R204PC — module specifications</a><br><a href="https://www.ti.com/lit/ds/symlink/cc2640r2f.pdf">CC2640R2F — datasheet</a></td><td valign="top">USART2_TX</td><td valign="top"><strong>PB10</strong></td></tr>
-<tr><td valign="top">USART2_RX</td><td valign="top"><strong>PB11</strong></td></tr>
+<tr><td valign="top" rowspan="5"><sub>BLUETOOTH MODULE</sub><br><strong>HY-40R204PC · CC2640R2F</strong><br><br><a href="https://fccid.io/2ADXE-HY-40R204PC/User-Manual/User-Manual-3632817.pdf">HY-40R204PC — module specifications</a><br><a href="https://www.ti.com/lit/ds/symlink/cc2640r2f.pdf">CC2640R2F — datasheet</a></td><td valign="top">TX</td><td valign="top"><strong>PB10</strong></td></tr>
+<tr><td valign="top">RX</td><td valign="top"><strong>PB11</strong></td></tr>
 <tr><td valign="top">control / reset candidate</td><td valign="top"><strong>PC7</strong></td></tr>
 <tr><td valign="top">control output</td><td valign="top"><strong>PC9</strong></td></tr>
 <tr><td valign="top">status / interrupt input</td><td valign="top"><strong>PA13</strong></td></tr>
 <tr><td valign="top" rowspan="4"><sub>FLASH (log storage)</sub><br><strong>SPI NOR flash</strong></td><td valign="top">CS#</td><td valign="top"><strong>PA4</strong></td></tr>
-<tr><td valign="top">SPI0_SCK</td><td valign="top"><strong>PA5</strong></td></tr>
-<tr><td valign="top">SPI0_MISO</td><td valign="top"><strong>PA6</strong></td></tr>
-<tr><td valign="top">SPI0_MOSI</td><td valign="top"><strong>PA7</strong></td></tr>
+<tr><td valign="top">SCK</td><td valign="top"><strong>PA5</strong></td></tr>
+<tr><td valign="top">MISO</td><td valign="top"><strong>PA6</strong></td></tr>
+<tr><td valign="top">MOSI</td><td valign="top"><strong>PA7</strong></td></tr>
 <tr><td valign="top" rowspan="1"><sub>POWER LATCH</sub><br><strong>Latch circuit</strong><br>Active high</td><td valign="top">Latch control</td><td valign="top"><strong>PC10</strong></td></tr>
 </tbody>
 </table>

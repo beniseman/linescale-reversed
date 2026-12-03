@@ -9,12 +9,12 @@ GROUPS=[
  ('adc','Load-cell ADC','CS1237-SO','User-identified part','left',610,[('PA0','DRDY / DOUT / DIN','both'),('PC3','SCLK','out')]),
  ('oled','128 × 64 OLED','SSD1306/SSD1309-style interface','Exact controller unconfirmed','right',610,[('PB12','CS#','out'),('PB13','SCLK','out'),('PB14','D/C#','out'),('PB15','SDIN','out'),('PC6','RESET#','out')]),
  ('temp','Temperature sensor','NST1001-compatible','Exact part unconfirmed','left',920,[('PA14','pulse input','in'),('PA15','control / enable','out')]),
- ('bt','Bluetooth module','HY-40R204PC · CC2640R2F','Module control roles partly inferred','right',920,[('PB10','USART2_TX','out'),('PB11','USART2_RX','in'),('PC7','control / reset candidate','out'),('PC9','control output','out'),('PA13','status / interrupt input','in')]),
+ ('bt','Bluetooth module','HY-40R204PC · CC2640R2F','Module control roles partly inferred','right',920,[('PB10','TX','out'),('PB11','RX','in'),('PC7','control / reset candidate','out'),('PC9','control output','out'),('PA13','status / interrupt input','in')]),
  ('rtc','Real-time clock','PCF8563-compatible','Software I²C · address 0x51','left',1230,[('PC13','SDA','both'),('PC14','SCL','out')]),
- ('flash','FLASH (log storage)','SPI NOR','100 log slots · 7.37 MB allocated','right',1230,[('PA4','CS#','out'),('PA5','SPI0_SCK','out'),('PA6','SPI0_MISO','in'),('PA7','SPI0_MOSI','out')]),
+ ('flash','FLASH (log storage)','SPI NOR','100 log slots · 7.37 MB allocated','right',1230,[('PA4','CS#','out'),('PA5','SCK','out'),('PA6','MISO','in'),('PA7','MOSI','out')]),
  ('eeprom','EEPROM (settings)','Likely 2 KiB · 24Cxx-style','I²C 0x50–0x57 · settings 477 bytes','left',1540,[('PB0','SDA','both'),('PC5','SCL','out'),('PC4','write-protect candidate','out')]),
- ('host','USB thumb-drive host','CH376 family','Exact variant unconfirmed','right',1540,[('PA2','USART1_TX','out'),('PA3','USART1_RX','in'),('PA1','INT#','in')]),
- ('bridge','USB-UART bridge','WCH CH340 family','PC / programming USB data path','left',1850,[('PA9','USART0_TX','out'),('PA10','USART0_RX','in'),('PC0','USB power sense · ADC_IN10','in')]),
+ ('host','USB thumb-drive host','CH376 family','Exact variant unconfirmed','right',1540,[('PA2','TX','out'),('PA3','RX','in'),('PA1','INT#','in')]),
+ ('bridge','USB-UART bridge','WCH CH340 family','PC / programming USB data path','left',1850,[('PA9','TX','out'),('PA10','RX','in'),('PC0','USB power sense','in')]),
 ]
 COLORS={'adc':'#267c92','oled':'#326baf','temp':'#bb622e','bt':'#6753aa','rtc':'#267d77','flash':'#94588c','eeprom':'#9a7728','host':'#326baf','bridge':'#326baf','sense':'#b85e3b'}
 class SVG:
@@ -102,7 +102,7 @@ for y,label,size in [(1400,'GigaDevice',34),(1455,'GD32F103RET6',34),(1505,'LQFP
 s.rect(720,590,600,370,'#fff','#d9e1e8',16)
 icon(s,'battery',746,618);s.text(870,644,'Battery',34,bold=True)
 s.text(746,714,'BAT+ / BAT−',28,'#b85e3b',True)
-pin_table(s,746,738,[('Battery voltage · ADC_IN11','PC1'),('Battery correction input','PB7'),('Charging status','PA11')],'#b85e3b',44)
+pin_table(s,746,738,[('Battery voltage','PC1'),('Battery correction input','PB7'),('Charging status','PA11')],'#b85e3b',44)
 # USB and Power button start the latch; MCU output is documented inside.
 s.line([(220,1390),(220,1510)],'#c3673c',4,False,'end')
 s.text(250,1440,'VBUS / USB POWER',25,'#b85e3b',True)
@@ -126,7 +126,7 @@ for kind in ['battery','micro_b_female','usb_a','usb','charger','latch','sense',
 rows=['# MCU pin reference','', 'MCU pins use GPIO names for the **GD32F103RET6**. Roles describe this board, not all possible alternate functions. TX/RX are named from the MCU.','#SOURCE#','| Component | Function | MCU pin | Direction at MCU |','| --- | --- | --- | --- |']
 for key,title,part,note,side,y,signals in GROUPS:
  for gpio,role,direction in signals:rows.append(f'| {title} | {role} | {gpio} | '+{'in':'Input','out':'Output','both':'Bidirectional'}[direction]+' |')
-for gpio,role in [('PC1','ADC_IN11 · battery voltage sense'),('PB7','V4 battery correction input'),('PA11','Charging status')]:rows.append(f'| Battery | {role} | {gpio} | Input |')
+for gpio,role in [('PC1','Battery voltage sense'),('PB7','V4 battery correction input'),('PA11','Charging status')]:rows.append(f'| Battery | {role} | {gpio} | Input |')
 for name,gpio,direction in [('Power button','PA12','Input, active low'),('Speed / Up button','PA8','Input, active low'),('Unit / Down button','PC8','Input, active low'),('Zero button','PB1','Input, active low'),('Power latch','PC10','Output: high holds; low turns power off')]: rows.append(f'| {name} | {name} | {gpio} | {direction} |')
 rows+=['','MCU supply pins: VBAT 1; VDDA 13; VDD 19, 32, 48, 64. Ground: VSSA 12; VSS 18, 31, 47, 63. These are package assignments; this overview does not establish board rail routing or VBAT backup wiring.','','SDA/SCL for the EEPROM and RTC are software-driven GPIO. The OLED uses GPIO-driven four-wire serial signaling, not a hardware SPI peripheral. CS# and RESET# are active low. Power-monitoring GPIO roles are software observations; resistor values and exact charger circuit connections remain unresolved.']
 source='\nPin numbering: [GigaDevice GD32F103xx Rev 2.12, Figure 2-5 and LQFP64 pin table](https://www.gd32mcu.com/data/documents/datasheet/GD32F103xx_Datasheet_Rev2.12.pdf).\n'
