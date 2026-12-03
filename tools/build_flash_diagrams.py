@@ -26,7 +26,7 @@ text(a,40,1050,'7,372,800 bytes allocated to slots',23)
 text(a,700,1050,'1,015,808 bytes outside the allocation',23)
 text(a,40,1100,'8 MiB is an assumption; installed flash capacity has not been confirmed.',22)
 save(a,'flash-slots.svg')
-a=start(1320,1180,'One log slot: allocation usage and unused percentages')
+a=start(1320,870,'One log slot: allocation usage and unused percentages')
 text(a,40,50,'ONE SLOT · 72 KiB',34,True)
 text(a,40,90,'18 sectors; each numbered section represents 4 KiB.',23)
 colors=['#f1d5a4']+['#bfe0dc']*4+['#c8dbef']*13
@@ -46,19 +46,5 @@ for i,(title,capacity,used,color,sector) in enumerate(regions):
  text(a,40,y+112,f'{prefix}{used:,} bytes used · {unused:,} bytes unused',23)
  note=['56-byte header; remaining space is reserved for metadata.','3,840 readings · room for 4,352 more two-byte readings.','19,200 readings · room for 7,424 more.'][i]
  text(a,40,y+147,note,23)
-total_unused=sum(cap-used for title,cap,used,color,sector in regions)
-text(a,40,875,'COMBINED SLOT · same byte scale as the numbered row',26,True)
-text(a,920,913,f'{100*total_unused/73728:.0f}% unused',26,True)
-text(a,40,913,f'{total_unused:,} of 73,728 bytes unused, including header space.',23)
-for title,capacity,used,color,sector in regions:
- x=40+sector*68;w=capacity/4096*68;occupied=used/4096*68
- a.append(f'<rect x="{x}" y="935" width="{w}" height="66" fill="#d4d7dc"/>')
- a.append(f'<rect x="{x}" y="935" width="{occupied}" height="66" fill="{color}"/>')
- a.append(f'<rect x="{x}" y="935" width="{w}" height="66" fill="none" stroke="#243449" stroke-width="2"/>')
-for i,c in enumerate([colors[0],colors[1],colors[5]]):box(a,40+i*24,1024,22,22,c)
-text(a,122,1044,'Used',21)
-box(a,210,1024,22,22,'#d4d7dc');text(a,244,1044,'Unused',21)
-text(a,40,1095,'Sample regions: room for 11,776 additional readings.',25,True)
-text(a,40,1135,'Using this space requires changes to recording limits. Shorter recordings leave more unused space.',22)
 save(a,'flash-slot-detail.svg')
 print('Built flash-slots.svg and flash-slot-detail.svg')
