@@ -90,15 +90,15 @@ All multi-byte values are stored little-endian.
 | 08D | Overload selection | `uint8_t` |
 | 08E | Calibration status | `uint8_t` |
 | 09F | Checksum | `uint8_t` |
-| 0A0–0A3 | Maximum-load raw value | `int32_t` |
-| 0A4 | Maximum-load decimal index | `uint8_t` |
+| 0A0–0A3 | Maximum-load value (scaled integer) | `int32_t` |
+| 0A4 | Maximum-load decimal places | `uint8_t` |
 | 0A5 | Maximum-load unit code | `uint8_t` |
-| 0A6 | Maximum-load date byte 1 | `uint8_t` |
-| 0A7 | Maximum-load date byte 2 | `uint8_t` |
-| 0A8 | Maximum-load date byte 3 | `uint8_t` |
-| 0A9 | Last-calibration date byte 1 | `uint8_t` |
-| 0AA | Last-calibration date byte 2 | `uint8_t` |
-| 0AB | Last-calibration date byte 3 | `uint8_t` |
+| 0A6 | Maximum-load year | `uint8_t` |
+| 0A7 | Maximum-load month | `uint8_t` |
+| 0A8 | Maximum-load day | `uint8_t` |
+| 0A9 | Last-calibration year | `uint8_t` |
+| 0AA | Last-calibration month | `uint8_t` |
+| 0AB | Last-calibration day | `uint8_t` |
 | 0AC | Display rotation | `uint8_t` |
 | 0AD | Advertising option | `uint8_t` |
 | 0AE | Bluetooth disable flag | `uint8_t` |
